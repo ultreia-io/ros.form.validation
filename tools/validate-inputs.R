@@ -43,5 +43,5 @@ if (!is.null(options[["trim-ws"]])) {
   options$trim_ws <- value == "true"
   options[["trim-ws"]] <- NULL
 }
-result <- do.call(ros.form.validation::validate_ros_inputs, options)
+result <- do.call(ros.form.validation::run_ros_validation_batch, options)
 if (is.data.frame(result)) { print(result[c("year", "country", "gear", "relative")], row.names = FALSE); cat(nrow(result), "selected input(s)\n") } else cat("Reports:", result, "\n")

@@ -74,7 +74,7 @@ if (stage == "plan") {
   if (is.null(options$references)) stop("Supply reference directories", call. = FALSE)
   for (key in intersect(c("versions", "country", "year", "gear"), names(options)))
     options[[key]] <- strsplit(options[[key]], ",", fixed = TRUE)[[1L]]
-  plan <- do.call(ros.form.validation::plan_ros_validation, options)
+  plan <- do.call(ros.form.validation::create_ros_validation_batch_plan, options)
   cat("Plan:", file.path(plan$directory, "plan.rds"), "\n")
   print(plan$jobs, row.names = FALSE)
 } else if (stage == "publish") {
@@ -96,9 +96,9 @@ if (stage == "plan") {
   if (stage == "validate") {
     options$resume <- !isTRUE(options[["no-resume"]])
     options[["no-resume"]] <- NULL
-    state <- do.call(ros.form.validation::validate_ros_plan, options)
+    state <- do.call(ros.form.validation::validate_ros_batch, options)
     print(state$jobs, row.names = FALSE)
   } else if (stage == "report") {
-    cat("Reports:", do.call(ros.form.validation::write_ros_reports, options), "\n")
+    cat("Reports:", do.call(ros.form.validation::write_ros_batch_reports, options), "\n")
   } else cat("Publication:", do.call(ros.form.validation::build_ros_publication, options), "\n")
 }
