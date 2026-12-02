@@ -100,5 +100,5 @@ if (stage == "plan") {
     print(state$jobs, row.names = FALSE)
   } else if (stage == "report") {
     cat("Reports:", do.call(ros.form.validation::write_ros_batch_reports, options), "\n")
-  } else cat("Publication:", do.call(ros.form.validation::build_ros_publication, options), "\n")
+  } else cat("Publication:", do.call(ros.form.validation::prepare_ros_batch_publication, options), "\n")
 }

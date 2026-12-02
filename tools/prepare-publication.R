@@ -22,4 +22,11 @@ if (is.null(options$batch)) stop("Supply --batch")
 if (!is.null(options[["report-filename"]])) {
   options$report_filename <- options[["report-filename"]]; options[["report-filename"]] <- NULL
 }
-cat("Publication:", do.call(ros.form.validation::prepare_ros_publication, options), "\n")
+if (file.exists(file.path(options$batch, "plan.rds"))) {
+  options$plan <- options$batch
+  options$batch <- NULL
+  publication <- do.call(ros.form.validation::prepare_ros_batch_publication, options)
+} else {
+  publication <- do.call(ros.form.validation:::prepare_ros_publication_from_version_runs, options)
+}
+cat("Publication:", publication, "\n")

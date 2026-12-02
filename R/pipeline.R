@@ -31,7 +31,9 @@ write_ros_batch_reports <- function(plan, report_filename = "index.html", overwr
 
 #' Build aggregate reports and a clean ROS publication
 #' @inheritParams read_ros_validation_batch_plan
-#' @inheritParams prepare_ros_publication
+#' @param output New publication directory. Defaults to `publication` inside the batch.
+#' @param report_filename HTML filename used by the individual and aggregate reports.
+#' @param comment Optional plain-text note shown in the batch catalog.
 #' @param workers Maximum top-level aggregate directories to build concurrently; defaults to one.
 #' @return The prepared publication directory, invisibly.
 #' @details Delegates artifact copying, aggregates, navigation, evidence and
@@ -39,7 +41,7 @@ write_ros_batch_reports <- function(plan, report_filename = "index.html", overwr
 #'   plan beside the served directory. Raw results and local paths are excluded. No upload is performed.
 #'   The Warning findings card explains the META option saved in the batch plan.
 #' @export
-build_ros_publication <- function(plan, output = NULL, report_filename = "index.html", comment = NULL, workers = 1L) {
+prepare_ros_batch_publication <- function(plan, output = NULL, report_filename = "index.html", comment = NULL, workers = 1L) {
   batch_plan <- read_ros_validation_batch_plan(plan)
   publication <- form.validation::prepare_validation_batch_publication(batch_plan,
     output = output, report_filename = report_filename, title = "ROS validation reports",
