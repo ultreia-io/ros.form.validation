@@ -3,86 +3,119 @@ title: "Validate one submitted form"
 output: html_document
 ---
 
-Use this guide for one submitted Excel form whose gear and model version are known.
+In this guide, we’ll learn how to validate a longline Excel workbook using ROS form model version 4.2.0. We’ll install the validator, configure the catalogues, run the validation and review the report in a browser on your computer.
 
-## Before you start
+The examples in this guide use `submitted-form.xlsx`. Replace it with the name of your workbook wherever it appears.
 
-Install the packages using the home page instructions. Keep the original form and a verified reference snapshot.
+## 1. Set up R {#setup-r}
 
-Use the catalogue setup in [Validate a collection](validate-collection.html) to prepare a verified snapshot.
+> Install the ROS validator and its dependencies.
 
-A snapshot contains `code_lists/` and `registries/` CSV directories. Keep their supplied names and structure.
+Use `pak` to install `ros.form.validation` and its dependencies. If you do not have `pak` yet, install it first.
 
-## Run validation
+```{r install-pak, eval=FALSE}
+install.packages("pak")
+```
 
-This example checks a longline form using model 3.3.0. Change the gear and version to match your form.
+Install the latest release of `ros.form.validation` from GitHub. Use a release that provides `validate_ros_workbook()` and `create_ros_validation_output_path()`.
 
-```{r, eval=FALSE}
-library(ros.form.validation)
+```{r install-validator, eval=FALSE}
+pak::pkg_install("ultreia-io/ros.form.validation@*release")
+```
 
-input <- "submitted-form.xlsx"
-reference_directory <- "output/ros-references-<timestamp>"
-output <- file.path("output", paste0("single-form-", format(Sys.time(), "%Y%m%dT%H%M%SZ", tz = "UTC")))
+## 2. Describe the directory layout
 
-rules <- ros_validation(
-  name = ros.form.model::ROS_FORM_LL,
-  version = ros.form.model::ROS_FORM_VERSION_3_3_0
+> Keep the workbook and its report in one place.
+
+Create a folder for this validation, put your workbook in it, and use that folder as your R working directory. By the end of the guide, it will look like this.
+
+```text
+ros-validation/
+├── submitted-form.xlsx     Workbook to validate
+└── output/
+    └── <workbook-name>-<timestamp>/  Validation report and results
+```
+
+Start with the workbook. Running the validation creates the report directory.
+
+## 3. Set up catalogues {#setup-catalogues}
+
+> Tell the validator where to find the code lists and registries.
+
+Use the catalogue settings supplied by `ros.form.model`. They point to the public ROS code lists and the private registry.
+
+```{r select-catalogue-sources, eval=FALSE}
+catalogue_sources <- system.file(
+  "catalogues-sources.yaml", package = "ros.form.model", mustWork = TRUE
 )
-references <- read_ros_references(reference_directory, plans = list(rules))
-result <- validate_ros_file(input, directory = output, plan = rules, references = references)
-result$status
-result$complete
 ```
 
-For purse seine, use `ros.form.model::ROS_FORM_PS`. Supported version constants end in `3_3_0`, `4_0_0` or `4_1_0`.
+`catalogue_sources` is the YAML file you’ll pass to the validator. For the role of each catalogue and its settings, see [Use ROS catalogues](https://ultreia-io.github.io/ros.form.model/articles/catalogue-01-use.html#setup-catalogues).
 
-The output directory must be new. The input form is read, not modified.
+## 4. Run a validation
 
-Text-cell boundaries are trimmed by readxl before validation, regardless of the declared field type.
+> Check the workbook and write its report.
 
-Whole values `-`, `NA` and `NULL` become missing before coercion, ignoring case.
+Load the validator in your R session.
 
-Typed fields, including email, also treat `UNKNOWN` and `UNKNOW` as missing.
-
-Text and reference-backed fields retain unknown markers for validation. Mandatory fields still require a value.
-
-Internal whitespace is preserved. Numeric text and TRUE/T/YES/Y or FALSE/F/NO/N are converted by declared field type.
-
-ISO datetimes require Z or an explicit offset and are normalized to UTC; minute precision receives zero seconds.
-
-Date fields accept day-first `D/M/YYYY` and year-first `YYYY.M.D`, with optional leading zeros on day and month.
-
-Dates require four-digit years and valid calendar components. Month-first dates and placeholders remain findings.
-
-Numeric booleans, partial dates and ambiguous numeric separators remain findings.
-
-Pass `trim_ws = FALSE` to `validate_ros_file()` to retain surrounding whitespace.
-
-META content errors are warnings by default. Structure checks and unfinished execution keep their usual status.
-
-Pass `meta_as_warnings = FALSE` to `ros_validation()` to keep original rule severities.
-
-The Warning findings card states which policy was used. Invalid dates remain findings.
-
-## Open the report
-
-The output contains `index.html`, `summary.csv`, `findings.csv` and report assets.
-
-Serve the whole directory over HTTP so the report can load its data. For a local preview, use `servr`:
-
-```{r, eval=FALSE}
-install.packages("servr") # Once, for local report previews
-servr::httd(dir = output, browser = TRUE)
+```{r load-validator, eval=FALSE}
+library(ros.form.validation)
 ```
 
-Keep the R session running while viewing the report. Use `servr::daemon_stop()` when finished.
+Choose the gear and version of your workbook. This example uses longline 4.2.0.
 
-The status card states the validation outcome. Review findings and unfinished checks before accepting the form.
+```{r select-form, eval=FALSE}
+validation_plan <- load_ros_validation_plan(
+  name = ros.form.model::ROS_GEAR_LL,
+  version = ros.form.model::ROS_FORM_VERSION_4_2_0
+)
+```
 
-See [Understand results](understand-results.html) for the meaning of each status and the available CSV downloads.
+Run the validation with your workbook and catalogue configuration.
 
-## Correct and validate again
+```{r run-validation, eval=FALSE}
+workbook_path <- "submitted-form.xlsx"
+report_directory <- create_ros_validation_output_path(workbook_path)
+
+validation_result <- validate_ros_workbook(
+  workbook_path,
+  directory = report_directory,
+  plan = validation_plan,
+  references_configuration = catalogue_sources
+)
+```
+
+When validation starts, R loads the required catalogue tables. If you see `Password for ROS_REGISTRY_PASSWORD`, enter the password for your registry account.
+
+## 5. Review the validation results
+
+> Open the report in your browser and inspect the findings.
+
+Open the report from the same R session you used to run validation.
+
+```{r open-report, eval=FALSE}
+validation_preview <- form.validation::preview_validation_report(
+  file.path(report_directory, "index.html")
+)
+```
+
+R prints the preview URL in the console, for example `http://127.0.0.1:4321/index.html`. If the browser does not open automatically, copy that URL into its address bar. Keep R running while you browse.
+
+In the report, read the **status** card first. Use the sheet tabs to review findings and locate the affected cells in the workbook. Check **unfinished checks** to see whether any rules could not complete. [Understand results](understand-results.html)
+
+When you finish reviewing the report, stop the local server from R.
+
+```{r stop-report, eval=FALSE}
+validation_preview$stop_server()
+```
+
+## 6. Rerun a validation
+
+> Validate a corrected copy and keep both reports.
 
 Keep the original submission. Save corrections in a separate form and rerun with a new output directory.
 
-Use [Validate a collection](validate-collection.html) when you need saved results and resumable processing.
+## What's next?
+
+- [Learn how to validate a collection of workbooks](validate-collection.html) organised by year, country and gear.
+- [Explore advanced validation topics](advanced-validation.html)

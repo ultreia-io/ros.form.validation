@@ -1,0 +1,40 @@
+---
+title: "Advanced validation"
+output: html_document
+---
+
+## Use a catalogue snapshot
+
+> Prepare the catalogue tables once and reuse them across validations.
+
+Follow [Prepare a snapshot](https://ultreia-io.github.io/ros.form.model/articles/catalogue-03-snapshot.html#prepare-snapshots) in the `ros.form.model` guide to save the catalogue tables and lookup settings locally. Select the models you plan to validate and save the snapshot in `ros-catalogue-snapshot/`.
+
+In `validate_ros_workbook()` or `create_ros_validation_batch_plan()`, use `references_snapshot = "ros-catalogue-snapshot"` in place of `references_configuration`. R verifies and loads the tables from that directory without contacting the servers. Keep the folder together when moving or sharing it.
+
+## Validation options
+
+Text-cell boundaries are trimmed by readxl before validation, regardless of the declared field type.
+
+Whole values `-`, `NA` and `NULL` become missing before coercion, ignoring case.
+
+Typed fields, including email, also treat `UNKNOWN` and `UNKNOW` as missing.
+
+Text and fields with catalogue bindings retain unknown markers for validation. Mandatory fields still require a value.
+
+Internal whitespace is preserved. Numeric text and TRUE/T/YES/Y or FALSE/F/NO/N are converted by declared field type.
+
+ISO datetimes require Z or an explicit offset and are normalized to UTC; minute precision receives zero seconds.
+
+Date fields accept day-first `D/M/YYYY` and year-first `YYYY.M.D`, with optional leading zeros on day and month.
+
+Dates require four-digit years and valid calendar components. Month-first dates and placeholders remain findings.
+
+Numeric booleans, partial dates and ambiguous numeric separators remain findings.
+
+Pass `trim_ws = FALSE` to `validate_ros_workbook()` to retain surrounding whitespace.
+
+META content errors are warnings by default. Structure checks and unfinished execution keep their usual status.
+
+Pass `meta_as_warnings = FALSE` to `load_ros_validation_plan()` to keep original rule severities.
+
+The Warning findings card states which policy was used. Invalid dates remain findings.

@@ -1,77 +1,94 @@
-# Developing ros.form.validation
+# Maintainer guide
 
 `develop` is the integration branch. `main` contains releases. Implementation branches use `feature/`.
 
-Rules live under `inst/rules/<version>/`, separately for each gear:
+## Code organization
 
-- `<gear>-validation.yaml`: validation process.
-- `<gear>-structure-validation.yaml`: sheet order and dimensions.
-- `<gear>-generated-validation.yaml`: generated field checks.
-- `<gear>-business-validation.yaml`: handwritten business checks.
+All files under `R/` share the package namespace.
 
-After changing a form in `ros.form.model`, regenerate the rules for that version:
+| File | Responsibility |
+|---|---|
+| `batch.R` | Validate a collection of submitted forms with `run_ros_validation_batch()`. |
+| `business.R` | Implement callbacks for registry checks and unresolved rule definitions. |
+| `inputs.R` | Discover workbooks, load catalogue snapshots and prepare individual forms for validation. |
+| `pipeline.R` | Run a saved batch plan, write its reports and build its publication. |
+| `plan.R` | Create and read batch plans with the selected inputs, rules and catalogue data. |
+| `publication.R` | Prepare the publication directory and add titles and breadcrumbs to its reports. |
+| `report.R` | Render the HTML report for one validation result. |
+| `validation.R` | Load the validation plan for a gear and form version and apply it to submitted data. |
+
+## Validation rules
+
+Each directory under `inst/rules/<version>/` contains four YAML files per gear.
+
+| File | Contents |
+|---|---|
+| `<gear>-validation.yaml` | The validation process and the rule files it loads. |
+| `<gear>-structure-validation.yaml` | Checks for sheet order and dimensions. |
+| `<gear>-generated-validation.yaml` | Field checks generated from the form model. |
+| `<gear>-business-validation.yaml` | Handwritten ROS business checks. |
+
+After a change to a ROS form model, regenerate the rules for the affected version. For example, run the following command for version 3.3.0.
 
 ```sh
 Rscript tools/generate-validation.R --version 3.3.0
 ```
 
-Generation preserves handwritten business files. Extra business files and callbacks use the `business` and `checks` arguments.
+The generator preserves the handwritten business file. To extend a validation plan, pass additional business files to `load_ros_validation_plan()` with `business` and callbacks with `checks`.
 
-Install the dependency versions declared in `DESCRIPTION`, then load this package:
+## Batch validation and publication
 
-```r
-pkgload::load_all(".")
-roxygen2::roxygenise()
-```
+* **`form.validation`** saves batch plans, runs and resumes validation, stores results, renders reports and prepares publications.
+* **`ros.form.validation`** finds submitted forms, selects their ROS form models and catalogues, groups reports, applies IOTC branding and handles uploads.
+
+### From submitted forms to a publication
+
+| Stage | What happens |
+|---|---|
+| Plan | Scan the inputs once. Record their hashes, the jobs, form models, rules and catalogue values. Jobs with no forms retain their catalogue settings and skip index preparation. Create a new plan if an input changes. |
+| Validate | Run the planned checks and save each form’s typed result under `validation/results/`. |
+| Report | Read the saved results to generate individual and aggregate reports. Reports can be regenerated independently of validation. |
+| Prepare publication | Verify stage completion, checksums, report counts and links. Add report navigation and write the publication manifest. |
+
+### Files to keep and share
+
+| File or directory | Purpose |
+|---|---|
+| `plan.rds` and `resources/` | Keep these with the local batch. They contain private paths and the resources saved when planning. |
+| `plan.json` | Describes the batch using relative input paths and grouping information. The published copy also includes validation statuses and report links. |
+| `publication.json` | Lists the files prepared for sharing and their SHA-256 checksums. |
+
+### Report navigation and assets
+
+An individual report accepts a parent aggregate URL through `parent_report`. Use `parent_report = NULL` for a standalone report. When preparing a publication, the package adds breadcrumbs to each copied report so readers can navigate to every parent aggregate. The links use the configured report filename.
+
+HTML templates, JavaScript and CSS are maintained as separate resources. Shared assets have filenames derived from their contents.
 
 ## Local verification
 
-Install development dependencies first. Regenerate documentation for any sibling packages you modify.
-
-Commit generated `man/*.Rd` files and `NAMESPACE` alongside their roxygen source changes.
+Install the dependency versions declared in `DESCRIPTION`, the development tools and LaTeX. Run the check from the package root.
 
 ```sh
 Rscript tools/check.R
-Rscript tools/build-site.R
 ```
 
-The check script uses matching sibling versions or installed dependencies. Archives and checks go under `build/`.
+| Step | What to review |
+|---|---|
+| Generate documentation | Review changes to `man/*.Rd` and `NAMESPACE`. Commit them with the R source changes that generated them. |
+| Run tests | Exercise ROS rules, workbook validation and publication using synthetic local data. |
+| Build and check the package | The script builds the source archive and runs `R CMD check --as-cran`, including CRAN incoming checks and the PDF manual. It uses the same CRAN mirror as CI. Find the archive under `build/` and the results in `build/ros.form.validation.Rcheck/00check.log`. |
+| Build the website | Open `docs/index.html` to review the rendered documentation. |
 
-The documentation site goes under `docs/`.
+### GitHub Actions checks
 
-Single reports accept `parent_report = NULL` to omit navigation, or a URL to link to a parent aggregate.
+* **Build** checks routine changes on Linux with R release.
+* **Check All Platforms** runs on Linux with R release and R-devel, and on macOS and Windows with R release. Start it from the repository’s **Actions** tab.
 
-Publication preparation adds breadcrumbs to copied reports for every ancestor aggregate, using the configured report filename.
-
-## Pipeline responsibilities
-
-`form.validation` owns saved plans, execution, resume, result storage, rendering and publication preparation.
-
-`ros.form.validation` supplies input discovery, model and reference selection, grouping, IOTC branding and uploading.
-
-Planning scans inputs once and records hashes, jobs, form definitions, rules and prepared reference values.
-
-Empty jobs retain references without preparing unused lookup indexes. Changed inputs require a new plan.
-
-Validation stores typed results under `validation/results/`. Reporting uses these saved results.
-
-Local `plan.rds` and `resources/` contain private paths and frozen resources; keep them with the raw batch.
-
-Public `plan.json` contains relative inputs and grouping metadata; publication adds statuses and report links.
-
-Publication preparation checks stage completion, checksums, report counts and links before finalizing its tree.
-
-`publication.json` lists the prepared artifacts and their SHA-256 checksums.
-
-HTML templates, JavaScript and CSS are separate resources. Shared assets use content-based filenames.
-
-## Release
-
-Release `ros.form.model` before `ros.form.validation`, then pin its release tag in `Remotes`.
+## GitHub Release
 
 1. **Prepare the release on `develop`:**
 
-   1. **Prepare the release files:** update the version in `DESCRIPTION`, finalize `NEWS.md` and documentation.
+   1. **Prepare the release files:** update the version in `DESCRIPTION`, finalize `NEWS.md` and documentation, and prepare `cran-comments.md` for a CRAN submission.
    2. **Perform the [local checks](#local-verification).**
    3. **Commit the changes:** use `[ros.form.validation] Release <version>`.
    4. **Push the release commit.**
@@ -80,11 +97,50 @@ Release `ros.form.model` before `ros.form.validation`, then pin its release tag 
 
    1. Open **Actions → Start Release**.
    2. Click **Run workflow**, select `develop`, then click **Run workflow** to confirm.
-   3. Open the release PR created by the workflow.
+   3. The workflow checks the selected commit on all four environments and saves the checked Linux archive.
+   4. After all four checks pass, it opens the release PR at the checked commit.
 
 3. **Merge the release PR:**
 
-   1. **Wait for the checks:** all checks on the release PR must be green.
-   2. **Merge:** click **Merge pull request**, then **Confirm merge**.
+   1. Review the release PR and merge it. Its checks already passed in **Start Release**.
+   2. Merging starts **Publish Release**, which verifies that the merged files match the checked candidate.
 
-**Publish Release** publishes the package, checksum and documentation automatically.
+**Publish Release** publishes the checked archive and checksum, then deploys the documentation.
+
+If the merge changes the checked files, update `develop` and rerun **Start Release** before merging a new PR.
+
+### Enable CRAN submission
+
+Leave CRAN submission disabled until the package and its required dependencies are ready for CRAN.
+
+1. Open the repository's **Settings → Secrets and variables → Actions → Variables**.
+2. Click **New repository variable** and set `SUBMIT_TO_CRAN` to `true`.
+
+To disable submission, remove the variable or set it to `false`.
+
+## Manual CRAN submission
+
+Use this fallback only if the release has not already been submitted by CI.
+
+Start from a clean working tree. Replace `version` with the release version to submit.
+
+```sh
+# Fetch the published release tags.
+git fetch origin --tags
+# Check out the release tag.
+git switch --detach version
+```
+
+Run these commands in R from the package root, with `devtools` installed.
+
+```r
+# Build and run R CMD check --as-cran, including the PDF manual and incoming checks.
+devtools::check(args = "--as-cran", manual = TRUE, remote = TRUE, error_on = "warning")
+
+# After resolving errors and warnings and reviewing NOTES, submit the release to CRAN.
+devtools::submit_cran()
+```
+
+This manual route rebuilds from the release tag. CI submits the existing GitHub archive unchanged.
+
+Confirm CRAN's email, then wait for its checks and response.

@@ -9,28 +9,31 @@ The `tools/` scripts are repository tools; they are not included in the installe
 
 Install the development packages listed on the home page. Run these commands from the repository root.
 
-The shell example uses a POSIX shell and `date`. Edit the input path before running it.
+The shell example uses a POSIX shell and `date`. Edit the input and catalogue configuration paths before running it.
 
-Set `ROS_REGISTRY_AUTHORIZATION` to the HTTP Authorization header for the separate
-`ros-registries` account. For Basic Auth, its value is `Basic ` followed by the
-base64 encoding of `ros-registries:<password>`. Keep the value out of source files
-and shell history.
+For a hosted registry, follow the authentication instructions in the [Configure catalogue sources](https://ultreia-io.github.io/ros.form.model/articles/catalogue-02-sources.html#hosted-catalogues).
 
 ## Prepare reports from the command line
 
 ```sh
-references="output/references-$(date -u +%Y-%m-%dT%H%M%SZ)"
-Rscript tools/prepare-reference-snapshots.R \
-  --code-lists https://ros.ultreia.io/references/code_lists/ \
-  --registries https://ros.ultreia.io/references/registries/ \
-  --output "$references"
+snapshot="output/catalogue-snapshot-$(date -u +%Y-%m-%dT%H%M%SZ)"
+Rscript - /path/to/catalogues-sources.yaml "$snapshot" <<'RSCRIPT'
+library(ros.form.model)
+
+args <- commandArgs(trailingOnly = TRUE)
+models <- unlist(lapply(ROS_AVAILABLE_FORM_VERSIONS, function(version) {
+  lapply(ROS_AVAILABLE_GEARS, load_ros_form_model, form_version = version)
+}), recursive = FALSE)
+
+prepare_ros_catalogue_snapshot(args[[2L]], sources_path = args[[1L]], models = models)
+RSCRIPT
 
 batch="output/ros-validation-$(date -u +%Y-%m-%dT%H%M%SZ)"
 
 Rscript tools/validation.R plan \
   --input /path/to/ros-input-data \
   --versions 3.3.0,4.0.0,4.1.0 \
-  --references "$references" \
+  --references "$snapshot" \
   --output "$batch"
 
 Rscript tools/validation.R validate --plan "$batch"
@@ -40,7 +43,7 @@ Rscript tools/validation.R build-publication --plan "$batch" \
 ```
 
 The preparation step verifies catalogue and CSV checksums, then copies only the
-tables declared by the ROS models. The resulting snapshot covers all three versions.
+tables declared by the supported ROS models. The plan selects the versions to validate.
 
 Use `--country`, `--year` and `--gear` on the planning command to restrict inputs.
 

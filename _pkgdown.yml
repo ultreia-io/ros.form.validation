@@ -12,17 +12,19 @@ navbar:
     right: [search, github, lightswitch]
 reference:
   - title: Public API
-    contents: [ros_validation, validate_ros, write_ros_validation_report]
+    contents: [load_ros_validation_plan, validate_ros_data, write_ros_validation_report]
   - title: Versioned input pipeline
-    contents: [ros_validation_inputs, read_ros_references, prepare_ros_reference_snapshots, validate_ros_file, validate_ros_inputs]
+    contents: [find_ros_workbooks, read_ros_validation_snapshot, create_ros_validation_output_path, validate_ros_workbook]
   - title: Planned batch workflow
-    contents: [plan_ros_validation, read_ros_validation_plan, validate_ros_plan, write_ros_reports, build_ros_publication, prepare_ros_publication]
+    contents: [create_ros_validation_batch_plan, read_ros_validation_batch_plan, validate_ros_batch, write_ros_batch_reports, run_ros_validation_batch, prepare_ros_batch_publication]
 articles:
   - title: Practical guides
-    navbar: Guides
+    navbar: Articles
     contents:
+      - articles/terminology
       - articles/validate-one-form
       - articles/validate-collection
+      - articles/advanced-validation
       - articles/understand-results
       - articles/resume-and-share
       - articles/operator-workflow
