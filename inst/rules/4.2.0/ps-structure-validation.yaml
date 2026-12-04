@@ -6,8 +6,8 @@ model:
 stage: structure
 sheets:
   META:
-    min_rows: 21
-    columns: 7
+    cell_rows: 21
+    cell_columns: 7
   O-INFO:
     columns: 24
   V-INFO:
