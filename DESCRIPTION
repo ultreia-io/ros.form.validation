@@ -17,7 +17,7 @@ Encoding: UTF-8
 Depends: R (>= 4.1.0)
 Imports: form.model (>= 0.9.0), form.validation (>= 0.9.0),
     ros.form.model (>= 0.5.0), servr
-Suggests: yaml, cellranger, digest, jsonlite, readxl
+Suggests: yaml, cellranger, digest, jsonlite, readxl, openxlsx
 Roxygen: list(markdown = TRUE)
 Config/Needs/website: pkgdown, htmltools
 Config/roxygen2/version: 8.1.1
