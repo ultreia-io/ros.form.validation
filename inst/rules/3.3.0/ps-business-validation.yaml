@@ -3,5 +3,5 @@ rules_version: 1.0.0
 model:
   id: ps
   version: 3.3.0
-stage: business
-rules: {}
+stages:
+  fields: {}

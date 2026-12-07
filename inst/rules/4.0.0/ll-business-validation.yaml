@@ -1,5 +1,5 @@
 schema_version: 1.0.0
 rules_version: 1.0.0
 model: {id: ll, version: 4.0.0}
-stage: business
-rules: {}
+stages:
+  fields: {}
