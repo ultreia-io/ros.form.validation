@@ -9,7 +9,7 @@ main <- function(args) {
   if (length(args) == 3L && args[[2L]] == "--host") host <- args[[3L]] else
     if (length(args) != 1L) stop("Expected a prepared directory and optional --host", call. = FALSE)
   if (!grepl("^[A-Za-z0-9][A-Za-z0-9_.@-]*$", host)) stop("Invalid SSH host", call. = FALSE)
-  for (package in c("jsonlite", "digest")) {
+  for (package in c("jsonlite", "form.model")) {
     if (!requireNamespace(package, quietly = TRUE)) stop("Publication requires ", package, call. = FALSE)
   }
   script <- sub("^--file=", "", grep("^--file=", commandArgs(), value = TRUE)[[1L]])
@@ -40,7 +40,7 @@ main <- function(args) {
   for (i in seq_along(paths)) {
     path <- file.path(directory, paths[[i]])
     if (!startsWith(normalizePath(path, mustWork = TRUE), paste0(directory, "/")) ||
-        !identical(digest::digest(file = path, algo = "sha256"), manifest$files[[i]]$sha256)) {
+        !identical(form.model::compute_file_sha256(path), manifest$files[[i]]$sha256)) {
       stop("Publication checksum mismatch: ", paths[[i]], call. = FALSE)
     }
   }
@@ -84,10 +84,8 @@ main <- function(args) {
   run("ssh", c(host, paste("mv", shQuote(remote_landing), shQuote(paste0(destination, "/index.html")))))
   cat(sprintf("Published %s individual and %s aggregate reports: https://ros.ultreia.io/validation/%s/\n",
               manifest$individual_reports, manifest$aggregate_reports, batch))
-  if (!is.null(manifest$reference_reports) && manifest$reference_reports > 0L)
-    cat(sprintf("Included %s code-list evidence report.\n", manifest$reference_reports))
-  if (!is.null(manifest$registry_reports) && manifest$registry_reports > 0L)
-    cat(sprintf("Included %s registry evidence report.\n", manifest$registry_reports))
+  for (catalogue in manifest$catalogue_reports) if (catalogue$reports > 0L)
+    cat(sprintf("Included %s %s evidence reports.\n", catalogue$reports, catalogue$label))
   if (!is.null(manifest$primary_key_reports) && manifest$primary_key_reports > 0L)
     cat(sprintf("Included %s primary-key evidence reports.\n", manifest$primary_key_reports))
   if (!is.null(manifest$conversion_reports) && manifest$conversion_reports > 0L)
