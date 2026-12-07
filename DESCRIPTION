@@ -18,6 +18,7 @@ Depends: R (>= 4.1.0)
 Imports: ros.form.model (== 0.3.0), form.model (== 0.5.1),
     form.validation (== 0.6.0), form.references (== 0.2.1)
 Suggests: yaml, cellranger, digest, jsonlite, readxl
+Config/Needs/coverage: covr, xml2
 Roxygen: list(markdown = TRUE)
 Config/Needs/website: pkgdown, htmltools
 Config/roxygen2/version: 8.1.1
