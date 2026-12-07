@@ -6,24 +6,27 @@
 \usage{
 validate_ros_workbook(
   path,
-  directory,
+  directory = create_ros_validation_output_path(path),
   plan,
   references = list(),
   source = path,
   log = message,
   assets_directory = "report-assets",
   report_filename = "index.html",
-  trim_ws = TRUE
+  trim_ws = TRUE,
+  references_configuration = NULL,
+  references_snapshot = NULL
 )
 }
 \arguments{
 \item{path}{Input XLSX file, left unchanged.}
 
-\item{directory}{New output directory for this input.}
+\item{directory}{New output directory for this input. By default, use
+\code{\link[=create_ros_validation_output_path]{create_ros_validation_output_path()}} to place the report next to the workbook.}
 
 \item{plan}{A ROS validation plan, reusable across inputs.}
 
-\item{references}{Explicit reference snapshots, reusable across inputs.}
+\item{references}{Prepared reference indexes, reusable across inputs.}
 
 \item{source}{Input label appended to the report heading and page title, and used in CSV output; defaults to \code{path}.}
 
@@ -35,6 +38,14 @@ validate_ros_workbook(
 
 \item{trim_ws}{Trim text-cell boundaries through readxl? Defaults to TRUE.
 Applies regardless of declared model type; the workbook is left unchanged.}
+
+\item{references_configuration}{Path to the catalogue sources YAML.
+The ROS table definitions and lookup settings are supplied automatically.
+Catalogue tables are loaded from their configured sources using the cache.
+R securely prompts for a private catalogue password when needed.}
+
+\item{references_snapshot}{Path to a verified local catalogue snapshot.
+Use one of \code{references_configuration}, \code{references_snapshot} or \code{references}.}
 }
 \value{
 The validation result, invisibly. Writes the HTML report, summary.csv and findings.csv.

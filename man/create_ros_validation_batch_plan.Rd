@@ -6,21 +6,23 @@
 \usage{
 create_ros_validation_batch_plan(
   input,
-  references,
+  references = NULL,
   versions,
   output = NULL,
   country = NULL,
   year = NULL,
   gear = "all",
   meta_as_warnings = TRUE,
-  trim_ws = TRUE
+  trim_ws = TRUE,
+  references_configuration = NULL,
+  references_snapshot = NULL
 )
 }
 \arguments{
 \item{input}{Classified input root.}
 
-\item{references}{One reference directory, or a named character vector mapping
-each selected model version to its reference directory.}
+\item{references}{Existing way of supplying snapshot paths. Use
+\code{references_snapshot} in new calls.}
 
 \item{versions}{Explicit model versions to include, including versions without inputs.}
 
@@ -36,6 +38,14 @@ to retain original rule severities. The choice is saved with the result.}
 
 \item{trim_ws}{Trim text-cell boundaries through readxl? Defaults to TRUE.
 Applies regardless of declared model type; the workbook is left unchanged.}
+
+\item{references_configuration}{Path to the catalogue sources YAML.
+The ROS table definitions and lookup settings are supplied automatically.
+Catalogue tables are loaded from their configured sources using the cache.
+R securely prompts for a private catalogue password when needed.}
+
+\item{references_snapshot}{A catalogue snapshot directory, or a named character
+vector mapping each selected form version to its snapshot directory.}
 }
 \value{
 A neutral \code{validation_batch_plan}, also saved as \code{plan.rds}.
@@ -50,4 +60,7 @@ future report navigation. Private paths and frozen resources stay in local RDS
 files. Each selected version/gear combination is recorded, even with no forms.
 Input hashes bind validation to the planned files. Use a new plan after changing
 inputs or validation resources. Later stages never discover additional inputs.
+With a catalogue configuration, planning loads tables for the forms in the
+batch and saves the prepared references with the plan. Later stages reuse
+those values without rereading the configuration file or its credentials.
 }
