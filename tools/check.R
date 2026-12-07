@@ -35,4 +35,4 @@ run_command(r_executable, c("CMD", "check", "--as-cran", "--output=build",
   shQuote(file.path("build", package_archive))))
 
 # Build the website with standard pkgdown.
-run_command(rscript_executable, c("-e", shQuote("pkgdown::build_site()")))
+run_command(rscript_executable, "tools/build-site.R")
