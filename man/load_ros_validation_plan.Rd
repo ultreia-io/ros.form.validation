@@ -32,7 +32,7 @@ to retain original rule severities. The choice is saved with the result.}
 A \code{validation_plan} for \code{form.validation::validate_data()}.
 }
 \description{
-Read the installed process: structure first, then generated and business checks.
+Load the generated file followed by the packaged business file when present.
 Additional business files use explicitly supplied R callbacks; no file is
 sourced and no YAML expression is evaluated.
 }

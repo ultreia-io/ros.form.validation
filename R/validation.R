@@ -1,6 +1,6 @@
 #' Load versioned ROS validation rules
 #'
-#' Read the installed process: structure first, then generated and business checks.
+#' Load the generated file followed by the packaged business file when present.
 #' Additional business files use explicitly supplied R callbacks; no file is
 #' sourced and no YAML expression is evaluated.
 #' @param name Workbook model: `ros.form.model::ROS_GEAR_LL` (longline) or
@@ -24,18 +24,14 @@
 load_ros_validation_plan <- function(name, version,
                            business = NULL, checks = list(), meta_as_warnings = TRUE) {
   check_meta_as_warnings(meta_as_warnings)
-  model <- ros.form.model::resolve_ros_lookups(ros.form.model::load_ros_form_model(name, version))
+  model <- ros.form.model::load_ros_form_model(name, version)
+  model <- ros.form.model::resolve_ros_lookups(model)
   directory <- system.file("rules", version, package = "ros.form.validation", mustWork = TRUE)
-  path <- file.path(directory, paste0(name, "-validation.yaml"))
   builtin <- list(registry_match = registry_match, source_issue = source_issue)
   form.model::require_unique_named_list(checks, "checks")
   if (any(names(checks) %in% names(builtin))) stop("Built-in ROS callbacks cannot be replaced", call. = FALSE)
-  if (!is.null(business) && (!is.character(business) || anyNA(business) || any(!nzchar(business)))) {
-    stop("business must contain explicit YAML filenames", call. = FALSE)
-  }
-  plan <- form.validation::read_validation_plan_from_process(path, model, c(builtin, checks),
-    business = if (is.null(business)) character() else business)
-  attr(plan$model, "reference_lookups") <- attr(model, "reference_lookups", exact = TRUE)
+  plan <- form.validation::load_named_validation_plan(name, directory, model = model,
+    checks = c(builtin, checks), business = if (is.null(business)) character() else business)
   if (meta_as_warnings) {
     plan$rules <- lapply(plan$rules, function(rule) {
       sheets <- c(rule$sheet, rule$parameters$sheet)
