@@ -7,9 +7,9 @@
 #'   each selected model version to its reference directory.
 #' @param versions Explicit model versions to include, including versions without inputs.
 #' @param output New batch directory; defaults to `output/ros-validation-<UTC timestamp>`.
-#' @inheritParams validate_ros_file
-#' @inheritParams ros_validation_inputs
-#' @inheritParams ros_validation
+#' @inheritParams validate_ros_workbook
+#' @inheritParams find_ros_workbooks
+#' @inheritParams load_ros_validation_plan
 #' @return A neutral `validation_batch_plan`, also saved as `plan.rds`.
 #' @details `plan.json` contains portable relative paths and grouping metadata for
 #'   future report navigation. Private paths and frozen resources stay in local RDS
@@ -17,13 +17,13 @@
 #'   Input hashes bind validation to the planned files. Use a new plan after changing
 #'   inputs or validation resources. Later stages never discover additional inputs.
 #' @export
-plan_ros_validation <- function(input, references, versions, output = NULL,
+create_ros_validation_batch_plan <- function(input, references, versions, output = NULL,
                                 country = NULL, year = NULL, gear = "all", meta_as_warnings = TRUE, trim_ws = TRUE) {
   # Configure the callback now; the batch invokes it only during validation.
   reader <- ros_workbook_reader_supplier(trim_ws)
   check_meta_as_warnings(meta_as_warnings)
   if (missing(versions) || !is.character(versions) || !length(versions) ||
-      anyNA(versions) || any(!versions %in% ros.form.model::ROS_FORM_VERSIONS))
+      anyNA(versions) || any(!versions %in% ros.form.model::ROS_AVAILABLE_FORM_VERSIONS))
     stop("Supply supported model versions explicitly", call. = FALSE)
   versions <- unique(versions)
   gears <- ros_batch_gears(gear)
@@ -47,7 +47,7 @@ plan_ros_validation <- function(input, references, versions, output = NULL,
   if (startsWith(paste0(output, "/"), paste0(input, "/")))
     stop("Batch output must be outside the input tree", call. = FALSE)
   resources <- stats::setNames(lapply(versions, function(version) {
-    rules_plans <- stats::setNames(lapply(gears, ros_validation, version = version,
+    rules_plans <- stats::setNames(lapply(gears, load_ros_validation_plan, version = version,
       meta_as_warnings = meta_as_warnings), gears)
     rules_plans <- lapply(rules_plans, function(rules_plan) {
       rules_plan$metadata$options$trim_ws <- trim_ws
@@ -56,7 +56,7 @@ plan_ros_validation <- function(input, references, versions, output = NULL,
     })
     active <- unique(tolower(files$gear[files$model_version == version]))
     preparation_plans <- if (length(active)) rules_plans[active] else rules_plans
-    list(plans = rules_plans, references = read_ros_references(references[[version]], preparation_plans,
+    list(plans = rules_plans, references = read_ros_validation_snapshot(references[[version]], preparation_plans,
       prepare = length(active) > 0L))
   }), versions)
   jobs <- expand.grid(model_version = versions, gear = gears, stringsAsFactors = FALSE)
@@ -65,7 +65,7 @@ plan_ros_validation <- function(input, references, versions, output = NULL,
   jobs$plan <- jobs$gear
   files$job <- paste(files$model_version, tolower(files$gear), sep = "-", recycle0 = TRUE)
   files$title <- paste("ROS validation report -", tolower(files$gear), "-", files$relative, recycle0 = TRUE)
-  form.validation::validation_batch_plan(files, jobs, resources, output,
+  form.validation::write_validation_batch_plan(files, jobs, resources, output,
     group_columns = c("year", "country", "gear", "version"), identity_columns = c("gear", "version"),
     model_versions = versions, packages = c("ros.form.validation", "ros.form.model"),
     metadata = list(consumer = "ros.form.validation", input = input,
@@ -80,7 +80,7 @@ plan_ros_validation <- function(input, references, versions, output = NULL,
 #' @details RDS files are local application artifacts; read only plans you trust.
 #'   Reading a plan does not scan inputs or reopen reference CSV files.
 #' @export
-read_ros_validation_plan <- function(plan) {
+read_ros_validation_batch_plan <- function(plan) {
   batch_plan <- form.validation::read_validation_batch_plan(plan)
   if (!identical(batch_plan$metadata$consumer, "ros.form.validation")) stop("Expected a ROS batch plan", call. = FALSE)
   batch_plan

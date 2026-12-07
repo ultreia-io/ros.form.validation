@@ -12,7 +12,7 @@ write_ros_validation_report(
 )
 }
 \arguments{
-\item{result}{A result from \code{\link[=validate_ros]{validate_ros()}}.}
+\item{result}{A result from \code{\link[=validate_ros_data]{validate_ros_data()}}.}
 
 \item{path}{Destination HTML filename.}
 
@@ -29,8 +29,8 @@ The existing validation result is reused; no workbook is read or revalidated.
 }
 \examples{
 if (interactive()) {
-  result <- validate_ros(
-    name = ros.form.model::ROS_FORM_LL, data = list(), source = "submission.xlsx",
+  result <- validate_ros_data(
+    name = ros.form.model::ROS_GEAR_LL, data = list(), source = "submission.xlsx",
     version = ros.form.model::ROS_FORM_VERSION_4_1_0
   )
   write_ros_validation_report(result, tempfile(fileext = ".html"))

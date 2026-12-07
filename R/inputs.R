@@ -1,7 +1,7 @@
 #' Find classified ROS input workbooks
 #' @param directory Root containing `<year>/<country>/<gear>/v<version>/*.xlsx`.
 #' @param country,year Optional exact values; vectors select several values.
-#' @param gear `"all"`, `ros.form.model::ROS_FORM_LL`, `ros.form.model::ROS_FORM_PS`, or both gear constants.
+#' @param gear `"all"`, `ros.form.model::ROS_GEAR_LL`, `ros.form.model::ROS_GEAR_PS`, or both gear constants.
 #' @param version Required exact form version; selects only its matching `v<version>` directory.
 #' @return A data frame with path, relative path, gear, year, and country.
 #' @details Filters intersect. Country filters are case-insensitive; gear filters
@@ -9,13 +9,13 @@
 #'   Classification selects candidates; structure is checked against the chosen version.
 #'   Filenames are preserved; Excel lock files and other version directories are excluded.
 #' @export
-ros_validation_inputs <- function(directory, country = NULL, year = NULL, gear = "all",
+find_ros_workbooks <- function(directory, country = NULL, year = NULL, gear = "all",
                                   version) {
   if (missing(version)) stop("Supply an explicit ROS data-model version", call. = FALSE)
   if (!is.character(version) || length(version) != 1L || is.na(version) ||
-      !version %in% ros.form.model::ROS_FORM_VERSIONS) {
+      !version %in% ros.form.model::ROS_AVAILABLE_FORM_VERSIONS) {
     stop("Unsupported ROS data-model version; available versions: ",
-         paste(ros.form.model::ROS_FORM_VERSIONS, collapse = ", "), ".", call. = FALSE)
+         paste(ros.form.model::ROS_AVAILABLE_FORM_VERSIONS, collapse = ", "), ".", call. = FALSE)
   }
   files <- scan_ros_inputs(directory, version, country, year, gear)
   files$gear <- tolower(files$gear)
@@ -41,7 +41,7 @@ scan_ros_inputs <- function(directory, versions, country = NULL, year = NULL, ge
 }
 
 ros_batch_gears <- function(gear) {
-  forms <- ros.form.model::ROS_FORMS
+  forms <- ros.form.model::ROS_AVAILABLE_GEARS
   if (identical(gear, "all")) return(forms)
   if (!is.character(gear) || !length(gear) || anyNA(gear) ||
       any(!gear %in% forms))
@@ -49,107 +49,19 @@ ros_batch_gears <- function(gear) {
   unique(gear)
 }
 
-#' Load explicit local CSV reference snapshots
-#' @param directory Folder containing `code_lists/` and `registries/`.
-#' @param plans Named validation plans for the selected gears.
-#' @param prepare Whether to prepare lookup indexes. Use FALSE when freezing
-#'   references for jobs without inputs; values and provenance are still retained.
-#' @return References for the engine, with a `provenance` attribute recording
-#'   CSV paths, SHA-256 digests, and missing declarations.
-#' @details Code lists read `code` and optional `code_orig` aliases. Original
-#'   codes are trimmed like the legacy reader; blank and unusable originals are excluded.
-#'   Bundled ROS aliases are checked against the supplied canonical codes and
-#'   apply to every model version using the corresponding code list.
-#'   Registry declarations identify a table; each field binding selects a column.
-#'   Bundled registry aliases apply to the relevant table and column, with
-#'   targets checked against the supplied registry values.
-#'   Codes stay character; duplicate
-#'   registry values are retained. Empty keys are excluded. No database is used.
-#'   Missing files or columns remain missing snapshots, never empty valid ones.
-#'   Registry indexes are prepared once using each model field's matching
-#'   strategy and the shared aliases. Code-list keys and aliases are also prepared
-#'   once for the batch. Reload after changing snapshots or rules.
+#' Prepare shared ROS references for validation
+#' @param directory Folder containing code_lists and registries.
+#' @param plans Selected validation plans.
+#' @param prepare Prepare lookup caches for active jobs?
+#' @return Shared snapshots with validation lookup caches when requested.
 #' @export
-read_ros_references <- function(directory, plans, prepare = TRUE) {
+read_ros_validation_snapshot <- function(directory, plans, prepare = TRUE) {
   if (!is.logical(prepare) || length(prepare) != 1L || is.na(prepare))
     stop("prepare must be TRUE or FALSE", call. = FALSE)
-  directory <- normalizePath(directory, mustWork = TRUE)
-  code_ids <- unique(unlist(lapply(plans, function(plan)
-    vapply(Filter(function(r) r$kind %in% c("reference", "code_list"), plan$rules),
-      `[[`, character(1), "value")), use.names = FALSE))
-  registry_ids <- unique(unlist(lapply(plans, function(plan)
-    lapply(plan$rules, function(r) if (r$kind == "registry")
-      registry_reference_id(r$value) else
-      r$parameters$reference)), use.names = FALSE))
-  ids <- unique(c(code_ids, registry_ids))
-  bundled_aliases <- ros_code_list_aliases()
-  registry_aliases <- ros_registry_aliases()
-  tables <- new.env(parent = emptyenv())
-  refs <- list(); provenance <- list()
-  for (id in ids) {
-    parts <- strsplit(id, ".", fixed = TRUE)[[1]]
-    registry <- id %in% registry_ids
-    table <- paste(parts[1:2], collapse = ".")
-    column <- if (registry) parts[[3]] else "code"
-    path <- file.path(directory, if (registry) "registries" else "code_lists", paste0(table, ".csv"))
-    if (!exists(path, tables, inherits = FALSE)) {
-      tables[[path]] <- if (!file.exists(path)) list(data = NULL, sha256 = NULL) else list(
-        data = utils::read.csv(path, colClasses = "character", check.names = FALSE,
-          na.strings = "", strip.white = FALSE, fileEncoding = "UTF-8"),
-        sha256 = digest::digest(file = path, algo = "sha256"))
-    }
-    snapshot <- tables[[path]]
-    available <- !is.null(snapshot$data) && column %in% names(snapshot$data)
-    provenance[[id]] <- list(path = path, column = column, sha256 = snapshot$sha256,
-      status = if (available) "available" else "missing")
-    if (available) {
-      values <- snapshot$data[[column]]
-      refs[[id]] <- list(values = values[!is.na(values) & nzchar(values)], version = snapshot$sha256)
-      if (!registry && "code_orig" %in% names(snapshot$data)) {
-        original <- trimws(snapshot$data$code_orig)
-        keep <- !is.na(original) & nzchar(original) & original != "???" &
-          !is.na(values) & original != values
-        refs[[id]]$aliases <- stats::setNames(values[keep], original[keep])
-      }
-      if (!registry) refs[[id]]$aliases <- merge_ros_code_list_aliases(
-        refs[[id]]$aliases, bundled_aliases[bundled_aliases$id == id, , drop = FALSE],
-        refs[[id]]$values, id)
-      if (registry) refs[[id]]$aliases <- registry_snapshot_aliases(
-        registry_aliases, table, column, refs[[id]]$values)
-    }
-  }
-  attr(refs, "provenance") <- provenance
+  refs <- ros.form.model::read_ros_catalogue_snapshot(directory, lapply(plans, `[[`, "model"))
   if (!prepare) return(refs)
-  for (plan in plans) {
-    fields <- form.model::form_fields(plan$model)
-    for (rule in plan$rules) {
-      if (rule$kind == "registry") {
-        p <- rule$value
-        reference <- registry_reference_id(p)
-        field <- rule$field
-      } else {
-        p <- rule$parameters
-        reference <- p$reference
-        field <- p$field
-        if (!endsWith(rule$id, "/registry_match")) next
-      }
-      if (is.null(refs[[reference]])) next
-      snapshot <- refs[[reference]]
-      index <- registry_lookup(snapshot, p, fields[[field]]$type)
-      same_policy <- vapply(snapshot$indexes, function(x) identical(
-        x[c("type", "matching", "aliases")], index[c("type", "matching", "aliases")]), logical(1))
-      if (!any(same_policy)) refs[[reference]]$indexes <- c(snapshot$indexes, list(index))
-    }
-  }
-  form.validation::prepare_validation_references(refs, code_ids)
-}
+  form.validation::prepare_validation_lookups(refs)
 
-#' Resolve a registry rule to its snapshot key
-#' @param binding Registry rule value containing a table ID and optional column.
-#' @return The registry snapshot key.
-#' @keywords internal
-registry_reference_id <- function(binding) {
-  if (is.null(binding$column)) binding$id else paste(binding$id, binding$column, sep = ".")
 }
 
 #' Validate and report one workbook
@@ -181,11 +93,11 @@ registry_reference_id <- function(binding) {
 #'   Conversion is logged separately and excluded from validation timing.
 #'   A failed read logs validation as skipped.
 #' @export
-validate_ros_file <- function(path, directory, plan, references = list(), source = path, log = message,
+validate_ros_workbook <- function(path, directory, plan, references = list(), source = path, log = message,
                               assets_directory = "report-assets", report_filename = "index.html", trim_ws = TRUE) {
   check_report_filename(report_filename)
   rules_plan <- plan # Public plan argument contains rules, not a batch execution plan.
-  if (!inherits(rules_plan, "validation_plan")) stop("plan must come from ros_validation()", call. = FALSE)
+  if (!inherits(rules_plan, "validation_plan")) stop("plan must come from load_ros_validation_plan()", call. = FALSE)
   if (!is.function(log)) stop("log must be a function", call. = FALSE)
   if (file.exists(directory)) stop("Output directory already exists: ", directory, call. = FALSE)
   result <- validate_ros_input(path, rules_plan, references, source, log, trim_ws)
@@ -194,10 +106,10 @@ validate_ros_file <- function(path, directory, plan, references = list(), source
     on.exit(log(sprintf("TIMING %s %s=%.3fs", source, stage, proc.time()[["elapsed"]] - started)))
     force(expression)
   }
-  report <- timed("report.prepare", form.validation::validation_report_data(result, rules_plan$model,
+  report <- timed("report.prepare", form.validation::prepare_validation_report_data(result, rules_plan$model,
     reference_provenance = attr(references, "provenance"),
     context = list(gear = result$model$form$id)))
-  timed("csv", form.validation::write_validation_results(report, directory))
+  timed("csv", form.validation::write_validation_results_csv(report, directory))
   timed("html", {
     form.validation::write_validation_report(report, file.path(directory, report_filename),
       title = paste("ROS validation report -", result$model$form$id, "-", source),
@@ -215,7 +127,7 @@ validate_ros_file <- function(path, directory, plan, references = list(), source
 #' @param trim_ws Single logical value forwarded to readxl: trim leading and
 #'   trailing whitespace in text cells, regardless of the declared field type.
 #' @return A function accepting `path` and `timed`, returning the worksheet grids
-#'   produced by [form.validation::read_validation_workbook()].
+#'   produced by [form.validation::read_workbook_cells()].
 #' @details Embeds the logical option as a literal in the callback body. Its
 #'   base environment captures no caller state, keeping serialization stable
 #'   for saved batch-plan integrity checks. Native cell types and internal
@@ -225,7 +137,7 @@ ros_workbook_reader_supplier <- function(trim_ws) {
   if (!is.logical(trim_ws) || length(trim_ws) != 1L || is.na(trim_ws))
     stop("trim_ws must be TRUE or FALSE", call. = FALSE)
   eval(substitute(
-    function(path, timed) form.validation::read_validation_workbook(path, timed, trim_ws = OPTION),
+    function(path, timed) form.validation::read_workbook_cells(path, timed, trim_ws = OPTION),
     list(OPTION = trim_ws)), envir = baseenv())
 }
 
@@ -240,12 +152,11 @@ ros_missing_value_policy <- function() {
 prepare_ros_validation_data <- function(data, model, reference_fields = character()) {
   policy <- ros_missing_value_policy()
   tokens <- function(field) {
-    referenced <- !is.null(field$reference) || !is.null(field$code_list) ||
-      !is.null(field$registry) || field$id %in% reference_fields
+    referenced <- !is.null(field$reference) || field$id %in% reference_fields
     if (!referenced && field$type %in% policy$types)
       c(policy$common, policy$unknown) else policy$common
   }
-  form.validation::prepare_validation_data(data, model,
+  form.validation::convert_form_field_values(data, model,
     na_strings = tokens, na_ignore_case = policy$ignore_case)
 }
 
@@ -254,7 +165,7 @@ prepare_ros_validation_data <- function(data, model, reference_fields = characte
 ros_preparation_supplier <- function(rules_plans) {
   reference_fields <- list()
   for (rules_plan in rules_plans) {
-    form <- form.model::form_metadata(rules_plan$model)$form
+    form <- form.model::get_form_metadata(rules_plan$model)$form
     key <- paste(form$version, form$id, sep = "/")
     fields <- unlist(lapply(rules_plan$rules, function(rule) {
       if (!is.null(rule$parameters$reference)) rule$parameters$field else NULL
@@ -262,7 +173,7 @@ ros_preparation_supplier <- function(rules_plans) {
     reference_fields[[key]] <- if (is.null(fields)) character() else unique(fields)
   }
   eval(substitute(function(data, model) {
-    form <- form.model::form_metadata(model)$form
+    form <- form.model::get_form_metadata(model)$form
     prepare_ros_validation_data(data, model,
       reference_fields = FIELDS[[paste(form$version, form$id, sep = "/")]])
   }, list(FIELDS = reference_fields)), envir = asNamespace("ros.form.validation"))

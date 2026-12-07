@@ -4,18 +4,15 @@
 \alias{registry_lookup}
 \title{Reuse a registry index matching the explicit rule policy}
 \usage{
-registry_lookup(snapshot, rule, type)
+registry_lookup(snapshot, rule)
 }
 \arguments{
-\item{snapshot}{Registry snapshot with \code{values}, optional \code{aliases}, and
-optional prepared \code{indexes}.}
+\item{snapshot}{Prepared registry reference index with catalogue-owned aliases.}
 
-\item{rule}{Rule parameters with optional \code{matching}.}
-
-\item{type}{Declared field type.}
+\item{rule}{Rule parameters with optional \code{matching} and \code{ignore_case}.}
 }
 \value{
-A matching \code{validation_registry} index, or a newly prepared index.
+A matching \code{lookup_index}, or a newly prepared index.
 The supplied snapshot is not modified.
 }
 \description{
