@@ -1,0 +1,230 @@
+---
+title: "02 — Validate a batch of workbooks"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{02 — Validate a batch of workbooks}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Validate a collection of ROS forms and browse the batch summary and individual reports on your computer.
+
+## 0. Prerequisites
+
+Before starting this guide, make sure you have:
+
+- Installed `ros.form.validation` (see [Install and use](https://ultreia-io.github.io/ros.form.validation/#install-and-use)).
+- A directory containing all the ROS workbooks you want to validate.
+- Load the prepared IOTC catalogues for your forms with `ros_catalogues <- readRDS("ros-catalogues.rds")` (see [Save and reuse catalogues](https://ultreia-io.github.io/ros.form.model/articles/catalogue-02-save.html)).
+
+### Workbook directory
+
+Organise the workbooks by year, country, gear and form version. This example shows the structure of `ros-input-data/` for longline (`LL`) and purse seine (`PS`) forms.
+
+```text
+ros-input-data/
+└── 2024/
+    └── EU-SPAIN/
+        ├── LL/
+        │   └── v4.0.0/
+        │       └── submitted-form-a.xlsx
+        └── PS/
+            └── v4.0.0/
+                └── submitted-form-b.xlsx
+```
+
+### R session setup
+
+Load the validator in your R session.
+
+```{r, eval=FALSE}
+library(ros.form.validation)
+```
+
+Set the path to the directory containing your workbooks.
+
+```{r, eval=FALSE}
+ros_workbooks_directory <- "ros-input-data"
+```
+
+## 1. How batch validation works
+
+A batch runs in four steps:
+
+1. **Plan the batch.** Select the workbooks and create the batch directory with its `plan.rds` file.
+2. **Run the plan.** Validate the selected workbooks and save a result for each one.
+3. **Generate reports.** Write the individual reports from the saved results and assemble a publication with the batch summary.
+4. **View the publication.** Start a local HTTP server from R and open the URL shown in the console.
+
+### 1.1 Choose which workbooks to validate {#choose-which-workbooks-to-validate}
+
+When you create the plan, choose which workbooks to include using these filters:
+
+- **Gear** (`gear`) — longline, purse seine or both.
+- **Country** (`country`) — all countries or selected countries, such as `EU-SPAIN`.
+- **Year** (`year`) — all years or selected years, such as 2024.
+- **Form version** (`versions`) — one or more supported versions.
+
+Omit a filter to include every value found for it. Combine filters to select, for example, one country in one year.
+
+### 1.2 Batch output layout {#batch-output-layout}
+
+Each batch has its own directory. The first batch below is named `all`. The second uses the default UTC timestamp. Here is what the output directory looks like after two batches have been validated and their publications prepared.
+
+```text
+output/
+├── all/
+│   ├── plan.rds
+│   ├── resources/
+│   ├── validation/results/
+│   ├── reports/
+│   └── publication/
+│       └── index.html
+└── ros-validation-<timestamp>/
+    ├── plan.rds
+    ├── resources/
+    ├── validation/results/
+    ├── reports/
+    └── publication/
+        └── index.html
+```
+
+## 2. Plan the batch
+
+> Select the workbooks and create their validation plan.
+
+For this first batch, we want to validate all the ROS workbooks in `ros-input-data/`. We’ll call the batch `all`.
+
+```{r plan-all-workbooks, eval=FALSE}
+batch_plan <- create_ros_validation_batch_plan(
+  input = ros_workbooks_directory,
+  catalogues = ros_catalogues,
+  year = NULL,
+  country = NULL,
+  gear = NULL,
+  versions = NULL,
+  output_directory = "output",
+  batch_name = "all"
+)
+```
+
+- **Selection.** You can omit any filter set to `NULL`. With all four omitted, the planner includes every year, country, gear and form version found in the workbook paths. It reports the path if a gear or version is unsupported.
+- **Output.** Keep `batch_name = "all"` to save the plan in `output/all/plan.rds`. You can omit `output_directory` because its default is `"output"`. Omit `batch_name` for a timestamped folder. The alternative `output` argument takes a full batch path and is unused here.
+
+Display the directory created for this batch.
+
+```{r show-batch-directory, eval=FALSE}
+batch_plan$directory
+```
+
+Inspect the workbooks selected for validation.
+
+```{r show-selected-workbooks, eval=FALSE}
+batch_plan$files$relative
+```
+
+## 3. Validate every planned form
+
+Validate the forms in the saved batch plan.
+
+```{r, eval=FALSE}
+batch_result <- validate_ros_batch(batch_plan)
+```
+
+Display the outcome by gear and version.
+
+```{r, eval=FALSE}
+batch_result$jobs
+```
+
+Validation saves a result for each workbook. If the run is interrupted, you can resume it using the same plan. Create a new batch plan if the workbooks change.
+
+## 4. Generate individual reports
+
+Generate individual reports from the saved validation results.
+
+```{r, eval=FALSE}
+report_directory <- write_ros_batch_reports(batch_plan)
+```
+
+Display the report directory.
+
+```{r, eval=FALSE}
+report_directory
+```
+
+Reports are written under the batch's `reports/` directory, following the input hierarchy.
+
+To refresh existing reports after a presentation change, call `write_ros_batch_reports(batch_plan, overwrite = TRUE)`. This reuses the saved results. Start a new batch to apply different validation rules.
+
+## 5. Build the local publication
+
+Assemble the batch summary, individual reports and evidence pages.
+
+```{r, eval=FALSE}
+publication_directory <- prepare_ros_batch_publication(batch_plan)
+```
+
+Display the publication directory.
+
+```{r, eval=FALSE}
+publication_directory
+```
+
+The publication is stored in `output/all/publication`. The local server uses its `index.html` to display the batch summary with links to the individual reports and evidence. To prepare another copy, pass a new directory in `output`.
+
+## 6. Open and review the publication
+
+Start the local HTTP server to open the batch summary in your browser.
+
+```{r, eval=FALSE}
+validation_preview <- form.validation::preview_validation_report(
+  file.path(publication_directory, "index.html")
+)
+```
+
+Keep R running while you browse. If the browser does not open automatically, use the address printed in R.
+
+Start with the batch summary. Open the **Forms** table, select a workbook, then use the breadcrumbs to return to the summary.
+
+Read [Understand results](https://ultreia-io.github.io/ros.form.validation/understand-results.html) before deciding which submissions need follow-up.
+
+Stop the local server when you finish reviewing the publication.
+
+```{r, eval=FALSE}
+validation_preview$stop_server()
+```
+
+## 7. Resume an interrupted batch {#resume-validation}
+
+In a new R session, load the validator.
+
+```{r, eval=FALSE}
+library(ros.form.validation)
+```
+
+Open the saved plan using the path to your existing batch directory.
+
+```{r, eval=FALSE}
+batch_plan <- read_ros_validation_batch_plan(
+  "output/all"
+)
+```
+
+Continue the batch. The validator verifies completed results and processes the remaining workbooks.
+
+```{r, eval=FALSE}
+batch_result <- validate_ros_batch(batch_plan)
+```
+
+## 8. Share the reports {#share-the-prepared-folder}
+
+> Give reviewers the same navigable report you just previewed.
+
+Give your web operator the entire directory returned in `publication_directory`. Keep its subdirectories and filenames together so links to individual reports, CSV files and shared assets work. Once the operator serves this directory over HTTP, share the URL of its `index.html`.
+
+Keep the original batch directory locally. Its saved plan and validation results let you resume work or regenerate reports later.
+
+## What's next?
+
+Read [Advanced validation options](https://ultreia-io.github.io/ros.form.validation/articles/guides-03-advanced-validation-options.html) to adjust the checks for your next batch.

@@ -1,0 +1,60 @@
+---
+title: "03 — Advanced validation options"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{03 — Advanced validation options}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+Choose how to handle workbook values.
+
+## 0. Prerequisites
+
+Before starting this guide, make sure:
+
+- You have installed `ros.form.validation` (see [Install and use](https://ultreia-io.github.io/ros.form.validation/#install-and-use)).
+- You can run the [single-workbook example](https://ultreia-io.github.io/ros.form.validation/articles/guides-01-validate-one-workbook.html).
+
+## 1. Choose how to handle workbook values {#validation-options}
+
+By default, the workbook reader trims surrounding whitespace before validation.
+
+Whole values `-`, `NA` and `NULL` become missing before coercion, ignoring case.
+
+Typed fields, including email, also treat `UNKNOWN` and `UNKNOW` as missing.
+
+Text and fields with catalogue bindings retain unknown markers for validation. Mandatory fields still require a value.
+
+Internal whitespace is preserved. Numeric text and TRUE/T/YES/Y or FALSE/F/NO/N are converted by declared field type.
+
+ISO datetimes require Z or an explicit offset and are normalized to UTC; minute precision receives zero seconds.
+
+Date fields accept day-first `D/M/YYYY` and year-first `YYYY.M.D`, with optional leading zeros on day and month.
+
+Dates require four-digit years and valid calendar components. Month-first dates and placeholders remain findings.
+
+Numeric booleans, partial dates and ambiguous numeric separators remain findings.
+
+Pass `trim_ws = FALSE` to `validate_ros_workbook()` to retain surrounding whitespace.
+
+META content errors are warnings by default. Structure checks and unfinished execution keep their usual status.
+
+Pass `meta_as_warnings = FALSE` to `load_ros_validation_plan()` to keep original rule severities.
+
+The Warning findings card states which policy was used. Invalid dates remain findings.
+
+## 2. Choose batch options {#batch-options}
+
+| To | Change |
+|---|---|
+| Include multiple form versions | Pass a vector of versions to `create_ros_validation_batch_plan()`. |
+| Include both gears | Omit `gear` to include all gears found. |
+| Limit the batch to one country or year | Pass `country` or `year` to `create_ros_validation_batch_plan()`. |
+| Preserve surrounding whitespace | Plan the batch with `trim_ws = FALSE`. |
+| Keep the original severity of META content findings | Plan the batch with `meta_as_warnings = FALSE`. |
+| Use parallel workers | Pass `workers` to `validate_ros_batch()`, `write_ros_batch_reports()` or `prepare_ros_batch_publication()`. |
+
+## What's next?
+
+Read [Understand validation results](https://ultreia-io.github.io/ros.form.validation/understand-results.html) to interpret report statuses and findings.

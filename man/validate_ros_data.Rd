@@ -7,7 +7,7 @@
 validate_ros_data(
   name,
   data,
-  references = list(),
+  catalogues = list(),
   source = "<data>",
   version,
   config = list(blank_strings = TRUE),
@@ -24,11 +24,8 @@ validate_ros_data(
 Retain physical preamble rows; columns follow the model field order.
 Nothing is coerced or loaded.}
 
-\item{references}{Named list of prepared reference indexes from
-\code{\link[=read_ros_validation_snapshot]{read_ros_validation_snapshot()}}.
-Catalogue-owned aliases are applied automatically. Matching and case
-policies come from the rules; each value must match exactly one row.
-All snapshots are supplied explicitly; no external service is queried.}
+\item{catalogues}{Catalogue indexes loaded by \code{\link[ros.form.model:load_ros_catalogues]{ros.form.model::load_ros_catalogues()}}
+or reloaded with \code{\link[=readRDS]{readRDS()}}.}
 
 \item{source}{Input label retained in findings and result exports.}
 
@@ -56,15 +53,19 @@ findings and execution status. Export with
 to render the same result as a standalone HTML report.
 }
 \description{
-Run the versioned ROS checks with explicit data and reference snapshots.
+Run the versioned ROS checks with explicit data and prepared catalogues.
 }
 \details{
+Catalogue-owned aliases are applied automatically. Matching and case
+policies come from the rules; each value must match exactly one row.
+All catalogue records are supplied explicitly; no external service is queried.
+
 All structure checks run first. Structural errors or unfinished
 structure checks skip every generated and business check. After structure
 passes, generated checks run before business checks in one content ruleset.
 Structural warning and info findings do not close the gate.
-Missing lookup snapshots make affected rules incomplete. Invalid
-snapshots make execution fail. Unknown keys are validation findings.
+Missing lookups make affected rules incomplete. Invalid
+indexes make execution fail. Unknown keys are validation findings.
 Unresolved source declarations are reported as incomplete execution when
 their affected sheet is supplied.
 }

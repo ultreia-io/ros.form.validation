@@ -1,7 +1,4 @@
----
-title: "Understand validation results"
-output: html_document
----
+# Understand validation results
 
 Use this guide when reviewing an individual report or an aggregate covering several submitted forms.
 
@@ -44,11 +41,11 @@ Use the breadcrumb to return to any ancestor aggregate report.
 
 ## Follow up unfinished checks
 
-These describe checks that could not complete, such as unavailable references or unresolved rule mappings.
+These describe checks that could not complete, such as unavailable catalogue values or unresolved rule mappings.
 
 Use the sheet, field and message to identify the affected check. Some failures apply to the whole form.
 
-Send reference or rule problems to the IOTC validation maintainer, with the report and model version.
+Send catalogue or rule problems to the IOTC validation maintainer, with the report and model version.
 
 Send incorrect submitted values to the form provider. A rule problem is not evidence that a submitted value is wrong.
 
@@ -60,7 +57,7 @@ Select a rejected value to find affected forms, sheets, fields and source cells.
 
 The Codes CSV summarises rejected values. The Evidence CSV provides locations for follow-up with providers.
 
-Compare the value with the approved list before deciding whether the submission or reference list needs correction.
+Compare the value with the approved list before deciding whether the submission or catalogue needs correction.
 
 A rejected value alone does not justify adding a new code. Missing lists and unresolved mappings appear in unfinished checks.
 
@@ -97,3 +94,18 @@ Individual reports provide Summary CSV and Findings CSV downloads.
 Aggregate reports provide Forms, Issues and Execution CSV downloads for their scope.
 
 Keep the HTML report with its CSV files and assets when sharing it; a standalone HTML file cannot load the tables.
+
+## Optional keys and empty information
+
+LL hauling biteoffs use optional unique keys in versions 3.3.0 through 4.2.0.
+LL branchline configurations use them in versions 4.0.0 through 4.2.0.
+Only complete keys are checked for duplicates; missing optional components are allowed.
+Duplicate complete keys remain errors, and parent relationships are still checked.
+
+The `at_least_one` warning identifies populated rows that supply no selected detail.
+For biteoffs, a row with trip and set identifiers but no configuration or biteoff count receives this warning.
+A supplied configuration or count, including zero, prevents this warning.
+For branchline configurations, any supplied non-parent field prevents the warning.
+Entirely empty rows do not trigger it; other mandatory-field checks still apply.
+
+These findings appear in the report and findings CSV under `unique_key` and `at_least_one` rule IDs.

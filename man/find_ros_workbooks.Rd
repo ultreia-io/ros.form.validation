@@ -8,7 +8,7 @@ find_ros_workbooks(
   directory,
   country = NULL,
   year = NULL,
-  gear = "all",
+  gear = NULL,
   version
 )
 }
@@ -17,7 +17,8 @@ find_ros_workbooks(
 
 \item{country, year}{Optional exact values; vectors select several values.}
 
-\item{gear}{\code{"all"}, \code{ros.form.model::ROS_GEAR_LL}, \code{ros.form.model::ROS_GEAR_PS}, or both gear constants.}
+\item{gear}{Optional gear identifiers from \code{ros.form.model::ROS_AVAILABLE_GEARS}.
+Omit to include every gear found.}
 
 \item{version}{Required exact form version; selects only its matching \verb{v<version>} directory.}
 }

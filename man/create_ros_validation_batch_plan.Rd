@@ -6,31 +6,33 @@
 \usage{
 create_ros_validation_batch_plan(
   input,
-  references = NULL,
-  versions,
+  catalogues,
+  versions = NULL,
   output = NULL,
   country = NULL,
   year = NULL,
-  gear = "all",
+  gear = NULL,
   meta_as_warnings = TRUE,
   trim_ws = TRUE,
-  references_configuration = NULL,
-  references_snapshot = NULL
+  output_directory = "output",
+  batch_name = NULL
 )
 }
 \arguments{
 \item{input}{Classified input root.}
 
-\item{references}{Existing way of supplying snapshot paths. Use
-\code{references_snapshot} in new calls.}
+\item{catalogues}{Catalogue indexes loaded by \code{\link[ros.form.model:load_ros_catalogues]{ros.form.model::load_ros_catalogues()}}
+or reloaded with \code{\link[=readRDS]{readRDS()}}.}
 
-\item{versions}{Explicit model versions to include, including versions without inputs.}
+\item{versions}{Optional supported form versions. Omit to include every version found.}
 
-\item{output}{New batch directory; defaults to \verb{output/ros-validation-<UTC timestamp>}.}
+\item{output}{Full path to a new timestamped batch directory. For existing
+calls. Use \code{output_directory} and \code{batch_name} in new calls.}
 
 \item{country, year}{Optional exact values; vectors select several values.}
 
-\item{gear}{\code{"all"}, \code{ros.form.model::ROS_GEAR_LL}, \code{ros.form.model::ROS_GEAR_PS}, or both gear constants.}
+\item{gear}{Optional gear identifiers from \code{ros.form.model::ROS_AVAILABLE_GEARS}.
+Omit to include every gear found.}
 
 \item{meta_as_warnings}{Report META content errors as warnings? Defaults to
 \code{TRUE}. Structure checks and execution statuses are unchanged. Set \code{FALSE}
@@ -39,28 +41,24 @@ to retain original rule severities. The choice is saved with the result.}
 \item{trim_ws}{Trim text-cell boundaries through readxl? Defaults to TRUE.
 Applies regardless of declared model type; the workbook is left unchanged.}
 
-\item{references_configuration}{Path to the catalogue sources YAML.
-The ROS table definitions and lookup settings are supplied automatically.
-Catalogue tables are loaded from their configured sources using the cache.
-R securely prompts for a private catalogue password when needed.}
+\item{output_directory}{Parent directory for the batch. Defaults to \code{output}.}
 
-\item{references_snapshot}{A catalogue snapshot directory, or a named character
-vector mapping each selected form version to its snapshot directory.}
+\item{batch_name}{Name of the new batch directory. Defaults to
+\verb{ros-validation-<UTC timestamp>}. Use letters, digits, underscores and
+hyphens, starting with a letter or digit.}
 }
 \value{
 A neutral \code{validation_batch_plan}, also saved as \code{plan.rds}.
 }
 \description{
 Scan the classified input tree once and freeze its work list, form definitions,
-rules and prepared references. Planning does not open input workbooks.
+rules and prepared catalogue lookups. Planning does not open input workbooks.
 }
 \details{
 \code{plan.json} contains portable relative paths and grouping metadata for
 future report navigation. Private paths and frozen resources stay in local RDS
-files. Each selected version/gear combination is recorded, even with no forms.
+files. Jobs follow the gear/version pairs in the selected workbook paths.
 Input hashes bind validation to the planned files. Use a new plan after changing
 inputs or validation resources. Later stages never discover additional inputs.
-With a catalogue configuration, planning loads tables for the forms in the
-batch and saves the prepared references with the plan. Later stages reuse
-those values without rereading the configuration file or its credentials.
+Each resource bundle stores the supplied catalogue lookups needed by its forms.
 }

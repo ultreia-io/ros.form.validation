@@ -8,24 +8,56 @@ news:
   cran_dates: false
 navbar:
   structure:
-    left: [articles, reference, news]
-    right: [search, github, lightswitch]
+    left:
+      - docs
+      - guides
+      - reference
+      - news
+    right:
+      - search
+      - github
+      - lightswitch
+  components:
+    docs:
+      text: Docs
+      menu:
+        - text: Terminology
+          href: terminology.html
+        - text: Understand validation results
+          href: understand-results.html
+    guides:
+      text: Guides
+      menu:
+        - text: "01 — Validate one workbook"
+          href: articles/guides-01-validate-one-workbook.html
+        - text: "02 — Validate a batch of workbooks"
+          href: articles/guides-02-validate-batch.html
+        - text: "03 — Advanced validation options"
+          href: articles/guides-03-advanced-validation-options.html
+    reference:
+      text: R API
+      href: reference/index.html
+
 reference:
   - title: Public API
-    contents: [ros_validation, validate_ros, write_ros_validation_report]
+    contents: [load_ros_validation_plan, validate_ros_data, write_ros_validation_report]
   - title: Versioned input pipeline
-    contents: [ros_validation_inputs, read_ros_references, prepare_ros_reference_snapshots, validate_ros_file, validate_ros_inputs]
+    contents: [find_ros_workbooks, create_ros_validation_output_path, validate_ros_workbook]
   - title: Planned batch workflow
-    contents: [plan_ros_validation, read_ros_validation_plan, validate_ros_plan, write_ros_reports, build_ros_publication, prepare_ros_publication]
+    contents: [create_ros_validation_batch_plan, read_ros_validation_batch_plan, validate_ros_batch, write_ros_batch_reports, run_ros_validation_batch, prepare_ros_batch_publication]
 articles:
-  - title: Practical guides
-    navbar: Guides
+  - title: Guides
     contents:
-      - articles/validate-one-form
-      - articles/validate-collection
-      - articles/understand-results
-      - articles/resume-and-share
-      - articles/operator-workflow
+      - guides-01-validate-one-workbook
+      - guides-02-validate-batch
+      - guides-03-advanced-validation-options
+
+redirects:
+  - [articles/validate-one-form.html, 'articles/guides-01-validate-one-workbook.html']
+  - [validate-collection.html, 'articles/guides-02-validate-batch.html']
+  - [advanced-validation.html, 'articles/guides-03-advanced-validation-options.html']
+  - [resume-and-share.html, 'articles/guides-02-validate-batch.html#resume-validation']
+  - [operator-workflow.html, 'articles/guides-02-validate-batch.html']
 
 footer:
   structure:

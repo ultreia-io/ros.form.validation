@@ -8,14 +8,12 @@ validate_ros_workbook(
   path,
   directory = create_ros_validation_output_path(path),
   plan,
-  references = list(),
+  catalogues,
   source = path,
   log = message,
   assets_directory = "report-assets",
   report_filename = "index.html",
-  trim_ws = TRUE,
-  references_configuration = NULL,
-  references_snapshot = NULL
+  trim_ws = TRUE
 )
 }
 \arguments{
@@ -26,7 +24,8 @@ validate_ros_workbook(
 
 \item{plan}{A ROS validation plan, reusable across inputs.}
 
-\item{references}{Prepared reference indexes, reusable across inputs.}
+\item{catalogues}{Catalogue indexes loaded by \code{\link[ros.form.model:load_ros_catalogues]{ros.form.model::load_ros_catalogues()}}
+or reloaded with \code{\link[=readRDS]{readRDS()}}.}
 
 \item{source}{Input label appended to the report heading and page title, and used in CSV output; defaults to \code{path}.}
 
@@ -38,14 +37,6 @@ validate_ros_workbook(
 
 \item{trim_ws}{Trim text-cell boundaries through readxl? Defaults to TRUE.
 Applies regardless of declared model type; the workbook is left unchanged.}
-
-\item{references_configuration}{Path to the catalogue sources YAML.
-The ROS table definitions and lookup settings are supplied automatically.
-Catalogue tables are loaded from their configured sources using the cache.
-R securely prompts for a private catalogue password when needed.}
-
-\item{references_snapshot}{Path to a verified local catalogue snapshot.
-Use one of \code{references_configuration}, \code{references_snapshot} or \code{references}.}
 }
 \value{
 The validation result, invisibly. Writes the HTML report, summary.csv and findings.csv.

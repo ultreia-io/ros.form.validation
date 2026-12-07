@@ -6,11 +6,11 @@
 \usage{
 run_ros_validation_batch(
   input,
-  references,
+  catalogues,
   output = "build/validation",
   country = NULL,
   year = NULL,
-  gear = "all",
+  gear = NULL,
   dry_run = FALSE,
   version,
   report_filename = "index.html",
@@ -21,13 +21,15 @@ run_ros_validation_batch(
 \arguments{
 \item{input}{Root directory containing classified input forms.}
 
-\item{references}{Directory containing explicit reference CSV snapshots.}
+\item{catalogues}{Catalogue indexes loaded by \code{\link[ros.form.model:load_ros_catalogues]{ros.form.model::load_ros_catalogues()}}
+or reloaded with \code{\link[=readRDS]{readRDS()}}.}
 
 \item{output}{Parent directory for the new timestamped batch.}
 
 \item{country, year}{Optional exact values; vectors select several values.}
 
-\item{gear}{\code{"all"}, \code{ros.form.model::ROS_GEAR_LL}, \code{ros.form.model::ROS_GEAR_PS}, or both gear constants.}
+\item{gear}{Optional gear identifiers from \code{ros.form.model::ROS_AVAILABLE_GEARS}.
+Omit to include every gear found.}
 
 \item{dry_run}{List selected inputs without reading forms or writing files.}
 

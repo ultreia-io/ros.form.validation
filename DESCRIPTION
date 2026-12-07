@@ -6,7 +6,7 @@ Authors@R:
            email = "dev@tchemit.fr")
 Description: Validates supplied Indian Ocean Tuna Commission Regional Observer
     Scheme data with versioned generated and business rules. Uses the
-    form.validation engine and explicit reference snapshots, returning
+    form.validation engine and prepared catalogues, returning
     structured findings and execution status, with single-input CSV and HTML
     reports.
 License: GPL-3
