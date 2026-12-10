@@ -26,5 +26,5 @@ Roxygen: list(markdown = TRUE)
 Config/Needs/website: pkgdown, htmltools
 Config/roxygen2/version: 8.1.1
 Remotes: ultreia-io/form.model@*release,
-    ultreia-io/form.validation@0.10.1,
+    ultreia-io/form.validation@*release,
     ultreia-io/ros.form.model@0.6.0
