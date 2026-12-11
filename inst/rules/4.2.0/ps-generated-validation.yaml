@@ -6,520 +6,519 @@ model:
 stages:
   structure:
     # Sheet META (4 errors, 0 warnings, 0 info)
-    sheet/META/present: true
-    sheet/META/position: 1
-    sheet/META/minimum_row_count: 21
-    sheet/META/minimum_column_count: 7
+    META/sheet_present: {}
+    META/sheet_position: 1
+    META/sheet_minimum_row_count: 21
+    META/sheet_minimum_column_count: 7
     # Sheet O-INFO (3 errors, 0 warnings, 0 info)
-    sheet/O-INFO/present: true
-    sheet/O-INFO/position: 2
-    sheet/O-INFO/column_count: 24
+    O-INFO/sheet_present: {}
+    O-INFO/sheet_position: 2
+    O-INFO/sheet_column_count: 24
     # Sheet V-INFO (3 errors, 0 warnings, 0 info)
-    sheet/V-INFO/present: true
-    sheet/V-INFO/position: 3
-    sheet/V-INFO/column_count: 16
+    V-INFO/sheet_present: {}
+    V-INFO/sheet_position: 3
+    V-INFO/sheet_column_count: 16
     # Sheet V-TRIP (3 errors, 0 warnings, 0 info)
-    sheet/V-TRIP/present: true
-    sheet/V-TRIP/position: 4
-    sheet/V-TRIP/column_count: 11
+    V-TRIP/sheet_present: {}
+    V-TRIP/sheet_position: 4
+    V-TRIP/sheet_column_count: 11
     # Sheet V-ATTRIBUTES (3 errors, 0 warnings, 0 info)
-    sheet/V-ATTRIBUTES/present: true
-    sheet/V-ATTRIBUTES/position: 5
-    sheet/V-ATTRIBUTES/column_count: 41
+    V-ATTRIBUTES/sheet_present: {}
+    V-ATTRIBUTES/sheet_position: 5
+    V-ATTRIBUTES/sheet_column_count: 41
     # Sheet G-GENERAL (3 errors, 0 warnings, 0 info)
-    sheet/G-GENERAL/present: true
-    sheet/G-GENERAL/position: 6
-    sheet/G-GENERAL/column_count: 12
+    G-GENERAL/sheet_present: {}
+    G-GENERAL/sheet_position: 6
+    G-GENERAL/sheet_column_count: 12
     # Sheet E-SET (3 errors, 0 warnings, 0 info)
-    sheet/E-SET/present: true
-    sheet/E-SET/position: 7
-    sheet/E-SET/column_count: 22
+    E-SET/sheet_present: {}
+    E-SET/sheet_position: 7
+    E-SET/sheet_column_count: 22
     # Sheet E-SET-CETACEANS (3 errors, 0 warnings, 0 info)
-    sheet/E-SET-CETACEANS/present: true
-    sheet/E-SET-CETACEANS/position: 8
-    sheet/E-SET-CETACEANS/column_count: 6
+    E-SET-CETACEANS/sheet_present: {}
+    E-SET-CETACEANS/sheet_position: 8
+    E-SET-CETACEANS/sheet_column_count: 6
     # Sheet E-SET-CATCHES (3 errors, 0 warnings, 0 info)
-    sheet/E-SET-CATCHES/present: true
-    sheet/E-SET-CATCHES/position: 9
-    sheet/E-SET-CATCHES/column_count: 11
+    E-SET-CATCHES/sheet_present: {}
+    E-SET-CATCHES/sheet_position: 9
+    E-SET-CATCHES/sheet_column_count: 11
     # Sheet E-SET-CATCH-SPECIMENS (3 errors, 0 warnings, 0 info)
-    sheet/E-SET-CATCH-SPECIMENS/present: true
-    sheet/E-SET-CATCH-SPECIMENS/position: 10
-    sheet/E-SET-CATCH-SPECIMENS/column_count: 20
+    E-SET-CATCH-SPECIMENS/sheet_present: {}
+    E-SET-CATCH-SPECIMENS/sheet_position: 10
+    E-SET-CATCH-SPECIMENS/sheet_column_count: 20
     # Sheet E-SET-CATCH-SPECIMENS-SSI (3 errors, 0 warnings, 0 info)
-    sheet/E-SET-CATCH-SPECIMENS-SSI/present: true
-    sheet/E-SET-CATCH-SPECIMENS-SSI/position: 11
-    sheet/E-SET-CATCH-SPECIMENS-SSI/column_count: 11
+    E-SET-CATCH-SPECIMENS-SSI/sheet_present: {}
+    E-SET-CATCH-SPECIMENS-SSI/sheet_position: 11
+    E-SET-CATCH-SPECIMENS-SSI/sheet_column_count: 11
     # Sheet E-SET-TAG-DETAILS (3 errors, 0 warnings, 0 info)
-    sheet/E-SET-TAG-DETAILS/present: true
-    sheet/E-SET-TAG-DETAILS/position: 12
-    sheet/E-SET-TAG-DETAILS/column_count: 12
+    E-SET-TAG-DETAILS/sheet_present: {}
+    E-SET-TAG-DETAILS/sheet_position: 12
+    E-SET-TAG-DETAILS/sheet_column_count: 12
     # Sheet D-ACTIVITIES (3 errors, 0 warnings, 0 info)
-    sheet/D-ACTIVITIES/present: true
-    sheet/D-ACTIVITIES/position: 13
-    sheet/D-ACTIVITIES/column_count: 6
-  fields:
+    D-ACTIVITIES/sheet_present: {}
+    D-ACTIVITIES/sheet_position: 13
+    D-ACTIVITIES/sheet_column_count: 6
+  content:
     # Sheet META (32 errors, 0 warnings, 0 info)
-    field/META.form_identifier/mandatory: true
-    field/META.form_identifier/type: "string"
-    field/META.form_identifier/enum: ["ROS-PS"]
-    field/META.form_revision/mandatory: true
-    field/META.form_revision/type: "string"
-    field/META.form_revision/enum: ["4.2.0"]
-    field/META.liaison_officer_full_name/mandatory: true
-    field/META.liaison_officer_full_name/type: "string"
-    field/META.liaison_officer_full_name/reference: {"value": {"id": "registries/ros_meta.focal_point/full_name", "matching": "name"}}
-    field/META.liaison_officer_email/mandatory: true
-    field/META.liaison_officer_email/type: "email"
-    field/META.liaison_officer_email/reference: {"value": {"id": "registries/ros_meta.focal_point/email", "matching": "exact"}}
-    field/META.organisation_name/mandatory: true
-    field/META.organisation_name/type: "string"
-    field/META.organisation_email/type: "email"
-    field/META.finalisation_date/mandatory: true
-    field/META.finalisation_date/type: "date"
-    field/META.submission_date/mandatory: true
-    field/META.submission_date/type: "date"
-    field/META.reporting_year/mandatory: true
-    field/META.reporting_year/type: "integer"
-    field/META.reporting_year/minimum: 1000
-    field/META.reporting_year/maximum: 9999
-    field/META.reporting_entity/mandatory: true
-    field/META.reporting_entity/type: "string"
-    field/META.reporting_entity/reference: {"value": {"id": "code_lists/refs_admin.entities/code", "matching": "exact"}}
-    field/META.reporting_country_code/mandatory: true
-    field/META.reporting_country_code/type: "string"
-    field/META.reporting_country_code/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
-    field/META.data_source/mandatory: true
-    field/META.data_source/type: "string"
-    field/META.data_source/reference: {"value": {"id": "code_lists/refs_data.data_sources_ro/code", "matching": "exact"}}
-    # Sheet O-INFO (48 errors, 1 warning, 1 info)
-    sheet/O-INFO/row_count: {"value": true, "severity": "info"}
-    field/O-INFO.observed_trip_id/mandatory: true
-    field/O-INFO.observed_trip_id/type: "string"
-    field/O-INFO.observed_trip_id/pattern: "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])/[^/[:space:]]+/[^/[:space:]]+/PS$"
-    field/O-INFO.observer_identification_iotc_id/mandatory: true
-    field/O-INFO.observer_identification_iotc_id/type: "string"
-    field/O-INFO.observer_identification_iotc_id/reference: {"value": {"id": "registries/ros_meta.observer/iotc_observer_identifier", "matching": "exact"}}
-    field/O-INFO.observer_identification_full_name/type: "string"
-    field/O-INFO.observer_identification_full_name/reference: {"value": {"id": "registries/ros_meta.observer/full_name", "matching": "name"}, "severity": "warning"}
-    field/O-INFO.observer_trip_details_embarkation_in_port_country/type: "string"
-    field/O-INFO.observer_trip_details_embarkation_in_port_country/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
-    field/O-INFO.observer_trip_details_embarkation_in_port_port/type: "string"
-    field/O-INFO.observer_trip_details_embarkation_in_port_port/reference: {"value": {"id": "code_lists/refs_admin.ports/code", "matching": "exact"}}
-    field/O-INFO.observer_trip_details_embarkation_at_sea_latitude/mandatory: true
-    field/O-INFO.observer_trip_details_embarkation_at_sea_latitude/type: "latitude"
-    field/O-INFO.observer_trip_details_embarkation_at_sea_longitude/mandatory: true
-    field/O-INFO.observer_trip_details_embarkation_at_sea_longitude/type: "longitude"
-    field/O-INFO.observer_trip_details_embarkation_date_time/mandatory: true
-    field/O-INFO.observer_trip_details_embarkation_date_time/type: "datetime"
-    field/O-INFO.observer_trip_details_disembarkation_in_port_country/type: "string"
-    field/O-INFO.observer_trip_details_disembarkation_in_port_country/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
-    field/O-INFO.observer_trip_details_disembarkation_in_port_port/type: "string"
-    field/O-INFO.observer_trip_details_disembarkation_in_port_port/reference: {"value": {"id": "code_lists/refs_admin.ports/code", "matching": "exact"}}
-    field/O-INFO.observer_trip_details_disembarkation_at_sea_latitude/mandatory: true
-    field/O-INFO.observer_trip_details_disembarkation_at_sea_latitude/type: "latitude"
-    field/O-INFO.observer_trip_details_disembarkation_at_sea_longitude/mandatory: true
-    field/O-INFO.observer_trip_details_disembarkation_at_sea_longitude/type: "longitude"
-    field/O-INFO.observer_trip_details_disembarkation_date_time/mandatory: true
-    field/O-INFO.observer_trip_details_disembarkation_date_time/type: "datetime"
-    field/O-INFO.observed_trip_summary_number_of_fishing_events_conducted/mandatory: true
-    field/O-INFO.observed_trip_summary_number_of_fishing_events_conducted/type: "integer"
-    field/O-INFO.observed_trip_summary_number_of_fishing_events_observed/mandatory: true
-    field/O-INFO.observed_trip_summary_number_of_fishing_events_observed/type: "integer"
-    field/O-INFO.observed_trip_summary_number_of_days_searching/mandatory: true
-    field/O-INFO.observed_trip_summary_number_of_days_searching/type: "number"
-    field/O-INFO.observed_trip_summary_number_of_days_actively_fishing/mandatory: true
-    field/O-INFO.observed_trip_summary_number_of_days_actively_fishing/type: "number"
-    field/O-INFO.observed_trip_summary_number_of_days_in_fishing_area/type: "number"
-    field/O-INFO.observed_trip_summary_number_of_days_transiting/type: "number"
-    field/O-INFO.observed_trip_summary_number_of_days_lost/mandatory: true
-    field/O-INFO.observed_trip_summary_number_of_days_lost/type: "number"
-    field/O-INFO.observed_trip_summary_reasons_for_days_lost_reason_1/type: "string"
-    field/O-INFO.observed_trip_summary_reasons_for_days_lost_reason_1/reference: {"value": {"id": "code_lists/refs_fishery.reasons_days_lost/code", "matching": "exact"}}
-    field/O-INFO.observed_trip_summary_reasons_for_days_lost_reason_2/type: "string"
-    field/O-INFO.observed_trip_summary_reasons_for_days_lost_reason_2/reference: {"value": {"id": "code_lists/refs_fishery.reasons_days_lost/code", "matching": "exact"}}
-    field/O-INFO.observed_trip_summary_reasons_for_days_lost_reason_3/type: "string"
-    field/O-INFO.observed_trip_summary_reasons_for_days_lost_reason_3/reference: {"value": {"id": "code_lists/refs_fishery.reasons_days_lost/code", "matching": "exact"}}
-    field/O-INFO.observed_trip_summary_reasons_for_days_lost_reason_4/type: "string"
-    field/O-INFO.observed_trip_summary_reasons_for_days_lost_reason_4/reference: {"value": {"id": "code_lists/refs_fishery.reasons_days_lost/code", "matching": "exact"}}
-    sheet/O-INFO/primary_key_unique: ["observed_trip_id"]
+    META/form_identifier/mandatory: {}
+    META/form_identifier/type_string: {}
+    META/form_identifier/enum: ["ROS-PS"]
+    META/form_revision/mandatory: {}
+    META/form_revision/type_string: {}
+    META/form_revision/enum: ["4.2.0"]
+    META/liaison_officer_full_name/mandatory: {}
+    META/liaison_officer_full_name/type_string: {}
+    META/liaison_officer_full_name/reference: {"value": {"id": "registries/ros_meta.focal_point/full_name", "matching": "name"}}
+    META/liaison_officer_email/mandatory: {}
+    META/liaison_officer_email/type_email: {}
+    META/liaison_officer_email/reference: {"value": {"id": "registries/ros_meta.focal_point/email", "matching": "exact"}}
+    META/organisation_name/mandatory: {}
+    META/organisation_name/type_string: {}
+    META/organisation_email/type_email: {}
+    META/finalisation_date/mandatory: {}
+    META/finalisation_date/type_date: {}
+    META/submission_date/mandatory: {}
+    META/submission_date/type_date: {}
+    META/reporting_year/mandatory: {}
+    META/reporting_year/type_integer: {}
+    META/reporting_year/minimum: 1000
+    META/reporting_year/maximum: 9999
+    META/reporting_entity/mandatory: {}
+    META/reporting_entity/type_string: {}
+    META/reporting_entity/reference: {"value": {"id": "code_lists/refs_admin.entities/code", "matching": "exact"}}
+    META/reporting_country_code/mandatory: {}
+    META/reporting_country_code/type_string: {}
+    META/reporting_country_code/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
+    META/data_source/mandatory: {}
+    META/data_source/type_string: {}
+    META/data_source/reference: {"value": {"id": "code_lists/refs_data.data_sources_ro/code", "matching": "exact"}}
+    # Sheet O-INFO (47 errors, 1 warning, 1 info)
+    O-INFO/row_count: {"severity": "info"}
+    O-INFO/observed_trip_id/mandatory: {}
+    O-INFO/observed_trip_id/type_string: {}
+    O-INFO/observer_identification_iotc_id/mandatory: {}
+    O-INFO/observer_identification_iotc_id/type_string: {}
+    O-INFO/observer_identification_iotc_id/reference: {"value": {"id": "registries/ros_meta.observer/iotc_observer_identifier", "matching": "exact"}}
+    O-INFO/observer_identification_full_name/type_string: {}
+    O-INFO/observer_identification_full_name/reference: {"value": {"id": "registries/ros_meta.observer/full_name", "matching": "name"}, "severity": "warning"}
+    O-INFO/observer_trip_details_embarkation_in_port_country/type_string: {}
+    O-INFO/observer_trip_details_embarkation_in_port_country/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
+    O-INFO/observer_trip_details_embarkation_in_port_port/type_string: {}
+    O-INFO/observer_trip_details_embarkation_in_port_port/reference: {"value": {"id": "code_lists/refs_admin.ports/code", "matching": "exact"}}
+    O-INFO/observer_trip_details_embarkation_at_sea_latitude/mandatory: {}
+    O-INFO/observer_trip_details_embarkation_at_sea_latitude/type_latitude: {}
+    O-INFO/observer_trip_details_embarkation_at_sea_longitude/mandatory: {}
+    O-INFO/observer_trip_details_embarkation_at_sea_longitude/type_longitude: {}
+    O-INFO/observer_trip_details_embarkation_date_time/mandatory: {}
+    O-INFO/observer_trip_details_embarkation_date_time/type_datetime: {}
+    O-INFO/observer_trip_details_disembarkation_in_port_country/type_string: {}
+    O-INFO/observer_trip_details_disembarkation_in_port_country/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
+    O-INFO/observer_trip_details_disembarkation_in_port_port/type_string: {}
+    O-INFO/observer_trip_details_disembarkation_in_port_port/reference: {"value": {"id": "code_lists/refs_admin.ports/code", "matching": "exact"}}
+    O-INFO/observer_trip_details_disembarkation_at_sea_latitude/mandatory: {}
+    O-INFO/observer_trip_details_disembarkation_at_sea_latitude/type_latitude: {}
+    O-INFO/observer_trip_details_disembarkation_at_sea_longitude/mandatory: {}
+    O-INFO/observer_trip_details_disembarkation_at_sea_longitude/type_longitude: {}
+    O-INFO/observer_trip_details_disembarkation_date_time/mandatory: {}
+    O-INFO/observer_trip_details_disembarkation_date_time/type_datetime: {}
+    O-INFO/observed_trip_summary_number_of_fishing_events_conducted/mandatory: {}
+    O-INFO/observed_trip_summary_number_of_fishing_events_conducted/type_integer: {}
+    O-INFO/observed_trip_summary_number_of_fishing_events_observed/mandatory: {}
+    O-INFO/observed_trip_summary_number_of_fishing_events_observed/type_integer: {}
+    O-INFO/observed_trip_summary_number_of_days_searching/mandatory: {}
+    O-INFO/observed_trip_summary_number_of_days_searching/type_number: {}
+    O-INFO/observed_trip_summary_number_of_days_actively_fishing/mandatory: {}
+    O-INFO/observed_trip_summary_number_of_days_actively_fishing/type_number: {}
+    O-INFO/observed_trip_summary_number_of_days_in_fishing_area/type_number: {}
+    O-INFO/observed_trip_summary_number_of_days_transiting/type_number: {}
+    O-INFO/observed_trip_summary_number_of_days_lost/mandatory: {}
+    O-INFO/observed_trip_summary_number_of_days_lost/type_number: {}
+    O-INFO/observed_trip_summary_reasons_for_days_lost_reason_1/type_string: {}
+    O-INFO/observed_trip_summary_reasons_for_days_lost_reason_1/reference: {"value": {"id": "code_lists/refs_fishery.reasons_days_lost/code", "matching": "exact"}}
+    O-INFO/observed_trip_summary_reasons_for_days_lost_reason_2/type_string: {}
+    O-INFO/observed_trip_summary_reasons_for_days_lost_reason_2/reference: {"value": {"id": "code_lists/refs_fishery.reasons_days_lost/code", "matching": "exact"}}
+    O-INFO/observed_trip_summary_reasons_for_days_lost_reason_3/type_string: {}
+    O-INFO/observed_trip_summary_reasons_for_days_lost_reason_3/reference: {"value": {"id": "code_lists/refs_fishery.reasons_days_lost/code", "matching": "exact"}}
+    O-INFO/observed_trip_summary_reasons_for_days_lost_reason_4/type_string: {}
+    O-INFO/observed_trip_summary_reasons_for_days_lost_reason_4/reference: {"value": {"id": "code_lists/refs_fishery.reasons_days_lost/code", "matching": "exact"}}
+    O-INFO/primary_key_unique: ["observed_trip_id"]
     # Sheet V-INFO (38 errors, 3 warnings, 1 info)
-    sheet/V-INFO/row_count: {"value": true, "severity": "info"}
-    field/V-INFO.observed_trip_id/mandatory: true
-    field/V-INFO.observed_trip_id/type: "string"
-    field/V-INFO.identification_name/mandatory: true
-    field/V-INFO.identification_name/type: "string"
-    field/V-INFO.identification_name/reference: {"value": {"id": "registries/ros_meta.vessel/vessel_name", "matching": "name"}, "severity": "warning"}
-    field/V-INFO.identification_flag_or_chartering_state/mandatory: true
-    field/V-INFO.identification_flag_or_chartering_state/type: "string"
-    field/V-INFO.identification_flag_or_chartering_state/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
-    field/V-INFO.identification_iotc_number/mandatory: true
-    field/V-INFO.identification_iotc_number/type: "string"
-    field/V-INFO.identification_iotc_number/reference: {"value": {"id": "registries/ros_meta.vessel/iotc_vessel_identifier", "matching": "exact"}}
-    field/V-INFO.identification_imo_number/type: "string"
-    field/V-INFO.identification_imo_number/reference: {"value": {"id": "registries/ros_meta.vessel/imo_identifier", "matching": "exact"}, "severity": "warning"}
-    field/V-INFO.identification_ircs/type: "string"
-    field/V-INFO.identification_ircs/reference: {"value": {"id": "registries/ros_meta.vessel/ircs_identifier", "matching": "exact"}, "severity": "warning"}
-    field/V-INFO.registration_country/type: "string"
-    field/V-INFO.registration_country/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
-    field/V-INFO.registration_port/type: "string"
-    field/V-INFO.registration_port/reference: {"value": {"id": "code_lists/refs_admin.ports/code", "matching": "exact"}}
-    field/V-INFO.registration_registration_number/type: "string"
-    field/V-INFO.registration_registration_number/reference: {"value": {"id": "registries/ros_meta.vessel/registration_identifier", "matching": "exact"}}
-    field/V-INFO.licensed_target_species/type: "string"
-    field/V-INFO.licensed_target_species/reference: {"value": {"id": "code_lists/refs_fishery_config.target_species/code", "matching": "exact"}}
-    field/V-INFO.main_fishing_gear/mandatory: true
-    field/V-INFO.main_fishing_gear/type: "string"
-    field/V-INFO.main_fishing_gear/reference: {"value": {"id": "code_lists/refs_fishery_config.gears/code", "matching": "exact"}}
-    field/V-INFO.personnel_fishing_master_full_name/mandatory: true
-    field/V-INFO.personnel_fishing_master_full_name/type: "string"
-    field/V-INFO.personnel_fishing_master_full_name/reference: {"value": {"id": "registries/ros_meta.contact/full_name", "matching": "name"}}
-    field/V-INFO.personnel_fishing_master_nationality/mandatory: true
-    field/V-INFO.personnel_fishing_master_nationality/type: "string"
-    field/V-INFO.personnel_fishing_master_nationality/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
-    field/V-INFO.personnel_skipper_captain_full_name/mandatory: true
-    field/V-INFO.personnel_skipper_captain_full_name/type: "string"
-    field/V-INFO.personnel_skipper_captain_full_name/reference: {"value": {"id": "registries/ros_meta.contact/full_name", "matching": "name"}}
-    field/V-INFO.personnel_skipper_captain_nationality/mandatory: true
-    field/V-INFO.personnel_skipper_captain_nationality/type: "string"
-    field/V-INFO.personnel_skipper_captain_nationality/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
-    field/V-INFO.personnel_crew_number/type: "integer"
-    sheet/V-INFO/primary_key_unique: ["observed_trip_id"]
-    sheet/V-INFO/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
+    V-INFO/row_count: {"severity": "info"}
+    V-INFO/observed_trip_id/mandatory: {}
+    V-INFO/observed_trip_id/type_string: {}
+    V-INFO/identification_name/mandatory: {}
+    V-INFO/identification_name/type_string: {}
+    V-INFO/identification_name/reference: {"value": {"id": "registries/ros_meta.vessel/vessel_name", "matching": "name"}, "severity": "warning"}
+    V-INFO/identification_flag_or_chartering_state/mandatory: {}
+    V-INFO/identification_flag_or_chartering_state/type_string: {}
+    V-INFO/identification_flag_or_chartering_state/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
+    V-INFO/identification_iotc_number/mandatory: {}
+    V-INFO/identification_iotc_number/type_string: {}
+    V-INFO/identification_iotc_number/reference: {"value": {"id": "registries/ros_meta.vessel/iotc_vessel_identifier", "matching": "exact"}}
+    V-INFO/identification_imo_number/type_string: {}
+    V-INFO/identification_imo_number/reference: {"value": {"id": "registries/ros_meta.vessel/imo_identifier", "matching": "exact"}, "severity": "warning"}
+    V-INFO/identification_ircs/type_string: {}
+    V-INFO/identification_ircs/reference: {"value": {"id": "registries/ros_meta.vessel/ircs_identifier", "matching": "exact"}, "severity": "warning"}
+    V-INFO/registration_country/type_string: {}
+    V-INFO/registration_country/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
+    V-INFO/registration_port/type_string: {}
+    V-INFO/registration_port/reference: {"value": {"id": "code_lists/refs_admin.ports/code", "matching": "exact"}}
+    V-INFO/registration_registration_number/type_string: {}
+    V-INFO/registration_registration_number/reference: {"value": {"id": "registries/ros_meta.vessel/registration_identifier", "matching": "exact"}}
+    V-INFO/licensed_target_species/type_string: {}
+    V-INFO/licensed_target_species/reference: {"value": {"id": "code_lists/refs_fishery_config.target_species/code", "matching": "exact"}}
+    V-INFO/main_fishing_gear/mandatory: {}
+    V-INFO/main_fishing_gear/type_string: {}
+    V-INFO/main_fishing_gear/reference: {"value": {"id": "code_lists/refs_fishery_config.gears/code", "matching": "exact"}}
+    V-INFO/personnel_fishing_master_full_name/mandatory: {}
+    V-INFO/personnel_fishing_master_full_name/type_string: {}
+    V-INFO/personnel_fishing_master_full_name/reference: {"value": {"id": "registries/ros_meta.contact/full_name", "matching": "name"}}
+    V-INFO/personnel_fishing_master_nationality/mandatory: {}
+    V-INFO/personnel_fishing_master_nationality/type_string: {}
+    V-INFO/personnel_fishing_master_nationality/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
+    V-INFO/personnel_skipper_captain_full_name/mandatory: {}
+    V-INFO/personnel_skipper_captain_full_name/type_string: {}
+    V-INFO/personnel_skipper_captain_full_name/reference: {"value": {"id": "registries/ros_meta.contact/full_name", "matching": "name"}}
+    V-INFO/personnel_skipper_captain_nationality/mandatory: {}
+    V-INFO/personnel_skipper_captain_nationality/type_string: {}
+    V-INFO/personnel_skipper_captain_nationality/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
+    V-INFO/personnel_crew_number/type_integer: {}
+    V-INFO/primary_key_unique: ["observed_trip_id"]
+    V-INFO/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
     # Sheet V-TRIP (24 errors, 0 warnings, 1 info)
-    sheet/V-TRIP/row_count: {"value": true, "severity": "info"}
-    field/V-TRIP.observed_trip_id/mandatory: true
-    field/V-TRIP.observed_trip_id/type: "string"
-    field/V-TRIP.vessel_departure_in_port_country/type: "string"
-    field/V-TRIP.vessel_departure_in_port_country/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
-    field/V-TRIP.vessel_departure_in_port_port/type: "string"
-    field/V-TRIP.vessel_departure_in_port_port/reference: {"value": {"id": "code_lists/refs_admin.ports/code", "matching": "exact"}}
-    field/V-TRIP.vessel_departure_in_port_latitude/mandatory: true
-    field/V-TRIP.vessel_departure_in_port_latitude/type: "latitude"
-    field/V-TRIP.vessel_departure_in_port_longitude/mandatory: true
-    field/V-TRIP.vessel_departure_in_port_longitude/type: "longitude"
-    field/V-TRIP.vessel_departure_date_time/mandatory: true
-    field/V-TRIP.vessel_departure_date_time/type: "datetime"
-    field/V-TRIP.vessel_return_in_port_country/type: "string"
-    field/V-TRIP.vessel_return_in_port_country/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
-    field/V-TRIP.vessel_return_in_port_port/type: "string"
-    field/V-TRIP.vessel_return_in_port_port/reference: {"value": {"id": "code_lists/refs_admin.ports/code", "matching": "exact"}}
-    field/V-TRIP.vessel_return_in_port_latitude/mandatory: true
-    field/V-TRIP.vessel_return_in_port_latitude/type: "latitude"
-    field/V-TRIP.vessel_return_in_port_longitude/mandatory: true
-    field/V-TRIP.vessel_return_in_port_longitude/type: "longitude"
-    field/V-TRIP.vessel_return_date_time/mandatory: true
-    field/V-TRIP.vessel_return_date_time/type: "datetime"
-    sheet/V-TRIP/primary_key_unique: ["observed_trip_id"]
-    sheet/V-TRIP/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
+    V-TRIP/row_count: {"severity": "info"}
+    V-TRIP/observed_trip_id/mandatory: {}
+    V-TRIP/observed_trip_id/type_string: {}
+    V-TRIP/vessel_departure_in_port_country/type_string: {}
+    V-TRIP/vessel_departure_in_port_country/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
+    V-TRIP/vessel_departure_in_port_port/type_string: {}
+    V-TRIP/vessel_departure_in_port_port/reference: {"value": {"id": "code_lists/refs_admin.ports/code", "matching": "exact"}}
+    V-TRIP/vessel_departure_in_port_latitude/mandatory: {}
+    V-TRIP/vessel_departure_in_port_latitude/type_latitude: {}
+    V-TRIP/vessel_departure_in_port_longitude/mandatory: {}
+    V-TRIP/vessel_departure_in_port_longitude/type_longitude: {}
+    V-TRIP/vessel_departure_date_time/mandatory: {}
+    V-TRIP/vessel_departure_date_time/type_datetime: {}
+    V-TRIP/vessel_return_in_port_country/type_string: {}
+    V-TRIP/vessel_return_in_port_country/reference: {"value": {"id": "code_lists/refs_admin.countries/code", "matching": "exact"}}
+    V-TRIP/vessel_return_in_port_port/type_string: {}
+    V-TRIP/vessel_return_in_port_port/reference: {"value": {"id": "code_lists/refs_admin.ports/code", "matching": "exact"}}
+    V-TRIP/vessel_return_in_port_latitude/mandatory: {}
+    V-TRIP/vessel_return_in_port_latitude/type_latitude: {}
+    V-TRIP/vessel_return_in_port_longitude/mandatory: {}
+    V-TRIP/vessel_return_in_port_longitude/type_longitude: {}
+    V-TRIP/vessel_return_date_time/mandatory: {}
+    V-TRIP/vessel_return_date_time/type_datetime: {}
+    V-TRIP/primary_key_unique: ["observed_trip_id"]
+    V-TRIP/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
     # Sheet V-ATTRIBUTES (79 errors, 0 warnings, 1 info)
-    sheet/V-ATTRIBUTES/row_count: {"value": true, "severity": "info"}
-    field/V-ATTRIBUTES.observed_trip_id/mandatory: true
-    field/V-ATTRIBUTES.observed_trip_id/type: "string"
-    field/V-ATTRIBUTES.vessel_atributes_gross_tonnage/type: "integer"
-    field/V-ATTRIBUTES.vessel_atributes_loa_m/type: "number"
-    field/V-ATTRIBUTES.vessel_atributes_hull_material/type: "string"
-    field/V-ATTRIBUTES.vessel_atributes_hull_material/reference: {"value": {"id": "code_lists/refs_fishery.hull_material_types/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_atributes_main_engine_1_make/type: "string"
-    field/V-ATTRIBUTES.vessel_atributes_main_engine_1_power_value/type: "integer"
-    field/V-ATTRIBUTES.vessel_atributes_main_engine_1_power_unit/required_field: "vessel_atributes_main_engine_1_power_value"
-    field/V-ATTRIBUTES.vessel_atributes_main_engine_1_power_unit/type: "string"
-    field/V-ATTRIBUTES.vessel_atributes_main_engine_1_power_unit/enum: ["kW", "hp", "bhp"]
-    field/V-ATTRIBUTES.vessel_atributes_main_engine_2_make/type: "string"
-    field/V-ATTRIBUTES.vessel_atributes_main_engine_2_power_value/type: "integer"
-    field/V-ATTRIBUTES.vessel_atributes_main_engine_2_power_unit/required_field: "vessel_atributes_main_engine_2_power_value"
-    field/V-ATTRIBUTES.vessel_atributes_main_engine_2_power_unit/type: "string"
-    field/V-ATTRIBUTES.vessel_atributes_main_engine_2_power_unit/enum: ["kW", "hp", "bhp"]
-    field/V-ATTRIBUTES.vessel_atributes_fish_storage_capacity_m3/type: "number"
-    field/V-ATTRIBUTES.vessel_atributes_fish_preservation_methods_method_1/type: "string"
-    field/V-ATTRIBUTES.vessel_atributes_fish_preservation_methods_method_1/reference: {"value": {"id": "code_lists/refs_fishery.fish_preservation_methods/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_atributes_fish_preservation_methods_method_2/type: "string"
-    field/V-ATTRIBUTES.vessel_atributes_fish_preservation_methods_method_2/reference: {"value": {"id": "code_lists/refs_fishery.fish_preservation_methods/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_atributes_fish_preservation_methods_method_3/type: "string"
-    field/V-ATTRIBUTES.vessel_atributes_fish_preservation_methods_method_3/reference: {"value": {"id": "code_lists/refs_fishery.fish_preservation_methods/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_atributes_fish_preservation_methods_method_4/type: "string"
-    field/V-ATTRIBUTES.vessel_atributes_fish_preservation_methods_method_4/reference: {"value": {"id": "code_lists/refs_fishery.fish_preservation_methods/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_atributes_fish_storage_types_type_1/type: "string"
-    field/V-ATTRIBUTES.vessel_atributes_fish_storage_types_type_1/reference: {"value": {"id": "code_lists/refs_fishery.fish_storage_types/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_atributes_fish_storage_types_type_2/type: "string"
-    field/V-ATTRIBUTES.vessel_atributes_fish_storage_types_type_2/reference: {"value": {"id": "code_lists/refs_fishery.fish_storage_types/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_atributes_fish_storage_types_type_3/type: "string"
-    field/V-ATTRIBUTES.vessel_atributes_fish_storage_types_type_3/reference: {"value": {"id": "code_lists/refs_fishery.fish_storage_types/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_atributes_autonomy_range_value/type: "number"
-    field/V-ATTRIBUTES.vessel_atributes_autonomy_range_unit/required_field: "vessel_atributes_autonomy_range_value"
-    field/V-ATTRIBUTES.vessel_atributes_autonomy_range_unit/type: "string"
-    field/V-ATTRIBUTES.vessel_atributes_autonomy_range_unit/enum: ["days", "nm"]
-    field/V-ATTRIBUTES.vessel_electronics_gnss/type: "string"
-    field/V-ATTRIBUTES.vessel_electronics_gnss/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_electronics_vms/type: "string"
-    field/V-ATTRIBUTES.vessel_electronics_vms/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_electronics_ais/type: "string"
-    field/V-ATTRIBUTES.vessel_electronics_ais/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_electronics_radars/type: "string"
-    field/V-ATTRIBUTES.vessel_electronics_radars/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_electronics_track_plotter/type: "string"
-    field/V-ATTRIBUTES.vessel_electronics_track_plotter/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_electronics_depth_sounder/type: "string"
-    field/V-ATTRIBUTES.vessel_electronics_depth_sounder/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_electronics_sonar/type: "string"
-    field/V-ATTRIBUTES.vessel_electronics_sonar/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_electronics_doppler_current_meter/type: "string"
-    field/V-ATTRIBUTES.vessel_electronics_doppler_current_meter/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_electronics_xbt/type: "string"
-    field/V-ATTRIBUTES.vessel_electronics_xbt/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_electronics_vhf_radios/type: "string"
-    field/V-ATTRIBUTES.vessel_electronics_vhf_radios/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_electronics_hf_radios/type: "string"
-    field/V-ATTRIBUTES.vessel_electronics_hf_radios/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_electronics_satellite_comm/type: "string"
-    field/V-ATTRIBUTES.vessel_electronics_satellite_comm/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.vessel_electronics_fis/type: "string"
-    field/V-ATTRIBUTES.vessel_electronics_fis/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.waste_management_detail_1_category_1/type: "string"
-    field/V-ATTRIBUTES.waste_management_detail_1_category_1/reference: {"value": {"id": "code_lists/refs_fishery.waste_categories/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.waste_management_detail_1_storage_disposal_method_1/type: "string"
-    field/V-ATTRIBUTES.waste_management_detail_1_storage_disposal_method_1/reference: {"value": {"id": "code_lists/refs_fishery.waste_disposal_methods/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.waste_management_detail_2_category_2/type: "string"
-    field/V-ATTRIBUTES.waste_management_detail_2_category_2/reference: {"value": {"id": "code_lists/refs_fishery.waste_categories/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.waste_management_detail_2_storage_disposal_method_2/type: "string"
-    field/V-ATTRIBUTES.waste_management_detail_2_storage_disposal_method_2/reference: {"value": {"id": "code_lists/refs_fishery.waste_disposal_methods/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.waste_management_detail_3_category_3/type: "string"
-    field/V-ATTRIBUTES.waste_management_detail_3_category_3/reference: {"value": {"id": "code_lists/refs_fishery.waste_categories/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.waste_management_detail_3_storage_disposal_method_3/type: "string"
-    field/V-ATTRIBUTES.waste_management_detail_3_storage_disposal_method_3/reference: {"value": {"id": "code_lists/refs_fishery.waste_disposal_methods/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.waste_management_detail_4_category_4/type: "string"
-    field/V-ATTRIBUTES.waste_management_detail_4_category_4/reference: {"value": {"id": "code_lists/refs_fishery.waste_categories/code", "matching": "exact"}}
-    field/V-ATTRIBUTES.waste_management_detail_4_storage_disposal_method_4/type: "string"
-    field/V-ATTRIBUTES.waste_management_detail_4_storage_disposal_method_4/reference: {"value": {"id": "code_lists/refs_fishery.waste_disposal_methods/code", "matching": "exact"}}
-    sheet/V-ATTRIBUTES/primary_key_unique: ["observed_trip_id"]
-    sheet/V-ATTRIBUTES/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
+    V-ATTRIBUTES/row_count: {"severity": "info"}
+    V-ATTRIBUTES/observed_trip_id/mandatory: {}
+    V-ATTRIBUTES/observed_trip_id/type_string: {}
+    V-ATTRIBUTES/vessel_atributes_gross_tonnage/type_integer: {}
+    V-ATTRIBUTES/vessel_atributes_loa_m/type_number: {}
+    V-ATTRIBUTES/vessel_atributes_hull_material/type_string: {}
+    V-ATTRIBUTES/vessel_atributes_hull_material/reference: {"value": {"id": "code_lists/refs_fishery.hull_material_types/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_atributes_main_engine_1_make/type_string: {}
+    V-ATTRIBUTES/vessel_atributes_main_engine_1_power_value/type_integer: {}
+    V-ATTRIBUTES/vessel_atributes_main_engine_1_power_unit/required_field: "vessel_atributes_main_engine_1_power_value"
+    V-ATTRIBUTES/vessel_atributes_main_engine_1_power_unit/type_string: {}
+    V-ATTRIBUTES/vessel_atributes_main_engine_1_power_unit/enum: ["kW", "hp", "bhp"]
+    V-ATTRIBUTES/vessel_atributes_main_engine_2_make/type_string: {}
+    V-ATTRIBUTES/vessel_atributes_main_engine_2_power_value/type_integer: {}
+    V-ATTRIBUTES/vessel_atributes_main_engine_2_power_unit/required_field: "vessel_atributes_main_engine_2_power_value"
+    V-ATTRIBUTES/vessel_atributes_main_engine_2_power_unit/type_string: {}
+    V-ATTRIBUTES/vessel_atributes_main_engine_2_power_unit/enum: ["kW", "hp", "bhp"]
+    V-ATTRIBUTES/vessel_atributes_fish_storage_capacity_m3/type_number: {}
+    V-ATTRIBUTES/vessel_atributes_fish_preservation_methods_method_1/type_string: {}
+    V-ATTRIBUTES/vessel_atributes_fish_preservation_methods_method_1/reference: {"value": {"id": "code_lists/refs_fishery.fish_preservation_methods/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_atributes_fish_preservation_methods_method_2/type_string: {}
+    V-ATTRIBUTES/vessel_atributes_fish_preservation_methods_method_2/reference: {"value": {"id": "code_lists/refs_fishery.fish_preservation_methods/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_atributes_fish_preservation_methods_method_3/type_string: {}
+    V-ATTRIBUTES/vessel_atributes_fish_preservation_methods_method_3/reference: {"value": {"id": "code_lists/refs_fishery.fish_preservation_methods/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_atributes_fish_preservation_methods_method_4/type_string: {}
+    V-ATTRIBUTES/vessel_atributes_fish_preservation_methods_method_4/reference: {"value": {"id": "code_lists/refs_fishery.fish_preservation_methods/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_atributes_fish_storage_types_type_1/type_string: {}
+    V-ATTRIBUTES/vessel_atributes_fish_storage_types_type_1/reference: {"value": {"id": "code_lists/refs_fishery.fish_storage_types/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_atributes_fish_storage_types_type_2/type_string: {}
+    V-ATTRIBUTES/vessel_atributes_fish_storage_types_type_2/reference: {"value": {"id": "code_lists/refs_fishery.fish_storage_types/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_atributes_fish_storage_types_type_3/type_string: {}
+    V-ATTRIBUTES/vessel_atributes_fish_storage_types_type_3/reference: {"value": {"id": "code_lists/refs_fishery.fish_storage_types/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_atributes_autonomy_range_value/type_number: {}
+    V-ATTRIBUTES/vessel_atributes_autonomy_range_unit/required_field: "vessel_atributes_autonomy_range_value"
+    V-ATTRIBUTES/vessel_atributes_autonomy_range_unit/type_string: {}
+    V-ATTRIBUTES/vessel_atributes_autonomy_range_unit/enum: ["days", "nm"]
+    V-ATTRIBUTES/vessel_electronics_gnss/type_string: {}
+    V-ATTRIBUTES/vessel_electronics_gnss/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_electronics_vms/type_string: {}
+    V-ATTRIBUTES/vessel_electronics_vms/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_electronics_ais/type_string: {}
+    V-ATTRIBUTES/vessel_electronics_ais/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_electronics_radars/type_string: {}
+    V-ATTRIBUTES/vessel_electronics_radars/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_electronics_track_plotter/type_string: {}
+    V-ATTRIBUTES/vessel_electronics_track_plotter/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_electronics_depth_sounder/type_string: {}
+    V-ATTRIBUTES/vessel_electronics_depth_sounder/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_electronics_sonar/type_string: {}
+    V-ATTRIBUTES/vessel_electronics_sonar/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_electronics_doppler_current_meter/type_string: {}
+    V-ATTRIBUTES/vessel_electronics_doppler_current_meter/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_electronics_xbt/type_string: {}
+    V-ATTRIBUTES/vessel_electronics_xbt/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_electronics_vhf_radios/type_string: {}
+    V-ATTRIBUTES/vessel_electronics_vhf_radios/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_electronics_hf_radios/type_string: {}
+    V-ATTRIBUTES/vessel_electronics_hf_radios/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_electronics_satellite_comm/type_string: {}
+    V-ATTRIBUTES/vessel_electronics_satellite_comm/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    V-ATTRIBUTES/vessel_electronics_fis/type_string: {}
+    V-ATTRIBUTES/vessel_electronics_fis/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    V-ATTRIBUTES/waste_management_detail_1_category_1/type_string: {}
+    V-ATTRIBUTES/waste_management_detail_1_category_1/reference: {"value": {"id": "code_lists/refs_fishery.waste_categories/code", "matching": "exact"}}
+    V-ATTRIBUTES/waste_management_detail_1_storage_disposal_method_1/type_string: {}
+    V-ATTRIBUTES/waste_management_detail_1_storage_disposal_method_1/reference: {"value": {"id": "code_lists/refs_fishery.waste_disposal_methods/code", "matching": "exact"}}
+    V-ATTRIBUTES/waste_management_detail_2_category_2/type_string: {}
+    V-ATTRIBUTES/waste_management_detail_2_category_2/reference: {"value": {"id": "code_lists/refs_fishery.waste_categories/code", "matching": "exact"}}
+    V-ATTRIBUTES/waste_management_detail_2_storage_disposal_method_2/type_string: {}
+    V-ATTRIBUTES/waste_management_detail_2_storage_disposal_method_2/reference: {"value": {"id": "code_lists/refs_fishery.waste_disposal_methods/code", "matching": "exact"}}
+    V-ATTRIBUTES/waste_management_detail_3_category_3/type_string: {}
+    V-ATTRIBUTES/waste_management_detail_3_category_3/reference: {"value": {"id": "code_lists/refs_fishery.waste_categories/code", "matching": "exact"}}
+    V-ATTRIBUTES/waste_management_detail_3_storage_disposal_method_3/type_string: {}
+    V-ATTRIBUTES/waste_management_detail_3_storage_disposal_method_3/reference: {"value": {"id": "code_lists/refs_fishery.waste_disposal_methods/code", "matching": "exact"}}
+    V-ATTRIBUTES/waste_management_detail_4_category_4/type_string: {}
+    V-ATTRIBUTES/waste_management_detail_4_category_4/reference: {"value": {"id": "code_lists/refs_fishery.waste_categories/code", "matching": "exact"}}
+    V-ATTRIBUTES/waste_management_detail_4_storage_disposal_method_4/type_string: {}
+    V-ATTRIBUTES/waste_management_detail_4_storage_disposal_method_4/reference: {"value": {"id": "code_lists/refs_fishery.waste_disposal_methods/code", "matching": "exact"}}
+    V-ATTRIBUTES/primary_key_unique: ["observed_trip_id"]
+    V-ATTRIBUTES/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
     # Sheet G-GENERAL (25 errors, 0 warnings, 1 info)
-    sheet/G-GENERAL/row_count: {"value": true, "severity": "info"}
-    field/G-GENERAL.observed_trip_id/mandatory: true
-    field/G-GENERAL.observed_trip_id/type: "string"
-    field/G-GENERAL.special_equipment_or_machinery_power_block/type: "string"
-    field/G-GENERAL.special_equipment_or_machinery_power_block/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/G-GENERAL.special_equipment_or_machinery_purse_winch/type: "string"
-    field/G-GENERAL.special_equipment_or_machinery_purse_winch/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/G-GENERAL.general_gear_attributes_net_maximum_length_value/type: "number"
-    field/G-GENERAL.general_gear_attributes_net_maximum_length_unit/required_field: "general_gear_attributes_net_maximum_length_value"
-    field/G-GENERAL.general_gear_attributes_net_maximum_length_unit/type: "string"
-    field/G-GENERAL.general_gear_attributes_net_maximum_length_unit/enum: ["m", "km"]
-    field/G-GENERAL.general_gear_attributes_net_maximum_depth_value/type: "number"
-    field/G-GENERAL.general_gear_attributes_net_maximum_depth_unit/required_field: "general_gear_attributes_net_maximum_depth_value"
-    field/G-GENERAL.general_gear_attributes_net_maximum_depth_unit/type: "string"
-    field/G-GENERAL.general_gear_attributes_net_maximum_depth_unit/enum: ["m", "km"]
-    field/G-GENERAL.general_gear_attributes_mesh_size_bunt_stretched_value/type: "number"
-    field/G-GENERAL.general_gear_attributes_mesh_size_bunt_stretched_unit/required_field: "general_gear_attributes_mesh_size_bunt_stretched_value"
-    field/G-GENERAL.general_gear_attributes_mesh_size_bunt_stretched_unit/type: "string"
-    field/G-GENERAL.general_gear_attributes_mesh_size_bunt_stretched_unit/enum: ["mm", "cm", "m"]
-    field/G-GENERAL.general_gear_attributes_mesh_size_mid_net_stretched_value/type: "number"
-    field/G-GENERAL.general_gear_attributes_mesh_size_mid_net_stretched_unit/required_field: "general_gear_attributes_mesh_size_mid_net_stretched_value"
-    field/G-GENERAL.general_gear_attributes_mesh_size_mid_net_stretched_unit/type: "string"
-    field/G-GENERAL.general_gear_attributes_mesh_size_mid_net_stretched_unit/enum: ["mm", "cm", "m"]
-    field/G-GENERAL.general_gear_attributes_maximum_brail_capacity_value_t/type: "number"
-    sheet/G-GENERAL/primary_key_unique: ["observed_trip_id"]
-    sheet/G-GENERAL/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
+    G-GENERAL/row_count: {"severity": "info"}
+    G-GENERAL/observed_trip_id/mandatory: {}
+    G-GENERAL/observed_trip_id/type_string: {}
+    G-GENERAL/special_equipment_or_machinery_power_block/type_string: {}
+    G-GENERAL/special_equipment_or_machinery_power_block/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    G-GENERAL/special_equipment_or_machinery_purse_winch/type_string: {}
+    G-GENERAL/special_equipment_or_machinery_purse_winch/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    G-GENERAL/general_gear_attributes_net_maximum_length_value/type_number: {}
+    G-GENERAL/general_gear_attributes_net_maximum_length_unit/required_field: "general_gear_attributes_net_maximum_length_value"
+    G-GENERAL/general_gear_attributes_net_maximum_length_unit/type_string: {}
+    G-GENERAL/general_gear_attributes_net_maximum_length_unit/enum: ["m", "km"]
+    G-GENERAL/general_gear_attributes_net_maximum_depth_value/type_number: {}
+    G-GENERAL/general_gear_attributes_net_maximum_depth_unit/required_field: "general_gear_attributes_net_maximum_depth_value"
+    G-GENERAL/general_gear_attributes_net_maximum_depth_unit/type_string: {}
+    G-GENERAL/general_gear_attributes_net_maximum_depth_unit/enum: ["m", "km"]
+    G-GENERAL/general_gear_attributes_mesh_size_bunt_stretched_value/type_number: {}
+    G-GENERAL/general_gear_attributes_mesh_size_bunt_stretched_unit/required_field: "general_gear_attributes_mesh_size_bunt_stretched_value"
+    G-GENERAL/general_gear_attributes_mesh_size_bunt_stretched_unit/type_string: {}
+    G-GENERAL/general_gear_attributes_mesh_size_bunt_stretched_unit/enum: ["mm", "cm", "m"]
+    G-GENERAL/general_gear_attributes_mesh_size_mid_net_stretched_value/type_number: {}
+    G-GENERAL/general_gear_attributes_mesh_size_mid_net_stretched_unit/required_field: "general_gear_attributes_mesh_size_mid_net_stretched_value"
+    G-GENERAL/general_gear_attributes_mesh_size_mid_net_stretched_unit/type_string: {}
+    G-GENERAL/general_gear_attributes_mesh_size_mid_net_stretched_unit/enum: ["mm", "cm", "m"]
+    G-GENERAL/general_gear_attributes_maximum_brail_capacity_value_t/type_number: {}
+    G-GENERAL/primary_key_unique: ["observed_trip_id"]
+    G-GENERAL/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
     # Sheet E-SET (41 errors, 0 warnings, 1 info)
-    sheet/E-SET/row_count: {"value": true, "severity": "info"}
-    field/E-SET.observed_trip_id/mandatory: true
-    field/E-SET.observed_trip_id/type: "string"
-    field/E-SET.set_id/mandatory: true
-    field/E-SET.set_id/type: "string"
-    field/E-SET.start_setting_date_time/mandatory: true
-    field/E-SET.start_setting_date_time/type: "datetime"
-    field/E-SET.start_setting_position_latitude/mandatory: true
-    field/E-SET.start_setting_position_latitude/type: "latitude"
-    field/E-SET.start_setting_position_longitude/mandatory: true
-    field/E-SET.start_setting_position_longitude/type: "longitude"
-    field/E-SET.school_sighting_cues_cue_1/type: "string"
-    field/E-SET.school_sighting_cues_cue_1/reference: {"value": {"id": "code_lists/refs_fishery.school_sighting_cues/code", "matching": "exact"}}
-    field/E-SET.school_sighting_cues_cue_2/type: "string"
-    field/E-SET.school_sighting_cues_cue_2/reference: {"value": {"id": "code_lists/refs_fishery.school_sighting_cues/code", "matching": "exact"}}
-    field/E-SET.school_sighting_cues_cue_3/type: "string"
-    field/E-SET.school_sighting_cues_cue_3/reference: {"value": {"id": "code_lists/refs_fishery.school_sighting_cues/code", "matching": "exact"}}
-    field/E-SET.school_sighting_cues_cue_4/type: "string"
-    field/E-SET.school_sighting_cues_cue_4/reference: {"value": {"id": "code_lists/refs_fishery.school_sighting_cues/code", "matching": "exact"}}
-    field/E-SET.school_types/mandatory: true
-    field/E-SET.school_types/type: "string"
-    field/E-SET.school_types/reference: {"value": {"id": "code_lists/refs_fishery.school_type_categories/code", "matching": "exact"}}
-    field/E-SET.first_detection_method/type: "string"
-    field/E-SET.first_detection_method/reference: {"value": {"id": "code_lists/refs_fishery.school_detection_methods/code", "matching": "exact"}}
-    field/E-SET.school_size_t/type: "number"
-    field/E-SET.date_time_net_pursed/type: "datetime"
-    field/E-SET.brailing_date_time_start/type: "datetime"
-    field/E-SET.brailing_date_time_end/type: "datetime"
-    field/E-SET.date_time_skiff_onboard/mandatory: true
-    field/E-SET.date_time_skiff_onboard/type: "datetime"
-    field/E-SET.maximum_closing_net_depth_m/type: "number"
-    field/E-SET.object_details_buoy_id/type: "string"
-    field/E-SET.object_details_fad_equipped_with_artificial_lights_at_deploy/type: "string"
-    field/E-SET.object_details_fad_equipped_with_artificial_lights_at_deploy/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/E-SET.object_details_fad_equipped_with_artificial_lights_on_retrieval/type: "string"
-    field/E-SET.object_details_fad_equipped_with_artificial_lights_on_retrieval/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/E-SET.object_details_fad_design_raft_design/type: "string"
-    field/E-SET.object_details_fad_design_raft_design/reference: {"value": {"id": "code_lists/refs_fishery.fad_raft_designs/code", "matching": "exact"}}
-    field/E-SET.object_details_fad_design_tail_design/type: "string"
-    field/E-SET.object_details_fad_design_tail_design/reference: {"value": {"id": "code_lists/refs_fishery.fad_tail_designs/code", "matching": "exact"}}
-    sheet/E-SET/primary_key_unique: ["observed_trip_id", "set_id"]
-    sheet/E-SET/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
+    E-SET/row_count: {"severity": "info"}
+    E-SET/observed_trip_id/mandatory: {}
+    E-SET/observed_trip_id/type_string: {}
+    E-SET/set_id/mandatory: {}
+    E-SET/set_id/type_string: {}
+    E-SET/start_setting_date_time/mandatory: {}
+    E-SET/start_setting_date_time/type_datetime: {}
+    E-SET/start_setting_position_latitude/mandatory: {}
+    E-SET/start_setting_position_latitude/type_latitude: {}
+    E-SET/start_setting_position_longitude/mandatory: {}
+    E-SET/start_setting_position_longitude/type_longitude: {}
+    E-SET/school_sighting_cues_cue_1/type_string: {}
+    E-SET/school_sighting_cues_cue_1/reference: {"value": {"id": "code_lists/refs_fishery.school_sighting_cues/code", "matching": "exact"}}
+    E-SET/school_sighting_cues_cue_2/type_string: {}
+    E-SET/school_sighting_cues_cue_2/reference: {"value": {"id": "code_lists/refs_fishery.school_sighting_cues/code", "matching": "exact"}}
+    E-SET/school_sighting_cues_cue_3/type_string: {}
+    E-SET/school_sighting_cues_cue_3/reference: {"value": {"id": "code_lists/refs_fishery.school_sighting_cues/code", "matching": "exact"}}
+    E-SET/school_sighting_cues_cue_4/type_string: {}
+    E-SET/school_sighting_cues_cue_4/reference: {"value": {"id": "code_lists/refs_fishery.school_sighting_cues/code", "matching": "exact"}}
+    E-SET/school_types/mandatory: {}
+    E-SET/school_types/type_string: {}
+    E-SET/school_types/reference: {"value": {"id": "code_lists/refs_fishery.school_type_categories/code", "matching": "exact"}}
+    E-SET/first_detection_method/type_string: {}
+    E-SET/first_detection_method/reference: {"value": {"id": "code_lists/refs_fishery.school_detection_methods/code", "matching": "exact"}}
+    E-SET/school_size_t/type_number: {}
+    E-SET/date_time_net_pursed/type_datetime: {}
+    E-SET/brailing_date_time_start/type_datetime: {}
+    E-SET/brailing_date_time_end/type_datetime: {}
+    E-SET/date_time_skiff_onboard/mandatory: {}
+    E-SET/date_time_skiff_onboard/type_datetime: {}
+    E-SET/maximum_closing_net_depth_m/type_number: {}
+    E-SET/object_details_buoy_id/type_string: {}
+    E-SET/object_details_fad_equipped_with_artificial_lights_at_deploy/type_string: {}
+    E-SET/object_details_fad_equipped_with_artificial_lights_at_deploy/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    E-SET/object_details_fad_equipped_with_artificial_lights_on_retrieval/type_string: {}
+    E-SET/object_details_fad_equipped_with_artificial_lights_on_retrieval/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    E-SET/object_details_fad_design_raft_design/type_string: {}
+    E-SET/object_details_fad_design_raft_design/reference: {"value": {"id": "code_lists/refs_fishery.fad_raft_designs/code", "matching": "exact"}}
+    E-SET/object_details_fad_design_tail_design/type_string: {}
+    E-SET/object_details_fad_design_tail_design/reference: {"value": {"id": "code_lists/refs_fishery.fad_tail_designs/code", "matching": "exact"}}
+    E-SET/primary_key_unique: ["observed_trip_id", "set_id"]
+    E-SET/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
     # Sheet E-SET-CETACEANS (17 errors, 0 warnings, 1 info)
-    sheet/E-SET-CETACEANS/row_count: {"value": true, "severity": "info"}
-    field/E-SET-CETACEANS.observed_trip_id/mandatory: true
-    field/E-SET-CETACEANS.observed_trip_id/type: "string"
-    field/E-SET-CETACEANS.set_id/mandatory: true
-    field/E-SET-CETACEANS.set_id/type: "string"
-    field/E-SET-CETACEANS.sighting_before_setting/mandatory: true
-    field/E-SET-CETACEANS.sighting_before_setting/type: "string"
-    field/E-SET-CETACEANS.sighting_before_setting/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/E-SET-CETACEANS.species/mandatory: true
-    field/E-SET-CETACEANS.species/type: "string"
-    field/E-SET-CETACEANS.species/reference: {"value": {"id": "code_lists/refs_biology.cetacean_species/code", "matching": "exact"}}
-    field/E-SET-CETACEANS.number_sighted/mandatory: true
-    field/E-SET-CETACEANS.number_sighted/type: "integer"
-    field/E-SET-CETACEANS.caught_inside_net/mandatory: true
-    field/E-SET-CETACEANS.caught_inside_net/type: "string"
-    field/E-SET-CETACEANS.caught_inside_net/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    sheet/E-SET-CETACEANS/primary_key_unique: ["observed_trip_id", "set_id"]
-    sheet/E-SET-CETACEANS/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_id", "set_id"]}}
+    E-SET-CETACEANS/row_count: {"severity": "info"}
+    E-SET-CETACEANS/observed_trip_id/mandatory: {}
+    E-SET-CETACEANS/observed_trip_id/type_string: {}
+    E-SET-CETACEANS/set_id/mandatory: {}
+    E-SET-CETACEANS/set_id/type_string: {}
+    E-SET-CETACEANS/sighting_before_setting/mandatory: {}
+    E-SET-CETACEANS/sighting_before_setting/type_string: {}
+    E-SET-CETACEANS/sighting_before_setting/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    E-SET-CETACEANS/species/mandatory: {}
+    E-SET-CETACEANS/species/type_string: {}
+    E-SET-CETACEANS/species/reference: {"value": {"id": "code_lists/refs_biology.cetacean_species/code", "matching": "exact"}}
+    E-SET-CETACEANS/number_sighted/mandatory: {}
+    E-SET-CETACEANS/number_sighted/type_integer: {}
+    E-SET-CETACEANS/caught_inside_net/mandatory: {}
+    E-SET-CETACEANS/caught_inside_net/type_string: {}
+    E-SET-CETACEANS/caught_inside_net/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    E-SET-CETACEANS/primary_key_unique: ["observed_trip_id", "set_id"]
+    E-SET-CETACEANS/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_id", "set_id"]}}
     # Sheet E-SET-CATCHES (30 errors, 0 warnings, 1 info)
-    sheet/E-SET-CATCHES/row_count: {"value": true, "severity": "info"}
-    field/E-SET-CATCHES.observed_trip_id/mandatory: true
-    field/E-SET-CATCHES.observed_trip_id/type: "string"
-    field/E-SET-CATCHES.set_id/mandatory: true
-    field/E-SET-CATCHES.set_id/type: "string"
-    field/E-SET-CATCHES.catch_id/mandatory: true
-    field/E-SET-CATCHES.catch_id/type: "string"
-    field/E-SET-CATCHES.species/mandatory: true
-    field/E-SET-CATCHES.species/type: "string"
-    field/E-SET-CATCHES.species/reference: {"value": {"id": "code_lists/refs_biology.all_species/code", "matching": "exact"}}
-    field/E-SET-CATCHES.fate_type/mandatory: true
-    field/E-SET-CATCHES.fate_type/type: "string"
-    field/E-SET-CATCHES.fate_type/reference: {"value": {"id": "code_lists/refs_biology.fate_types/code", "matching": "exact"}}
-    field/E-SET-CATCHES.fate_code/mandatory: true
-    field/E-SET-CATCHES.fate_code/type: "string"
-    field/E-SET-CATCHES.fate_code/reference: {"value": {"id": "code_lists/refs_biology.fates/code", "matching": "exact"}}
-    field/E-SET-CATCHES.sampling_method/mandatory: true
-    field/E-SET-CATCHES.sampling_method/type: "string"
-    field/E-SET-CATCHES.sampling_method/reference: {"value": {"id": "code_lists/refs_biology.sampling_methods_for_catch_estimation/code", "matching": "exact"}}
-    field/E-SET-CATCHES.number_of_fish/mandatory: true
-    field/E-SET-CATCHES.number_of_fish/type: "integer"
-    field/E-SET-CATCHES.weight_processing_type/mandatory: true
-    field/E-SET-CATCHES.weight_processing_type/type: "string"
-    field/E-SET-CATCHES.weight_processing_type/reference: {"value": {"id": "code_lists/refs_fishery.fish_processing_types/code", "matching": "exact"}}
-    field/E-SET-CATCHES.weight_value_kg/mandatory: true
-    field/E-SET-CATCHES.weight_value_kg/type: "number"
-    field/E-SET-CATCHES.weight_estimation_method/mandatory: true
-    field/E-SET-CATCHES.weight_estimation_method/type: "string"
-    field/E-SET-CATCHES.weight_estimation_method/reference: {"value": {"id": "code_lists/refs_biology.weight_measurement_tools/code", "matching": "exact"}}
-    sheet/E-SET-CATCHES/primary_key_unique: ["observed_trip_id", "set_id", "catch_id"]
-    sheet/E-SET-CATCHES/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_id", "set_id"]}}
+    E-SET-CATCHES/row_count: {"severity": "info"}
+    E-SET-CATCHES/observed_trip_id/mandatory: {}
+    E-SET-CATCHES/observed_trip_id/type_string: {}
+    E-SET-CATCHES/set_id/mandatory: {}
+    E-SET-CATCHES/set_id/type_string: {}
+    E-SET-CATCHES/catch_id/mandatory: {}
+    E-SET-CATCHES/catch_id/type_string: {}
+    E-SET-CATCHES/species/mandatory: {}
+    E-SET-CATCHES/species/type_string: {}
+    E-SET-CATCHES/species/reference: {"value": {"id": "code_lists/refs_biology.all_species/code", "matching": "exact"}}
+    E-SET-CATCHES/fate_type/mandatory: {}
+    E-SET-CATCHES/fate_type/type_string: {}
+    E-SET-CATCHES/fate_type/reference: {"value": {"id": "code_lists/refs_biology.fate_types/code", "matching": "exact"}}
+    E-SET-CATCHES/fate_code/mandatory: {}
+    E-SET-CATCHES/fate_code/type_string: {}
+    E-SET-CATCHES/fate_code/reference: {"value": {"id": "code_lists/refs_biology.fates/code", "matching": "exact"}}
+    E-SET-CATCHES/sampling_method/mandatory: {}
+    E-SET-CATCHES/sampling_method/type_string: {}
+    E-SET-CATCHES/sampling_method/reference: {"value": {"id": "code_lists/refs_biology.sampling_methods_for_catch_estimation/code", "matching": "exact"}}
+    E-SET-CATCHES/number_of_fish/mandatory: {}
+    E-SET-CATCHES/number_of_fish/type_integer: {}
+    E-SET-CATCHES/weight_processing_type/mandatory: {}
+    E-SET-CATCHES/weight_processing_type/type_string: {}
+    E-SET-CATCHES/weight_processing_type/reference: {"value": {"id": "code_lists/refs_fishery.fish_processing_types/code", "matching": "exact"}}
+    E-SET-CATCHES/weight_value_kg/mandatory: {}
+    E-SET-CATCHES/weight_value_kg/type_number: {}
+    E-SET-CATCHES/weight_estimation_method/mandatory: {}
+    E-SET-CATCHES/weight_estimation_method/type_string: {}
+    E-SET-CATCHES/weight_estimation_method/reference: {"value": {"id": "code_lists/refs_biology.weight_measurement_tools/code", "matching": "exact"}}
+    E-SET-CATCHES/primary_key_unique: ["observed_trip_id", "set_id", "catch_id"]
+    E-SET-CATCHES/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_id", "set_id"]}}
     # Sheet E-SET-CATCH-SPECIMENS (46 errors, 0 warnings, 1 info)
-    sheet/E-SET-CATCH-SPECIMENS/row_count: {"value": true, "severity": "info"}
-    field/E-SET-CATCH-SPECIMENS.observed_trip_id/mandatory: true
-    field/E-SET-CATCH-SPECIMENS.observed_trip_id/type: "string"
-    field/E-SET-CATCH-SPECIMENS.set_id/mandatory: true
-    field/E-SET-CATCH-SPECIMENS.set_id/type: "string"
-    field/E-SET-CATCH-SPECIMENS.catch_id/mandatory: true
-    field/E-SET-CATCH-SPECIMENS.catch_id/type: "string"
-    field/E-SET-CATCH-SPECIMENS.specimen_id/mandatory: true
-    field/E-SET-CATCH-SPECIMENS.specimen_id/type: "string"
-    field/E-SET-CATCH-SPECIMENS.specimen_id/pattern: "^[0-9]{4}$"
-    field/E-SET-CATCH-SPECIMENS.specimen_id/sequence: {"value": {"start": 1, "group_by": ["observed_trip_id", "set_id", "catch_id"]}}
-    field/E-SET-CATCH-SPECIMENS.sampling_method/mandatory: true
-    field/E-SET-CATCH-SPECIMENS.sampling_method/type: "string"
-    field/E-SET-CATCH-SPECIMENS.sampling_method/reference: {"value": {"id": "code_lists/refs_biology.sampling_methods_for_sampling_collections/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS.length_1_type/mandatory: true
-    field/E-SET-CATCH-SPECIMENS.length_1_type/type: "string"
-    field/E-SET-CATCH-SPECIMENS.length_1_type/reference: {"value": {"id": "code_lists/refs_biology.measurements/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS.length_1_value_cm/mandatory: true
-    field/E-SET-CATCH-SPECIMENS.length_1_value_cm/type: "number"
-    field/E-SET-CATCH-SPECIMENS.length_1_measuring_tool/mandatory: true
-    field/E-SET-CATCH-SPECIMENS.length_1_measuring_tool/type: "string"
-    field/E-SET-CATCH-SPECIMENS.length_1_measuring_tool/reference: {"value": {"id": "code_lists/refs_biology.measurement_tools/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS.length_2_type/required_field: "length_2_value_cm"
-    field/E-SET-CATCH-SPECIMENS.length_2_type/type: "string"
-    field/E-SET-CATCH-SPECIMENS.length_2_type/reference: {"value": {"id": "code_lists/refs_biology.measurements/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS.length_2_value_cm/required_field: "length_2_type"
-    field/E-SET-CATCH-SPECIMENS.length_2_value_cm/type: "number"
-    field/E-SET-CATCH-SPECIMENS.length_2_measuring_tool/required_field: "length_2_value_cm"
-    field/E-SET-CATCH-SPECIMENS.length_2_measuring_tool/type: "string"
-    field/E-SET-CATCH-SPECIMENS.length_2_measuring_tool/reference: {"value": {"id": "code_lists/refs_biology.measurement_tools/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS.weight_processing_type/type: "string"
-    field/E-SET-CATCH-SPECIMENS.weight_processing_type/reference: {"value": {"id": "code_lists/refs_fishery.fish_processing_types/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS.weight_value_kg/type: "number"
-    field/E-SET-CATCH-SPECIMENS.weight_weight_measurement_tool/type: "string"
-    field/E-SET-CATCH-SPECIMENS.weight_weight_measurement_tool/reference: {"value": {"id": "code_lists/refs_biology.weight_measurement_tools/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS.sex/type: "string"
-    field/E-SET-CATCH-SPECIMENS.sex/reference: {"value": {"id": "code_lists/refs_biology.sex/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS.maturity_scale/type: "string"
-    field/E-SET-CATCH-SPECIMENS.maturity_stage/type: "string"
-    field/E-SET-CATCH-SPECIMENS.maturity_stage/reference: {"value": {"id": "code_lists/refs_biology.maturity_stages/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS.sample_collected_type/type: "string"
-    field/E-SET-CATCH-SPECIMENS.sample_collected_type/reference: {"value": {"id": "code_lists/refs_biology.biological_materials/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS.sample_collected_preservation_method/type: "string"
-    field/E-SET-CATCH-SPECIMENS.sample_collected_preservation_method/reference: {"value": {"id": "code_lists/refs_biology.sample_preservation_methods/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS.sample_collected_destination/type: "string"
-    sheet/E-SET-CATCH-SPECIMENS/primary_key_unique: ["observed_trip_id", "set_id", "catch_id", "specimen_id"]
-    sheet/E-SET-CATCH-SPECIMENS/parent_key: {"value": {"sheet": "E-SET-CATCHES", "fields": ["observed_trip_id", "set_id", "catch_id"]}}
+    E-SET-CATCH-SPECIMENS/row_count: {"severity": "info"}
+    E-SET-CATCH-SPECIMENS/observed_trip_id/mandatory: {}
+    E-SET-CATCH-SPECIMENS/observed_trip_id/type_string: {}
+    E-SET-CATCH-SPECIMENS/set_id/mandatory: {}
+    E-SET-CATCH-SPECIMENS/set_id/type_string: {}
+    E-SET-CATCH-SPECIMENS/catch_id/mandatory: {}
+    E-SET-CATCH-SPECIMENS/catch_id/type_string: {}
+    E-SET-CATCH-SPECIMENS/specimen_id/mandatory: {}
+    E-SET-CATCH-SPECIMENS/specimen_id/type_string: {}
+    E-SET-CATCH-SPECIMENS/specimen_id/pattern: "^[0-9]{4}$"
+    E-SET-CATCH-SPECIMENS/specimen_id/sequence: {"value": {"start": 1, "group_by": ["observed_trip_id", "set_id", "catch_id"]}}
+    E-SET-CATCH-SPECIMENS/sampling_method/mandatory: {}
+    E-SET-CATCH-SPECIMENS/sampling_method/type_string: {}
+    E-SET-CATCH-SPECIMENS/sampling_method/reference: {"value": {"id": "code_lists/refs_biology.sampling_methods_for_sampling_collections/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS/length_1_type/mandatory: {}
+    E-SET-CATCH-SPECIMENS/length_1_type/type_string: {}
+    E-SET-CATCH-SPECIMENS/length_1_type/reference: {"value": {"id": "code_lists/refs_biology.measurements/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS/length_1_value_cm/mandatory: {}
+    E-SET-CATCH-SPECIMENS/length_1_value_cm/type_number: {}
+    E-SET-CATCH-SPECIMENS/length_1_measuring_tool/mandatory: {}
+    E-SET-CATCH-SPECIMENS/length_1_measuring_tool/type_string: {}
+    E-SET-CATCH-SPECIMENS/length_1_measuring_tool/reference: {"value": {"id": "code_lists/refs_biology.measurement_tools/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS/length_2_type/required_field: "length_2_value_cm"
+    E-SET-CATCH-SPECIMENS/length_2_type/type_string: {}
+    E-SET-CATCH-SPECIMENS/length_2_type/reference: {"value": {"id": "code_lists/refs_biology.measurements/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS/length_2_value_cm/required_field: "length_2_type"
+    E-SET-CATCH-SPECIMENS/length_2_value_cm/type_number: {}
+    E-SET-CATCH-SPECIMENS/length_2_measuring_tool/required_field: "length_2_value_cm"
+    E-SET-CATCH-SPECIMENS/length_2_measuring_tool/type_string: {}
+    E-SET-CATCH-SPECIMENS/length_2_measuring_tool/reference: {"value": {"id": "code_lists/refs_biology.measurement_tools/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS/weight_processing_type/type_string: {}
+    E-SET-CATCH-SPECIMENS/weight_processing_type/reference: {"value": {"id": "code_lists/refs_fishery.fish_processing_types/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS/weight_value_kg/type_number: {}
+    E-SET-CATCH-SPECIMENS/weight_weight_measurement_tool/type_string: {}
+    E-SET-CATCH-SPECIMENS/weight_weight_measurement_tool/reference: {"value": {"id": "code_lists/refs_biology.weight_measurement_tools/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS/sex/type_string: {}
+    E-SET-CATCH-SPECIMENS/sex/reference: {"value": {"id": "code_lists/refs_biology.sex/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS/maturity_scale/type_string: {}
+    E-SET-CATCH-SPECIMENS/maturity_stage/type_string: {}
+    E-SET-CATCH-SPECIMENS/maturity_stage/reference: {"value": {"id": "code_lists/refs_biology.maturity_stages/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS/sample_collected_type/type_string: {}
+    E-SET-CATCH-SPECIMENS/sample_collected_type/reference: {"value": {"id": "code_lists/refs_biology.biological_materials/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS/sample_collected_preservation_method/type_string: {}
+    E-SET-CATCH-SPECIMENS/sample_collected_preservation_method/reference: {"value": {"id": "code_lists/refs_biology.sample_preservation_methods/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS/sample_collected_destination/type_string: {}
+    E-SET-CATCH-SPECIMENS/primary_key_unique: ["observed_trip_id", "set_id", "catch_id", "specimen_id"]
+    E-SET-CATCH-SPECIMENS/parent_key: {"value": {"sheet": "E-SET-CATCHES", "fields": ["observed_trip_id", "set_id", "catch_id"]}}
     # Sheet E-SET-CATCH-SPECIMENS-SSI (23 errors, 0 warnings, 1 info)
-    sheet/E-SET-CATCH-SPECIMENS-SSI/row_count: {"value": true, "severity": "info"}
-    field/E-SET-CATCH-SPECIMENS-SSI.observed_trip_id/mandatory: true
-    field/E-SET-CATCH-SPECIMENS-SSI.observed_trip_id/type: "string"
-    field/E-SET-CATCH-SPECIMENS-SSI.set_id/mandatory: true
-    field/E-SET-CATCH-SPECIMENS-SSI.set_id/type: "string"
-    field/E-SET-CATCH-SPECIMENS-SSI.catch_id/mandatory: true
-    field/E-SET-CATCH-SPECIMENS-SSI.catch_id/type: "string"
-    field/E-SET-CATCH-SPECIMENS-SSI.specimen_id/mandatory: true
-    field/E-SET-CATCH-SPECIMENS-SSI.specimen_id/type: "string"
-    field/E-SET-CATCH-SPECIMENS-SSI.condition_at_capture/type: "string"
-    field/E-SET-CATCH-SPECIMENS-SSI.condition_at_capture/reference: {"value": {"id": "code_lists/refs_biology.individual_conditions/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS-SSI.condition_at_release/type: "string"
-    field/E-SET-CATCH-SPECIMENS-SSI.condition_at_release/reference: {"value": {"id": "code_lists/refs_biology.individual_conditions/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS-SSI.gear_interaction/type: "string"
-    field/E-SET-CATCH-SPECIMENS-SSI.gear_interaction/reference: {"value": {"id": "code_lists/refs_biology.gear_interactions/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS-SSI.brought_onboard/type: "string"
-    field/E-SET-CATCH-SPECIMENS-SSI.brought_onboard/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS-SSI.handling_method/type: "string"
-    field/E-SET-CATCH-SPECIMENS-SSI.handling_method/reference: {"value": {"id": "code_lists/refs_biology.handling_methods/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS-SSI.revival/type: "string"
-    field/E-SET-CATCH-SPECIMENS-SSI.revival/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/E-SET-CATCH-SPECIMENS-SSI.photo_id/type: "string"
-    sheet/E-SET-CATCH-SPECIMENS-SSI/primary_key_unique: ["observed_trip_id", "set_id", "catch_id", "specimen_id"]
-    sheet/E-SET-CATCH-SPECIMENS-SSI/parent_key: {"value": {"sheet": "E-SET-CATCH-SPECIMENS", "fields": ["observed_trip_id", "set_id", "catch_id", "specimen_id"]}}
+    E-SET-CATCH-SPECIMENS-SSI/row_count: {"severity": "info"}
+    E-SET-CATCH-SPECIMENS-SSI/observed_trip_id/mandatory: {}
+    E-SET-CATCH-SPECIMENS-SSI/observed_trip_id/type_string: {}
+    E-SET-CATCH-SPECIMENS-SSI/set_id/mandatory: {}
+    E-SET-CATCH-SPECIMENS-SSI/set_id/type_string: {}
+    E-SET-CATCH-SPECIMENS-SSI/catch_id/mandatory: {}
+    E-SET-CATCH-SPECIMENS-SSI/catch_id/type_string: {}
+    E-SET-CATCH-SPECIMENS-SSI/specimen_id/mandatory: {}
+    E-SET-CATCH-SPECIMENS-SSI/specimen_id/type_string: {}
+    E-SET-CATCH-SPECIMENS-SSI/condition_at_capture/type_string: {}
+    E-SET-CATCH-SPECIMENS-SSI/condition_at_capture/reference: {"value": {"id": "code_lists/refs_biology.individual_conditions/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS-SSI/condition_at_release/type_string: {}
+    E-SET-CATCH-SPECIMENS-SSI/condition_at_release/reference: {"value": {"id": "code_lists/refs_biology.individual_conditions/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS-SSI/gear_interaction/type_string: {}
+    E-SET-CATCH-SPECIMENS-SSI/gear_interaction/reference: {"value": {"id": "code_lists/refs_biology.gear_interactions/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS-SSI/brought_onboard/type_string: {}
+    E-SET-CATCH-SPECIMENS-SSI/brought_onboard/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS-SSI/handling_method/type_string: {}
+    E-SET-CATCH-SPECIMENS-SSI/handling_method/reference: {"value": {"id": "code_lists/refs_biology.handling_methods/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS-SSI/revival/type_string: {}
+    E-SET-CATCH-SPECIMENS-SSI/revival/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    E-SET-CATCH-SPECIMENS-SSI/photo_id/type_string: {}
+    E-SET-CATCH-SPECIMENS-SSI/primary_key_unique: ["observed_trip_id", "set_id", "catch_id", "specimen_id"]
+    E-SET-CATCH-SPECIMENS-SSI/parent_key: {"value": {"sheet": "E-SET-CATCH-SPECIMENS", "fields": ["observed_trip_id", "set_id", "catch_id", "specimen_id"]}}
     # Sheet E-SET-TAG-DETAILS (21 errors, 0 warnings, 1 info)
-    sheet/E-SET-TAG-DETAILS/row_count: {"value": true, "severity": "info"}
-    field/E-SET-TAG-DETAILS.observed_trip_id/mandatory: true
-    field/E-SET-TAG-DETAILS.observed_trip_id/type: "string"
-    field/E-SET-TAG-DETAILS.set_id/mandatory: true
-    field/E-SET-TAG-DETAILS.set_id/type: "string"
-    field/E-SET-TAG-DETAILS.catch_id/mandatory: true
-    field/E-SET-TAG-DETAILS.catch_id/type: "string"
-    field/E-SET-TAG-DETAILS.specimen_id/mandatory: true
-    field/E-SET-TAG-DETAILS.specimen_id/type: "string"
-    field/E-SET-TAG-DETAILS.release/type: "string"
-    field/E-SET-TAG-DETAILS.release/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/E-SET-TAG-DETAILS.recovery/type: "string"
-    field/E-SET-TAG-DETAILS.recovery/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
-    field/E-SET-TAG-DETAILS.type/type: "string"
-    field/E-SET-TAG-DETAILS.type/reference: {"value": {"id": "code_lists/refs_biology.tag_types/code", "matching": "exact"}}
-    field/E-SET-TAG-DETAILS.tag_id_1/type: "string"
-    field/E-SET-TAG-DETAILS.tag_id_2/type: "string"
-    field/E-SET-TAG-DETAILS.finder_name/type: "string"
-    field/E-SET-TAG-DETAILS.finder_contact_details/type: "string"
-    field/E-SET-TAG-DETAILS.well/type: "string"
-    sheet/E-SET-TAG-DETAILS/primary_key_unique: ["observed_trip_id", "set_id", "catch_id", "specimen_id"]
-    sheet/E-SET-TAG-DETAILS/parent_key: {"value": {"sheet": "E-SET-CATCH-SPECIMENS", "fields": ["observed_trip_id", "set_id", "catch_id", "specimen_id"]}}
+    E-SET-TAG-DETAILS/row_count: {"severity": "info"}
+    E-SET-TAG-DETAILS/observed_trip_id/mandatory: {}
+    E-SET-TAG-DETAILS/observed_trip_id/type_string: {}
+    E-SET-TAG-DETAILS/set_id/mandatory: {}
+    E-SET-TAG-DETAILS/set_id/type_string: {}
+    E-SET-TAG-DETAILS/catch_id/mandatory: {}
+    E-SET-TAG-DETAILS/catch_id/type_string: {}
+    E-SET-TAG-DETAILS/specimen_id/mandatory: {}
+    E-SET-TAG-DETAILS/specimen_id/type_string: {}
+    E-SET-TAG-DETAILS/release/type_string: {}
+    E-SET-TAG-DETAILS/release/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    E-SET-TAG-DETAILS/recovery/type_string: {}
+    E-SET-TAG-DETAILS/recovery/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
+    E-SET-TAG-DETAILS/type/type_string: {}
+    E-SET-TAG-DETAILS/type/reference: {"value": {"id": "code_lists/refs_biology.tag_types/code", "matching": "exact"}}
+    E-SET-TAG-DETAILS/tag_id_1/type_string: {}
+    E-SET-TAG-DETAILS/tag_id_2/type_string: {}
+    E-SET-TAG-DETAILS/finder_name/type_string: {}
+    E-SET-TAG-DETAILS/finder_contact_details/type_string: {}
+    E-SET-TAG-DETAILS/well/type_string: {}
+    E-SET-TAG-DETAILS/primary_key_unique: ["observed_trip_id", "set_id", "catch_id", "specimen_id"]
+    E-SET-TAG-DETAILS/parent_key: {"value": {"sheet": "E-SET-CATCH-SPECIMENS", "fields": ["observed_trip_id", "set_id", "catch_id", "specimen_id"]}}
     # Sheet D-ACTIVITIES (11 errors, 0 warnings, 1 info)
-    sheet/D-ACTIVITIES/row_count: {"value": true, "severity": "info"}
-    field/D-ACTIVITIES.observed_trip_id/mandatory: true
-    field/D-ACTIVITIES.observed_trip_id/type: "string"
-    field/D-ACTIVITIES.date_time/mandatory: true
-    field/D-ACTIVITIES.date_time/type: "datetime"
-    field/D-ACTIVITIES.latitude/type: "latitude"
-    field/D-ACTIVITIES.longitude/type: "longitude"
-    field/D-ACTIVITIES.activity_type/type: "string"
-    field/D-ACTIVITIES.activity_type/reference: {"value": {"id": "code_lists/refs_fishery.surface_fishery_activities/code", "matching": "exact"}}
-    field/D-ACTIVITIES.comments/type: "string"
-    sheet/D-ACTIVITIES/primary_key_unique: ["observed_trip_id", "date_time"]
-    sheet/D-ACTIVITIES/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
+    D-ACTIVITIES/row_count: {"severity": "info"}
+    D-ACTIVITIES/observed_trip_id/mandatory: {}
+    D-ACTIVITIES/observed_trip_id/type_string: {}
+    D-ACTIVITIES/date_time/mandatory: {}
+    D-ACTIVITIES/date_time/type_datetime: {}
+    D-ACTIVITIES/latitude/type_latitude: {}
+    D-ACTIVITIES/longitude/type_longitude: {}
+    D-ACTIVITIES/activity_type/type_string: {}
+    D-ACTIVITIES/activity_type/reference: {"value": {"id": "code_lists/refs_fishery.surface_fishery_activities/code", "matching": "exact"}}
+    D-ACTIVITIES/comments/type_string: {}
+    D-ACTIVITIES/primary_key_unique: ["observed_trip_id", "date_time"]
+    D-ACTIVITIES/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}

@@ -4,4 +4,4 @@ model:
   id: ps
   version: 3.3.0
 stages:
-  fields: {}
+  content: {}
