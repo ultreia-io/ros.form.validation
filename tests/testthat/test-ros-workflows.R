@@ -16,13 +16,13 @@ test_that("each supported gear and version loads its rules and catalogue lookups
 test_that("validating a workbook reports an unknown country in META", {
   root <- withr::local_tempdir()
   submission <- synthetic_ros_submission(root)
-  references <- read_ros_validation_snapshot(submission$references, list(submission$plan))
+  references <- submission$catalogues
   countries <- references[["code_lists/refs_admin.countries/code"]]
   expect_identical(countries$values, "FRA")
 
   report_directory <- file.path(root, "report")
   result <- validate_ros_workbook(submission$workbook, report_directory, submission$plan,
-    references = references, log = function(...) NULL)
+    catalogues = references, log = function(...) NULL)
   expect_identical(result$status, "invalid")
   country <- subset(result$findings, sheet == "META" & field == "META.reporting_country_code")
   expect_equal(nrow(country), 1L)
@@ -37,9 +37,11 @@ test_that("validating a workbook reports an unknown country in META", {
 test_that("a batch publication links to its individual report and opens locally", {
   root <- withr::local_tempdir()
   submission <- synthetic_ros_submission(root)
-  batch <- create_ros_validation_batch_plan(submission$input, references_snapshot = submission$references,
-    versions = submission$version, gear = submission$gear, meta_as_warnings = FALSE,
-    output = file.path(root, "ros-validation-2024-01-02T000000Z"))
+  batch <- create_ros_validation_batch_plan(submission$input, catalogues = submission$catalogues,
+    meta_as_warnings = FALSE,
+    output_directory = file.path(root, "output"), batch_name = "FR-2024")
+  expect_identical(batch$directory, file.path(normalizePath(root, winslash = "/"), "output", "FR-2024"))
+  expect_identical(read_ros_validation_batch_plan(batch$directory)$id, batch$id)
   validate_ros_batch(batch)
   write_ros_batch_reports(batch)
   publication <- prepare_ros_batch_publication(batch)
@@ -70,9 +72,9 @@ test_that("a batch publication links to its individual report and opens locally"
   }
 })
 
-test_that("a workbook and saved batch use configured catalogues without a snapshot", {
+test_that("a workbook and saved batch use configured catalogues in memory", {
   root <- withr::local_tempdir()
-  submission <- synthetic_ros_submission(root, snapshot = FALSE)
+  submission <- synthetic_ros_submission(root, from_rds = FALSE)
   workbook_directory <- normalizePath(dirname(submission$workbook), winslash = "/", mustWork = TRUE)
   report_root <- file.path(workbook_directory, "output")
   report_directory <- create_ros_validation_output_path(submission$workbook)
@@ -81,7 +83,7 @@ test_that("a workbook and saved batch use configured catalogues without a snapsh
   expect_false(dir.exists(report_directory))
 
   result <- validate_ros_workbook(submission$workbook, plan = submission$plan,
-    references_configuration = submission$configuration, log = function(...) NULL)
+    catalogues = submission$catalogues, log = function(...) NULL)
   report_directories <- list.dirs(report_root, recursive = FALSE)
   expect_length(report_directories, 1L)
   expect_match(basename(report_directories), "^synthetic-[0-9]{8}T[0-9]{6}Z$")
@@ -93,7 +95,7 @@ test_that("a workbook and saved batch use configured catalogues without a snapsh
 
   batch <- create_ros_validation_batch_plan(submission$input, versions = submission$version,
     gear = submission$gear, meta_as_warnings = FALSE,
-    references_configuration = submission$configuration,
+    catalogues = submission$catalogues,
     output = file.path(root, "ros-validation-2024-01-02T000000Z"))
   unlink(c(submission$configuration, file.path(root, c("code-lists", "registries"))),
     recursive = TRUE)
@@ -107,18 +109,42 @@ test_that("a workbook and saved batch use configured catalogues without a snapsh
   expect_identical(utils::read.csv(file.path(publication, "files.csv"))$status, "invalid")
 })
 
-test_that("snapshot validation works and both new reference arguments are exclusive", {
+test_that("prepared and serialized catalogues give equivalent validation findings", {
   root <- withr::local_tempdir()
   submission <- synthetic_ros_submission(root)
-  report <- file.path(root, "report")
-  result <- validate_ros_workbook(submission$workbook, report, submission$plan,
-    references_snapshot = submission$references, log = function(...) NULL)
-  expect_identical(result$status, "invalid")
-  message <- "Supply only one of references_configuration and references_snapshot"
-  expect_error(validate_ros_workbook(submission$workbook, report, submission$plan,
-    references_configuration = submission$configuration,
-    references_snapshot = submission$references), message, fixed = TRUE)
-  expect_error(create_ros_validation_batch_plan(submission$input, versions = submission$version,
-    references_configuration = submission$configuration,
-    references_snapshot = submission$references), message, fixed = TRUE)
+  online <- ros.form.model::load_ros_catalogues(list(submission$plan$model), submission$configuration)
+  unlink(c(submission$configuration, file.path(root, c("code-lists", "registries",
+    "code-lists-cache", "registries-cache"))), recursive = TRUE)
+  offline <- readRDS(file.path(root, "catalogues.rds"))
+  key <- "code_lists/refs_admin.countries/code"
+  expect_identical(attr(online, "provenance")[[key]]$sha256,
+    attr(offline, "provenance")[[key]]$sha256)
+  validate <- function(catalogues, directory) validate_ros_workbook(submission$workbook,
+    file.path(root, directory), submission$plan, catalogues, log = function(...) NULL)
+  expect_equal(validate(online, "online")$findings, validate(offline, "offline")$findings)
+  offline[[key]]$lookup$ignore_case <- !offline[[key]]$lookup$ignore_case
+  expect_error(validate(offline, "different"), "Catalogue lookup settings differ", fixed = TRUE)
+})
+
+test_that("a batch rejects a catalogue RDS missing a lookup for its second model", {
+  root <- withr::local_tempdir()
+  submission <- synthetic_ros_submission(root, from_rds = FALSE)
+  path <- file.path(root, "catalogues.rds")
+  form.model::write_catalogues(submission$catalogues, path)
+  saved <- readRDS(path)
+  plan <- create_ros_validation_batch_plan(submission$input, saved,
+    output_directory = root, batch_name = "covered")
+  expect_identical(plan$jobs$gear, "ps")
+
+  second <- load_ros_validation_plan("ll", submission$version)
+  required <- names(attr(second$model, "reference_lookups", exact = TRUE))
+  missing <- setdiff(required, names(saved))
+  expect_gt(length(missing), 0L)
+  folder <- file.path(submission$input, "2025", "MUS", "LL", paste0("v", submission$version))
+  dir.create(folder, recursive = TRUE)
+  file.create(file.path(folder, "second.xlsx"))
+  expect_error(create_ros_validation_batch_plan(submission$input, saved,
+    output_directory = root, batch_name = "both"),
+    paste0("Missing catalogue lookup: ", missing[1L]), fixed = TRUE)
+  expect_false(dir.exists(file.path(root, "both")))
 })

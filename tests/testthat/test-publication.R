@@ -16,7 +16,7 @@ test_that("version runs publish reports, empty versions and verified checksums",
   relative <- paste("2024/EU-FRANCE/PS", paste0("v", submission$version), "synthetic.xlsx", sep = "/")
   leaf <- file.path(run, relative)
   validate_ros_workbook(submission$workbook, leaf, submission$plan,
-    references_snapshot = submission$references, report_filename = "form-report.html",
+    catalogues = submission$catalogues, report_filename = "form-report.html",
     log = function(...) NULL)
 
   raw_report <- file.path(leaf, "form-report.html")

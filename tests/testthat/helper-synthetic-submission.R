@@ -23,22 +23,19 @@ write_synthetic_catalogue <- function(directory, lookups) {
   form.model::create_catalogue_source(directory, cache = paste0(directory, "-cache"))
 }
 
-synthetic_ros_submission <- function(root, snapshot = TRUE) {
+synthetic_ros_submission <- function(root, from_rds = TRUE) {
   version <- ros.form.model::ROS_FORM_VERSION_4_2_0
   gear <- ros.form.model::ROS_GEAR_PS
   plan <- load_ros_validation_plan(gear, version, meta_as_warnings = FALSE)
   lookups <- attr(plan$model, "reference_lookups", exact = TRUE)
   catalogues <- split(lookups, vapply(lookups, `[[`, character(1), "catalogue"))
-  code_lists <- write_synthetic_catalogue(file.path(root, "code-lists"), catalogues$code_lists)
-  registries <- write_synthetic_catalogue(file.path(root, "registries"), catalogues$registries)
+  write_synthetic_catalogue(file.path(root, "code-lists"), catalogues$code_lists)
+  write_synthetic_catalogue(file.path(root, "registries"), catalogues$registries)
   configuration_path <- file.path(root, "catalogues-sources.yaml")
   yaml::write_yaml(list(schema_version = "1.0.0", catalogues = list(
     code_lists = list(url = "code-lists", cache = "code-lists-cache"),
     registries = list(url = "registries", cache = "registries-cache")
   )), configuration_path)
-  references <- if (snapshot) ros.form.model::prepare_ros_catalogue_snapshot(
-    file.path(root, "references"), code_lists, registries, list(plan$model))
-
   input <- file.path(root, "inputs")
   workbook_directory <- file.path(input, "2024", "EU-FRANCE", toupper(gear), paste0("v", version))
   dir.create(workbook_directory, recursive = TRUE)
@@ -65,6 +62,12 @@ synthetic_ros_submission <- function(root, snapshot = TRUE) {
       colNames = FALSE)
   }
   openxlsx::saveWorkbook(workbook, workbook_path)
-  list(version = version, gear = gear, plan = plan, references = references,
+  catalogues <- ros.form.model::load_ros_catalogues(list(plan$model), sources_path = configuration_path)
+  if (from_rds) {
+    path <- file.path(root, "catalogues.rds")
+    form.model::write_catalogues(catalogues, path)
+    catalogues <- readRDS(path)
+  }
+  list(catalogues = catalogues, version = version, gear = gear, plan = plan,
     input = input, workbook = workbook_path, configuration = configuration_path)
 }
