@@ -584,7 +584,7 @@ stages:
     field/E-SET-CATCHES.catch_id/type: "string"
     field/E-SET-CATCHES.species/mandatory: true
     field/E-SET-CATCHES.species/type: "string"
-    field/E-SET-CATCHES.species/reference: {"value": {"id": "code_lists/refs_biology.species/code", "matching": "exact"}}
+    field/E-SET-CATCHES.species/reference: {"value": {"id": "code_lists/refs_biology.all_species/code", "matching": "exact"}}
     field/E-SET-CATCHES.fate_type/mandatory: true
     field/E-SET-CATCHES.fate_type/type: "string"
     field/E-SET-CATCHES.fate_type/reference: {"value": {"id": "code_lists/refs_biology.fate_types/code", "matching": "exact"}}

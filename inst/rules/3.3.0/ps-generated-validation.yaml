@@ -158,13 +158,13 @@ stages:
     field/V-INFO.vessel_information_identification_contact_email_1/type: "email"
     field/V-INFO.vessel_information_identification_contact_email_2/type: "email"
     field/V-INFO.vessel_information_identification_licensed_target_species_species_1_code/type: "string"
-    field/V-INFO.vessel_information_identification_licensed_target_species_species_1_code/reference: {"value": {"id": "code_lists/refs_biology.species/code", "matching": "exact"}}
+    field/V-INFO.vessel_information_identification_licensed_target_species_species_1_code/reference: {"value": {"id": "code_lists/refs_biology.all_species/code", "matching": "exact"}}
     field/V-INFO.vessel_information_identification_licensed_target_species_species_2_code/type: "string"
-    field/V-INFO.vessel_information_identification_licensed_target_species_species_2_code/reference: {"value": {"id": "code_lists/refs_biology.species/code", "matching": "exact"}}
+    field/V-INFO.vessel_information_identification_licensed_target_species_species_2_code/reference: {"value": {"id": "code_lists/refs_biology.all_species/code", "matching": "exact"}}
     field/V-INFO.vessel_information_identification_licensed_target_species_species_3_code/type: "string"
-    field/V-INFO.vessel_information_identification_licensed_target_species_species_3_code/reference: {"value": {"id": "code_lists/refs_biology.species/code", "matching": "exact"}}
+    field/V-INFO.vessel_information_identification_licensed_target_species_species_3_code/reference: {"value": {"id": "code_lists/refs_biology.all_species/code", "matching": "exact"}}
     field/V-INFO.vessel_information_identification_licensed_target_species_species_4_code/type: "string"
-    field/V-INFO.vessel_information_identification_licensed_target_species_species_4_code/reference: {"value": {"id": "code_lists/refs_biology.species/code", "matching": "exact"}}
+    field/V-INFO.vessel_information_identification_licensed_target_species_species_4_code/reference: {"value": {"id": "code_lists/refs_biology.all_species/code", "matching": "exact"}}
     field/V-INFO.vessel_information_identification_main_fishing_gear_code/mandatory: true
     field/V-INFO.vessel_information_identification_main_fishing_gear_code/type: "string"
     field/V-INFO.vessel_information_identification_main_fishing_gear_code/reference: {"value": {"id": "code_lists/refs_fishery_config.gears/code", "matching": "exact"}}
@@ -383,7 +383,7 @@ stages:
     field/E-SET-CETACEANS.setting_operations_sighting_details_sighting_before_setting/type: "boolean"
     field/E-SET-CETACEANS.setting_operations_sighting_details_species_code/mandatory: true
     field/E-SET-CETACEANS.setting_operations_sighting_details_species_code/type: "string"
-    field/E-SET-CETACEANS.setting_operations_sighting_details_species_code/reference: {"value": {"id": "code_lists/refs_biology.species/code", "matching": "exact"}}
+    field/E-SET-CETACEANS.setting_operations_sighting_details_species_code/reference: {"value": {"id": "code_lists/refs_biology.all_species/code", "matching": "exact"}}
     field/E-SET-CETACEANS.setting_operations_sighting_details_num_sighted/mandatory: true
     field/E-SET-CETACEANS.setting_operations_sighting_details_num_sighted/type: "integer"
     field/E-SET-CETACEANS.setting_operations_sighting_details_caught_inside_net/mandatory: true
@@ -400,7 +400,7 @@ stages:
     field/E-SET-CATCHES.catch_number/type: "string"
     field/E-SET-CATCHES.catch_details_species_code/mandatory: true
     field/E-SET-CATCHES.catch_details_species_code/type: "string"
-    field/E-SET-CATCHES.catch_details_species_code/reference: {"value": {"id": "code_lists/refs_biology.species/code", "matching": "exact"}}
+    field/E-SET-CATCHES.catch_details_species_code/reference: {"value": {"id": "code_lists/refs_biology.all_species/code", "matching": "exact"}}
     field/E-SET-CATCHES.catch_details_fate_type_code/mandatory: true
     field/E-SET-CATCHES.catch_details_fate_type_code/type: "string"
     field/E-SET-CATCHES.catch_details_fate_type_code/reference: {"value": {"id": "code_lists/refs_biology.fate_types/code", "matching": "exact"}}

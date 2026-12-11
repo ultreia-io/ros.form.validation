@@ -430,13 +430,13 @@ stages:
     field/E-SET.branchline_length_maximum_value/type: "number"
     field/E-SET.target_species_species_1/mandatory: true
     field/E-SET.target_species_species_1/type: "string"
-    field/E-SET.target_species_species_1/reference: {"value": {"id": "code_lists/refs_biology.species/code", "matching": "exact"}}
+    field/E-SET.target_species_species_1/reference: {"value": {"id": "code_lists/refs_biology.all_species/code", "matching": "exact"}}
     field/E-SET.target_species_species_2/type: "string"
-    field/E-SET.target_species_species_2/reference: {"value": {"id": "code_lists/refs_biology.species/code", "matching": "exact"}}
+    field/E-SET.target_species_species_2/reference: {"value": {"id": "code_lists/refs_biology.all_species/code", "matching": "exact"}}
     field/E-SET.target_species_species_3/type: "string"
-    field/E-SET.target_species_species_3/reference: {"value": {"id": "code_lists/refs_biology.species/code", "matching": "exact"}}
+    field/E-SET.target_species_species_3/reference: {"value": {"id": "code_lists/refs_biology.all_species/code", "matching": "exact"}}
     field/E-SET.target_species_species_4/type: "string"
-    field/E-SET.target_species_species_4/reference: {"value": {"id": "code_lists/refs_biology.species/code", "matching": "exact"}}
+    field/E-SET.target_species_species_4/reference: {"value": {"id": "code_lists/refs_biology.all_species/code", "matching": "exact"}}
     sheet/E-SET/primary_key_unique: ["observed_trip_id", "set_id"]
     sheet/E-SET/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
     # Sheet E-SET-LIGHTS (14 errors, 0 warnings, 1 info)
@@ -584,7 +584,7 @@ stages:
     field/E-SET-CATCHES.catch_id/type: "string"
     field/E-SET-CATCHES.species/mandatory: true
     field/E-SET-CATCHES.species/type: "string"
-    field/E-SET-CATCHES.species/reference: {"value": {"id": "code_lists/refs_biology.species/code", "matching": "exact"}}
+    field/E-SET-CATCHES.species/reference: {"value": {"id": "code_lists/refs_biology.all_species/code", "matching": "exact"}}
     field/E-SET-CATCHES.fate_type/mandatory: true
     field/E-SET-CATCHES.fate_type/type: "string"
     field/E-SET-CATCHES.fate_type/reference: {"value": {"id": "code_lists/refs_biology.fate_types/code", "matching": "exact"}}
