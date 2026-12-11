@@ -1,5 +1,7 @@
 schema_version: 1.0.0
 rules_version: 1.0.0
 model: {id: ll, version: 4.0.0}
-stage: business
-rules: {}
+stages:
+  content:
+    O-INFO/observed_trip_id/pattern_warning:
+      value: '^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])/[^/[:space:]]+/[^/[:space:]]+/LL$'

@@ -8,12 +8,11 @@ args <- commandArgs(TRUE)
 if (!length(args) || "--help" %in% args) {
   cat(paste(
     "Usage: Rscript tools/validation.R <stage> [options]",
-    "  plan --input DIR --versions 3.3.0,4.0.0,4.1.0",
-    "       --reference 3.3.0=DIR --reference 4.0.0=DIR --reference 4.1.0=DIR",
-    "       [--output output/ros-validation-<timestamp>] [--country CODE] [--year YEAR] [--gear all|ll|ps]",
+    "  plan --input DIR [--versions 3.3.0,4.0.0,4.1.0]",
+    "       --catalogues FILE",
+    "       [--output output/ros-validation-<timestamp>] [--country CODE] [--year YEAR] [--gear ll|ps]",
     "       [--meta-as-warnings true|false] (default: true; fixed when planning)",
     "       [--trim-ws true|false] (default: true; fixed when planning)",
-    "       Use --references DIR when all selected versions use the same reference directory.",
     "  validate --plan BATCH_OR_PLAN_RDS [--workers N] [--no-resume]",
     "  report --plan BATCH_OR_PLAN_RDS [--workers N] [--report-filename index.html] [--overwrite]",
     "  build-publication --plan BATCH_OR_PLAN_RDS [--workers N] [--output DIR] [--report-filename index.html] [--comment TEXT]",
@@ -23,14 +22,13 @@ if (!length(args) || "--help" %in% args) {
 }
 stage <- args[[1L]]
 allowed <- switch(stage,
-  plan = c("input", "versions", "references", "reference", "output", "country", "year", "gear", "meta-as-warnings", "trim-ws"),
+  plan = c("input", "versions", "catalogues", "output", "country", "year", "gear", "meta-as-warnings", "trim-ws"),
   validate = c("plan", "workers", "no-resume"),
   report = c("plan", "workers", "report-filename", "overwrite"),
   `build-publication` = c("plan", "workers", "output", "report-filename", "comment"),
   publish = c("directory", "host"),
   stop("Unknown stage: ", stage, call. = FALSE))
 options <- list()
-references <- character()
 i <- 2L
 while (i <= length(args)) {
   key <- sub("^--", "", args[[i]])
@@ -44,15 +42,10 @@ while (i <= length(args)) {
   }
   if (i == length(args) || startsWith(args[[i + 1L]], "--")) stop("Missing value for --", key, call. = FALSE)
   value <- args[[i + 1L]]
-  if (key == "reference") {
-    if (!grepl("^[0-9]+[.][0-9]+[.][0-9]+=.+$", value)) stop("Use --reference VERSION=DIR", call. = FALSE)
-    version <- sub("=.*$", "", value)
-    if (version %in% names(references)) stop("Repeated reference version: ", version, call. = FALSE)
-    references[[version]] <- sub("^[^=]+=", "", value)
-  } else options[[key]] <- value
+  options[[key]] <- value
   i <- i + 2L
 }
-required <- switch(stage, plan = c("input", "versions"), publish = "directory", "plan")
+required <- switch(stage, plan = "input", publish = "directory", "plan")
 for (key in required) if (is.null(options[[key]])) stop("Supply --", key, call. = FALSE)
 if (stage == "plan") {
   if (!is.null(options[["trim-ws"]])) {
@@ -67,14 +60,11 @@ if (stage == "plan") {
     options$meta_as_warnings <- value == "true"
     options[["meta-as-warnings"]] <- NULL
   }
-  if (length(references)) {
-    if (!is.null(options$references)) stop("Use either --reference or --references", call. = FALSE)
-    options$references <- references
-  }
-  if (is.null(options$references)) stop("Supply reference directories", call. = FALSE)
   for (key in intersect(c("versions", "country", "year", "gear"), names(options)))
     options[[key]] <- strsplit(options[[key]], ",", fixed = TRUE)[[1L]]
-  plan <- do.call(ros.form.validation::plan_ros_validation, options)
+  if (is.null(options$catalogues)) stop("Supply --catalogues FILE", call. = FALSE)
+  options$catalogues <- readRDS(options$catalogues)
+  plan <- do.call(ros.form.validation::create_ros_validation_batch_plan, options)
   cat("Plan:", file.path(plan$directory, "plan.rds"), "\n")
   print(plan$jobs, row.names = FALSE)
 } else if (stage == "publish") {
@@ -96,9 +86,9 @@ if (stage == "plan") {
   if (stage == "validate") {
     options$resume <- !isTRUE(options[["no-resume"]])
     options[["no-resume"]] <- NULL
-    state <- do.call(ros.form.validation::validate_ros_plan, options)
+    state <- do.call(ros.form.validation::validate_ros_batch, options)
     print(state$jobs, row.names = FALSE)
   } else if (stage == "report") {
-    cat("Reports:", do.call(ros.form.validation::write_ros_reports, options), "\n")
-  } else cat("Publication:", do.call(ros.form.validation::build_ros_publication, options), "\n")
+    cat("Reports:", do.call(ros.form.validation::write_ros_batch_reports, options), "\n")
+  } else cat("Publication:", do.call(ros.form.validation::prepare_ros_batch_publication, options), "\n")
 }

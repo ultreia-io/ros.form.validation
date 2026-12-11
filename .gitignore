@@ -7,3 +7,4 @@
 **/*.Rcheck/
 .idea/**/*
 /output/
+/.github/*.md

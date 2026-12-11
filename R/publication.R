@@ -1,7 +1,6 @@
-#' Prepare a clean publication tree from completed ROS batches
+#' Prepare a publication from completed ROS version runs
 #'
-#' @param batch Batch directory containing a saved plan and completed reports,
-#'   or completed version run directories.
+#' @param batch Batch directory containing completed version run directories.
 #' @param output New publication directory. Defaults to `publication`
 #'   inside the batch directory.
 #' @param report_filename Filename for aggregate HTML pages.
@@ -13,55 +12,43 @@
 #'   The adjacent publication manifest records counts, empty versions, an optional publication
 #'   comment and SHA-256 file checksums.
 #'   Each copied report links to all ancestor aggregates using report_filename.
-#'   Code-list and registry evidence reports group rejected values by snapshot,
+#'   Catalogue evidence reports group rejected values by snapshot,
 #'   retaining severity, reason and exact source cells where applicable.
 #'   Reference CSVs are checked against recorded batch hashes.
-#'   Planned batches keep their portable publication plan outside the served directory.
 #'   Preparation rejects unfinished runs, missing reports and broken local links.
 #'   A sibling temporary directory is renamed only after successful verification.
-#' @export
-prepare_ros_publication <- function(batch, output = NULL, report_filename = "index.html", comment = NULL) {
+#' @keywords internal
+prepare_ros_publication_from_version_runs <- function(batch, output = NULL, report_filename = "index.html", comment = NULL) {
   if (!is.null(comment) && (!is.character(comment) || length(comment) != 1L || is.na(comment)))
     stop("comment must be a single text value or NULL", call. = FALSE)
   check_report_filename(report_filename)
-  for (package in c("yaml", "digest", "jsonlite"))
+  for (package in c("yaml", "jsonlite"))
     if (!requireNamespace(package, quietly = TRUE)) stop("Publication preparation requires ", package)
   batch <- normalizePath(batch, mustWork = TRUE)
   if (!grepl("^ros-validation-[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{6}Z$", basename(batch))) stop("Invalid batch directory name")
-  if (file.exists(file.path(batch, "plan.rds")))
-    return(build_ros_publication(batch, output, report_filename, comment = comment))
   if (is.null(output)) output <- file.path(batch, "publication")
   if (file.exists(output)) stop("Publication output already exists: ", output)
   dir.create(dirname(output), recursive = TRUE, showWarnings = FALSE)
   output <- file.path(normalizePath(dirname(output), mustWork = TRUE), basename(output))
+  runs <- list.files(batch, full.names = TRUE, all.files = TRUE, no.. = TRUE)
+  if (!length(runs) || any(!dir.exists(runs)) || any(!grepl("^v[0-9]+\\.[0-9]+\\.[0-9]+_country-", basename(runs)))) stop("Unexpected batch entries")
   stage <- tempfile(paste0(".", basename(output), "-"), tmpdir = dirname(output))
   dir.create(stage); on.exit(unlink(stage, recursive = TRUE), add = TRUE)
   copy <- function(source, relative) {
     target <- file.path(stage, relative)
     dir.create(dirname(target), recursive = TRUE, showWarnings = FALSE)
     if (file.exists(target)) {
-      if (!identical(digest::digest(file = source, algo = "sha256"), digest::digest(file = target, algo = "sha256")))
+      if (!identical(form.model::compute_file_sha256(source),
+          form.model::compute_file_sha256(target)))
         stop("Conflicting publication file: ", relative)
     } else if (!file.copy(source, target, copy.date = TRUE)) stop("Cannot copy ", source)
   }
-  runs <- setdiff(list.files(batch, full.names = TRUE, all.files = TRUE, no.. = TRUE), stage)
-  if (!length(runs) || any(!dir.exists(runs)) || any(!grepl("^v[0-9]+\\.[0-9]+\\.[0-9]+_country-", basename(runs)))) stop("Unexpected batch entries")
   versions <- character(); empty <- character(); descriptors <- list(); expected <- 0L
-  reference_provenance <- list()
   for (run in runs) {
     version <- sub("_country-.*$", "", basename(run))
     if (version %in% versions) stop("Duplicate model run: ", version)
     versions <- c(versions, version)
     metadata <- yaml::read_yaml(file.path(run, "run.yaml"))
-    references <- list()
-    for (id in names(metadata$references)) {
-      snapshot <- metadata$references[[id]]
-      if (!identical(snapshot$status, "available")) next
-      if (is.null(snapshot$sha256) || !grepl("^[a-f0-9]{64}$", snapshot$sha256) ||
-          !identical(digest::digest(file = snapshot$path, algo = "sha256"), snapshot$sha256))
-        stop("Reference snapshot differs from batch provenance: ", id)
-      references[[id]] <- snapshot
-    }
     leaf <- metadata$report_filename
     if (is.null(leaf)) leaf <- "report.html"
     check_report_filename(leaf)
@@ -74,21 +61,22 @@ prepare_ros_publication <- function(batch, output = NULL, report_filename = "ind
     if (count == 0) empty <- c(empty, version)
     expected <- expected + count
     paths <- list.files(run, recursive = TRUE, full.names = FALSE, all.files = TRUE, no.. = TRUE)
-    leaves <- paths[basename(paths) == leaf & !startsWith(paths, "report-assets/")]
+    leaves <- paths[basename(paths) == leaf & lengths(strsplit(paths, "/", fixed = TRUE)) == 6L]
     if (length(leaves) != count || sum(basename(paths) == "summary.csv") != count || sum(basename(paths) == "findings.csv") != count)
       stop("Report count differs from run metadata: ", run)
     for (path in leaves) {
       relative <- dirname(path); parts <- strsplit(relative, "/", fixed = TRUE)[[1]]
       if (length(parts) != 5L || parts[4] != version || any(parts %in% c("", ".", ".."))) stop("Invalid report hierarchy: ", relative)
-      for (name in c(leaf, "summary.csv", "findings.csv")) {
+      for (name in c(leaf, "summary.csv", "findings.csv", "evidence.json")) {
         source <- file.path(run, relative, name)
         if (!file.exists(source)) stop("Missing report artifact: ", source)
         copy(source, file.path(relative, name))
       }
+      children <- paths[startsWith(paths, paste0(relative, "/"))]
+      for (child in children) copy(file.path(run, child), child)
       add_publication_breadcrumbs(file.path(stage, relative, leaf), parts, report_filename)
       descriptors[[length(descriptors) + 1L]] <- data.frame(directory = relative, report = leaf,
         year = parts[1], country = parts[2], gear = parts[3], version = parts[4], stringsAsFactors = FALSE)
-      reference_provenance[[relative]] <- references
     }
     for (path in paths[startsWith(paths, "report-assets/")]) copy(file.path(run, path), path)
     copy(file.path(run, "run.log"), file.path("logs", paste0(version, ".log")))
@@ -96,19 +84,24 @@ prepare_ros_publication <- function(batch, output = NULL, report_filename = "ind
   descriptors <- if (length(descriptors)) do.call(rbind, descriptors) else
     data.frame(directory = character(), report = character(), year = character(), country = character(), gear = character(), version = character())
   if (anyDuplicated(descriptors$directory)) stop("Duplicate individual report directory")
-  pages <- form.validation::write_validation_aggregate(descriptors, stage,
+  pages <- form.validation::write_aggregate_validation_reports(descriptors, stage,
     group_columns = c("year", "country", "gear", "version"), identity_columns = c("gear", "version"),
     report_filename = report_filename, title = "ROS validation reports",
     stylesheet = system.file("report", "iotc.css", package = "ros.form.validation", mustWork = TRUE),
     logo = system.file("report", "IOTC_with_text.png", package = "ros.form.validation", mustWork = TRUE),
     model_versions = sub("^v", "", versions),
-    reference_provenance = reference_provenance, reference_context_columns = "gear")
-  reference_reports <- length(attr(pages, "reference_report"))
-  registry_reports <- length(attr(pages, "registry_report"))
-  conversion_reports <- length(attr(pages, "conversion_report"))
-  primary_key_reports <- length(attr(pages, "primary_key_report"))
+    reference_context_columns = "gear")
+  individual_evidence <- basename(dirname(list.files(stage, pattern = "\\.html$", recursive = TRUE)))
+  catalogue_reports <- lapply(attr(pages, "catalogues"), function(spec) {
+    spec$reports <- sum(individual_evidence == spec$folder)
+    spec
+  })
+  reference_reports <- sum(vapply(catalogue_reports, `[[`, numeric(1), "reports"))
+  conversion_reports <- sum(individual_evidence == "conversion-evidence")
+  primary_key_reports <- sum(individual_evidence == "primary-key-evidence")
   html <- list.files(stage, pattern = "\\.html$", recursive = TRUE, full.names = TRUE)
-  if (length(html) != expected + length(pages) + reference_reports + registry_reports + conversion_reports + primary_key_reports) stop("Unexpected HTML report count")
+  if (length(html) != expected + length(pages) + reference_reports + conversion_reports + primary_key_reports) stop("Unexpected HTML report count")
+  stage_root <- paste0(normalizePath(stage, winslash = "/", mustWork = TRUE), "/")
   for (path in html) {
     text <- paste(readLines(path, warn = FALSE), collapse = "\n")
     links <- regmatches(text, gregexpr('(?:href|src)="[^"]+"', text, perl = TRUE))[[1]]
@@ -116,8 +109,8 @@ prepare_ros_publication <- function(batch, output = NULL, report_filename = "ind
     for (link in links) {
       link <- gsub("&amp;", "&", link, fixed = TRUE)
       if (grepl("^[A-Za-z]+:|^//|^#", link)) stop("Unexpected external link: ", link)
-      target <- normalizePath(file.path(dirname(path), utils::URLdecode(link)), mustWork = TRUE)
-      if (!startsWith(target, paste0(normalizePath(stage), "/")) || dir.exists(target)) stop("Invalid publication link: ", link)
+      target <- normalizePath(file.path(dirname(path), utils::URLdecode(link)), winslash = "/", mustWork = TRUE)
+      if (!startsWith(target, stage_root) || dir.exists(target)) stop("Invalid publication link: ", link)
     }
   }
   for (page in pages) {
@@ -125,15 +118,18 @@ prepare_ros_publication <- function(batch, output = NULL, report_filename = "ind
     files_table <- utils::read.csv(file.path(folder, "files.csv"), colClasses = "character",
       na.strings = NULL, fileEncoding = "UTF-8-BOM")
     for (link in files_table$report) {
-      target <- normalizePath(file.path(folder, link), mustWork = TRUE)
-      if (!startsWith(target, paste0(normalizePath(stage), "/")) || dir.exists(target)) stop("Invalid individual link: ", link)
+      target <- normalizePath(file.path(folder, link), winslash = "/", mustWork = TRUE)
+      if (!startsWith(target, stage_root) || dir.exists(target)) stop("Invalid individual link: ", link)
     }
   }
+  unlink(file.path(stage, descriptors$directory, "evidence.json"))
   files <- sort(list.files(stage, recursive = TRUE, full.names = FALSE, all.files = TRUE, no.. = TRUE))
   manifest <- list(batch = basename(batch), report_filename = report_filename,
     individual_reports = nrow(descriptors), aggregate_reports = length(pages), aggregate_pages = as.list(pages),
-    reference_reports = reference_reports, registry_reports = registry_reports, conversion_reports = conversion_reports, primary_key_reports = primary_key_reports, no_inputs = as.list(empty),
-    files = lapply(files, function(path) list(path = path, sha256 = digest::digest(file = file.path(stage, path), algo = "sha256"))))
+    reference_reports = reference_reports, catalogue_reports = catalogue_reports, conversion_reports = conversion_reports, primary_key_reports = primary_key_reports, no_inputs = as.list(empty),
+    files = lapply(files, function(path) {
+      list(path = path, sha256 = form.model::compute_file_sha256(file.path(stage, path)))
+    }))
   if (!is.null(comment) && nzchar(comment)) manifest$comment <- comment
   jsonlite::write_json(manifest, paste0(output, ".json"), auto_unbox = TRUE, pretty = TRUE)
   if (!file.rename(stage, output)) stop("Cannot finalize publication directory: ", output)
@@ -197,7 +193,8 @@ finish_ros_publication_navigation <- function(directory, published_at = NULL) {
     }
     changed <- c(changed, relative)
   }
-  evidence <- c("code-list-evidence", "registry-evidence", "conversion-evidence", "primary-key-evidence")
+  evidence <- c(vapply(manifest$catalogue_reports, `[[`, character(1), "folder"),
+    "conversion-evidence", "primary-key-evidence")
   for (relative in paths[basename(dirname(paths)) %in% evidence & basename(paths) == manifest$report_filename]) {
     path <- file.path(directory, relative)
     html <- paste(readLines(path, warn = FALSE), collapse = "\n")
@@ -211,8 +208,8 @@ finish_ros_publication_navigation <- function(directory, published_at = NULL) {
   }
   for (i in seq_along(manifest$files)) {
     if (manifest$files[[i]]$path %in% changed)
-      manifest$files[[i]]$sha256 <- digest::digest(
-        file = file.path(directory, manifest$files[[i]]$path), algo = "sha256")
+      manifest$files[[i]]$sha256 <- form.model::compute_file_sha256(
+        file.path(directory, manifest$files[[i]]$path))
   }
   jsonlite::write_json(manifest, manifest_path, auto_unbox = TRUE, pretty = TRUE)
   invisible(directory)
