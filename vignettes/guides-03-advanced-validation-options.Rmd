@@ -40,9 +40,13 @@ Pass `trim_ws = FALSE` to `validate_ros_workbook()` to retain surrounding whites
 
 META content errors are warnings by default. Structure checks and unfinished execution keep their usual status.
 
-Pass `meta_as_warnings = FALSE` to `load_ros_validation_plan()` to keep original rule severities.
+Pass `meta_as_warnings = FALSE` to `load_ros_validation_plan()` to keep original META severities.
 
 The Warning findings card states which policy was used. Invalid dates remain findings.
+
+### Trip identifier format
+
+Starting with ROS 4.0.0, a supplied trip identifier that fails the format check produces a warning. A missing identifier produces an error. Version 3.3.0 accepts free-text trip numbers.
 
 ## 2. Choose batch options {#batch-options}
 

@@ -38,12 +38,13 @@ and \code{"-"} remain literal values; any import normalization is caller-owned.}
 \item{business}{Optional character vector of additional business YAML paths.
 Files must bind to the same model and rules version as the installed rules.}
 
-\item{checks}{Named list of additional callbacks following
-\code{form.validation::create_validation_rule()}. Built-in callbacks cannot be replaced.}
+\item{checks}{Named list of additional callbacks with signature
+\verb{function(inputs, context, parameters)}. Use \verb{rule_<stage>_<control>},
+where the last component of the business rule ID gives the control name.}
 
 \item{meta_as_warnings}{Report META content errors as warnings? Defaults to
 \code{TRUE}. Structure checks and execution statuses are unchanged. Set \code{FALSE}
-to retain original rule severities. The choice is saved with the result.}
+to retain the original META severities. The choice is saved with the result.}
 }
 \value{
 The unchanged \code{validation_result} from form.validation, including

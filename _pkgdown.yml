@@ -45,6 +45,9 @@ reference:
     contents: [find_ros_workbooks, create_ros_validation_output_path, validate_ros_workbook]
   - title: Planned batch workflow
     contents: [create_ros_validation_batch_plan, read_ros_validation_batch_plan, validate_ros_batch, write_ros_batch_reports, run_ros_validation_batch, prepare_ros_batch_publication]
+  - title: ROS business callbacks
+    desc: Internal callbacks available in the structure and content stages.
+    contents: [rule_content_pattern_warning]
 articles:
   - title: Guides
     contents:

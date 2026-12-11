@@ -36,7 +36,7 @@ Omit to include every gear found.}
 
 \item{meta_as_warnings}{Report META content errors as warnings? Defaults to
 \code{TRUE}. Structure checks and execution statuses are unchanged. Set \code{FALSE}
-to retain original rule severities. The choice is saved with the result.}
+to retain the original META severities. The choice is saved with the result.}
 
 \item{trim_ws}{Trim text-cell boundaries through readxl? Defaults to TRUE.
 Applies regardless of declared model type; the workbook is left unchanged.}
