@@ -1,13 +1,18 @@
 # ros.form.validation 0.5.0
 
-* [rules] Store sheet and field checks together in one generated YAML file per form.
-* [rules] Load that file and any business rules directly, without a separate `rulesets` index.
-* [feature] Validate workbooks with configured catalogue sources or a saved snapshot.
+* [rules] Store structure and content checks in one generated YAML file per form.
+* [rules] Load generated and business rules directly from their YAML files.
+* [rules] Run structure checks before content checks, including business rules.
+* [rules] Use common rule IDs and stage-specific callbacks.
+* [rules] Write `{}` for generated rules without parameters.
+* [rules] Warn when a supplied trip ID fails the ROS format.
+* [feature] Discover batch filters from workbook paths and allow named batch directories.
+* [feature] Pass catalogues loaded by `ros.form.model` to workbook validation and batch planning.
 * [feature] Group published catalogue evidence by catalogue.
 * [docs] Explain how to validate one workbook or a batch and review the reports locally.
 * [dependencies] Require `form.model` 0.11.0.
-* [dependencies] Require `form.validation` 0.10.1.
-* [dependencies] Require `ros.form.model` 0.6.0.
+* [dependencies] Require `form.validation` 0.11.0.
+* [dependencies] Require `ros.form.model` 0.7.0.
 * [build] Improve CI for package checks, releases and website builds.
 
 # ros.form.validation 0.4.0
