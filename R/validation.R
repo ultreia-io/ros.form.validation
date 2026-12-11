@@ -3,16 +3,18 @@
 #' Load the generated file followed by the packaged business file when present.
 #' Additional business files use explicitly supplied R callbacks; no file is
 #' sourced and no YAML expression is evaluated.
+#' The built-in `pattern_warning` callback reports mismatches as warnings.
 #' @param name Workbook model: `ros.form.model::ROS_GEAR_LL` (longline) or
 #'   `ros.form.model::ROS_GEAR_PS` (purse seine).
 #' @param version Required exact model version; no default is selected.
 #' @param business Optional character vector of additional business YAML paths.
 #'   Files must bind to the same model and rules version as the installed rules.
-#' @param checks Named list of additional callbacks following
-#'   `form.validation::create_validation_rule()`. Built-in callbacks cannot be replaced.
+#' @param checks Named list of additional callbacks with signature
+#'   `function(inputs, context, parameters)`. Use `rule_<stage>_<control>`,
+#'   where the last component of the business rule ID gives the control name.
 #' @param meta_as_warnings Report META content errors as warnings? Defaults to
 #'   `TRUE`. Structure checks and execution statuses are unchanged. Set `FALSE`
-#'   to retain original rule severities. The choice is saved with the result.
+#'   to retain the original META severities. The choice is saved with the result.
 #' @return A `validation_plan` for `form.validation::validate_data()`.
 #' @seealso [form.validation documentation](https://ultreia-io.github.io/form.validation/)
 #' @examples
@@ -27,20 +29,21 @@ load_ros_validation_plan <- function(name, version,
   model <- ros.form.model::load_ros_form_model(name, version)
   model <- ros.form.model::resolve_ros_lookups(model)
   directory <- system.file("rules", version, package = "ros.form.validation", mustWork = TRUE)
-  builtin <- list(registry_match = registry_match, source_issue = source_issue)
+  builtin <- list(rule_content_pattern_warning = rule_content_pattern_warning)
   form.model::require_unique_named_list(checks, "checks")
   if (any(names(checks) %in% names(builtin))) stop("Built-in ROS callbacks cannot be replaced", call. = FALSE)
   plan <- form.validation::load_named_validation_plan(name, directory, model = model,
     checks = c(builtin, checks), business = if (is.null(business)) character() else business)
-  if (meta_as_warnings) {
-    plan$rules <- lapply(plan$rules, function(rule) {
+  plan$rules <- lapply(plan$rules, function(rule) {
+    if (identical(rule$check, rule_content_pattern_warning)) rule$severity <- "warning"
+    if (meta_as_warnings && rule$stage != "structure" && rule$severity == "error") {
       sheets <- c(rule$sheet, rule$parameters$sheet)
       fields <- c(rule$field, rule$parameters$field)
-      is_meta <- "META" %in% sheets || any(startsWith(as.character(fields), "META."))
-      if (rule$stage != "structure" && is_meta && rule$severity == "error") rule$severity <- "warning"
-      rule
-    })
-  }
+      if ("META" %in% sheets || any(startsWith(as.character(fields), "META.")))
+        rule$severity <- "warning"
+    }
+    rule
+  })
   plan$metadata <- list(options = list(meta_as_warnings = meta_as_warnings),
     report_notes = ros_meta_report_note(meta_as_warnings))
   plan
