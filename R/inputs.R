@@ -1,7 +1,8 @@
 #' Find classified ROS input workbooks
 #' @param directory Root containing `<year>/<country>/<gear>/v<version>/*.xlsx`.
 #' @param country,year Optional exact values; vectors select several values.
-#' @param gear `"all"`, `ros.form.model::ROS_GEAR_LL`, `ros.form.model::ROS_GEAR_PS`, or both gear constants.
+#' @param gear Optional gear identifiers from `ros.form.model::ROS_AVAILABLE_GEARS`.
+#'   Omit to include every gear found.
 #' @param version Required exact form version; selects only its matching `v<version>` directory.
 #' @return A data frame with path, relative path, gear, year, and country.
 #' @details Filters intersect. Country filters are case-insensitive; gear filters
@@ -9,7 +10,7 @@
 #'   Classification selects candidates; structure is checked against the chosen version.
 #'   Filenames are preserved; Excel lock files and other version directories are excluded.
 #' @export
-find_ros_workbooks <- function(directory, country = NULL, year = NULL, gear = "all",
+find_ros_workbooks <- function(directory, country = NULL, year = NULL, gear = NULL,
                                   version) {
   if (missing(version)) stop("Supply an explicit ROS data-model version", call. = FALSE)
   if (!is.character(version) || length(version) != 1L || is.na(version) ||
@@ -23,108 +24,56 @@ find_ros_workbooks <- function(directory, country = NULL, year = NULL, gear = "a
 }
 
 # One discovery pass for all requested versions; later stages consume its saved rows.
-scan_ros_inputs <- function(directory, versions, country = NULL, year = NULL, gear = "all") {
+scan_ros_inputs <- function(directory, versions, country = NULL, year = NULL, gear = NULL) {
   directory <- normalizePath(directory, mustWork = TRUE)
-  gear <- ros_batch_gears(gear)
-  paths <- sort(list.files(directory, pattern = "\\.xlsx$", recursive = TRUE, ignore.case = TRUE))
+  supported_gears <- ros.form.model::ROS_AVAILABLE_GEARS
+  supported_versions <- ros.form.model::ROS_AVAILABLE_FORM_VERSIONS
+  if (!is.null(gear) && (!is.character(gear) || !length(gear) || any(!gear %in% supported_gears)))
+    stop("gear must be one or more of: ", paste(supported_gears, collapse = ", "), call. = FALSE)
+  if (!is.null(versions) && (!is.character(versions) || !length(versions) || any(!versions %in% supported_versions)))
+    stop("Unsupported form version. Available versions: ", paste(supported_versions, collapse = ", "), call. = FALSE)
+
+  paths <- sort(list.files(directory, pattern = "[.]xlsx$", recursive = TRUE, ignore.case = TRUE))
   parts <- strsplit(paths, "/", fixed = TRUE)
-  keep <- vapply(parts, function(x) length(x) == 5L && tolower(x[[3]]) %in% gear &&
-    grepl("^[0-9]{4}$", x[[1]]) && x[[4]] %in% paste0("v", versions) && !startsWith(x[[5]], "~$") &&
-    (is.null(country) || toupper(x[[2]]) %in% toupper(country)) &&
-    (is.null(year) || x[[1]] %in% as.character(year)), logical(1))
-  parts <- parts[keep]; paths <- paths[keep]
-  data.frame(path = file.path(directory, paths), relative = paths,
-    gear = vapply(parts, `[[`, character(1), 3L), year = vapply(parts, `[[`, character(1), 1L),
-    country = vapply(parts, `[[`, character(1), 2L),
-    version = vapply(parts, `[[`, character(1), 4L),
-    model_version = sub("^v", "", vapply(parts, `[[`, character(1), 4L)), stringsAsFactors = FALSE)
+  classified <- vapply(parts, function(x)
+    length(x) == 5L && grepl("^[0-9]{4}$", x[1]) && !startsWith(x[5], "~$"), logical(1))
+  parts <- parts[classified]
+  paths <- paths[classified]
+  files <- data.frame(path = file.path(directory, paths), relative = paths,
+    year = vapply(parts, `[[`, character(1), 1L), country = vapply(parts, `[[`, character(1), 2L),
+    gear = vapply(parts, `[[`, character(1), 3L), version = vapply(parts, `[[`, character(1), 4L))
+  files$model_version <- sub("^v", "", files$version)
+  gears <- tolower(files$gear)
+  invalid <- !gears %in% supported_gears | !startsWith(files$version, "v") |
+    !files$model_version %in% supported_versions
+  if (any(invalid))
+    stop("Unsupported gear or form version in workbook path(s): ", paste(paths[invalid], collapse = ", "), call. = FALSE)
+
+  keep <- (is.null(year) | files$year %in% year) &
+    (is.null(country) | toupper(files$country) %in% toupper(country)) &
+    (is.null(gear) | gears %in% gear) &
+    (is.null(versions) | files$model_version %in% versions)
+  files[keep, , drop = FALSE]
 }
 
-ros_batch_gears <- function(gear) {
-  forms <- ros.form.model::ROS_AVAILABLE_GEARS
-  if (identical(gear, "all")) return(forms)
-  if (!is.character(gear) || !length(gear) || anyNA(gear) ||
-      any(!gear %in% forms))
-    stop("gear must be all or one or more of: ", paste(forms, collapse = ", "), call. = FALSE)
-  unique(gear)
-}
-
-#' Prepare shared ROS references for validation
-#' @param directory Folder containing code_lists and registries.
-#' @param plans Selected validation plans.
-#' @param prepare Prepare lookup caches for active jobs?
-#' @return Shared snapshots with validation lookup caches when requested.
-#' @export
-read_ros_validation_snapshot <- function(directory, plans, prepare = TRUE) {
-  if (!is.logical(prepare) || length(prepare) != 1L || is.na(prepare))
-    stop("prepare must be TRUE or FALSE", call. = FALSE)
-  refs <- ros.form.model::read_ros_catalogue_snapshot(directory, lapply(plans, `[[`, "model"))
-  if (!prepare) return(refs)
-  form.validation::prepare_validation_lookups(refs)
-
-}
-
-#' Check that a call selects one way of supplying references
-#' @param references Prepared references or snapshot paths used by existing callers.
-#' @param references_configuration Path to a `catalogues-sources.yaml` file.
-#' @param references_snapshot Path to a saved catalogue snapshot.
-#' @return Invisibly NULL.
-#' @keywords internal
-check_ros_reference_arguments <- function(references, references_configuration, references_snapshot) {
-  if (!is.null(references_configuration) && !is.null(references_snapshot))
-    stop("Supply only one of references_configuration and references_snapshot", call. = FALSE)
-  if (!is.null(references) && (!is.null(references_configuration) || !is.null(references_snapshot)))
-    stop("Supply references, references_configuration or references_snapshot separately", call. = FALSE)
-  if (!is.null(references_configuration)) {
-    form.model::require_nonempty_string(references_configuration, "references_configuration")
-    if (!file.exists(references_configuration) || dir.exists(references_configuration))
-      stop("references_configuration must be an existing YAML file", call. = FALSE)
-  }
-  invisible(NULL)
-}
-
-#' Load catalogue tables needed by the selected ROS validation plans
-#' @param configuration Catalogue configuration with resolved source settings.
-#' @param plans The validation plans whose references are needed.
-#' @return A list of verified tables for each catalogue.
-#' @keywords internal
-load_ros_reference_catalogues <- function(configuration, plans) {
-  lookups <- unlist(lapply(plans, function(plan) {
-    attr(plan$model, "reference_lookups", exact = TRUE)
-  }), recursive = FALSE, use.names = FALSE)
-  groups <- split(lookups, vapply(lookups, `[[`, character(1), "catalogue"))
-  lapply(groups, function(group) {
-    ids <- unique(vapply(group, `[[`, character(1), "table"))
-    group_name <- group[[1L]]$catalogue
-    source <- configuration$catalogues[[group_name]]$source
-    if (is.null(source)) stop("Missing reference source: ", group_name, call. = FALSE)
-    form.model::load_catalogue_tables(ids, source)
-  })
-}
-
-#' Prepare the validation indexes from configured catalogue tables
-#' @param configuration Catalogue configuration used to resolve lookups.
-#' @param plans Validation plans whose lookups should be prepared.
-#' @param catalogue_tables The verified tables loaded by `load_ros_reference_catalogues()`.
-#' @return Named references with provenance and reusable validation indexes.
-#' @keywords internal
-prepare_configured_ros_references <- function(configuration, plans, catalogue_tables) {
-  references <- list()
-  provenance <- list()
+# Select the indexes used by these plans and retain their evidence for reports.
+catalogues_for_plans <- function(catalogues, plans) {
+  form.model::require_unique_named_list(catalogues, "catalogues")
+  definitions <- unlist(lapply(plans, function(plan)
+    attr(plan$model, "reference_lookups", exact = TRUE)), recursive = FALSE)
+  ids <- unique(names(definitions))
   settings <- c("matching", "ignore_case")
-  for (plan in plans) {
-    model <- form.model::as_form_model(form.model::form_definition(plan$model))
-    prepared <- form.model::prepare_form_catalogue_lookups(model, configuration, catalogues = catalogue_tables)
-    lookups <- attr(plan$model, "reference_lookups", exact = TRUE)
-    for (id in names(lookups)) {
-      if (!identical(lookups[[id]][settings], prepared$references[[id]]$lookup[settings]))
-        stop("Catalogue lookup settings differ from the validation plan: ", id, call. = FALSE)
-    }
-    references[names(prepared$references)] <- prepared$references
-    provenance[names(prepared$references)] <- attr(prepared$references, "provenance", exact = TRUE)
+  for (i in seq_along(definitions)) {
+    id <- names(definitions)[i]
+    index <- catalogues[[id]]
+    if (!inherits(index, "lookup_index"))
+      stop("Missing catalogue lookup: ", id, call. = FALSE)
+    if (!identical(definitions[[i]][settings], index$lookup[settings]))
+      stop("Catalogue lookup settings differ from the validation plan: ", id, call. = FALSE)
   }
-  attr(references, "provenance") <- provenance
-  form.validation::prepare_validation_lookups(references)
+  selected <- catalogues[ids]
+  attr(selected, "provenance") <- attr(catalogues, "provenance", exact = TRUE)[ids]
+  form.validation::prepare_validation_lookups(selected)
 }
 
 #' Choose the output directory for a submitted workbook
@@ -145,13 +94,8 @@ create_ros_validation_output_path <- function(path) {
 #' @param directory New output directory for this input. By default, use
 #'   [create_ros_validation_output_path()] to place the report next to the workbook.
 #' @param plan A ROS validation plan, reusable across inputs.
-#' @param references Prepared reference indexes, reusable across inputs.
-#' @param references_configuration Path to the catalogue sources YAML.
-#'   The ROS table definitions and lookup settings are supplied automatically.
-#'   Catalogue tables are loaded from their configured sources using the cache.
-#'   R securely prompts for a private catalogue password when needed.
-#' @param references_snapshot Path to a verified local catalogue snapshot.
-#'   Use one of `references_configuration`, `references_snapshot` or `references`.
+#' @param catalogues Catalogue indexes loaded by [ros.form.model::load_ros_catalogues()]
+#'   or reloaded with [readRDS()].
 #' @param source Input label appended to the report heading and page title, and used in CSV output; defaults to `path`.
 #' @param log Function receiving timing lines; defaults to [message()].
 #' @param assets_directory Report asset directory relative to this input's output directory.
@@ -176,34 +120,22 @@ create_ros_validation_output_path <- function(path) {
 #'   Conversion is logged separately and excluded from validation timing.
 #'   A failed read logs validation as skipped.
 #' @export
-validate_ros_workbook <- function(path, directory = create_ros_validation_output_path(path), plan, references = list(), source = path, log = message,
-                              assets_directory = "report-assets", report_filename = "index.html", trim_ws = TRUE,
-                              references_configuration = NULL, references_snapshot = NULL) {
-  check_ros_reference_arguments(if (!missing(references)) references,
-    references_configuration, references_snapshot)
+validate_ros_workbook <- function(path, directory = create_ros_validation_output_path(path), plan, catalogues, source = path, log = message,
+                              assets_directory = "report-assets", report_filename = "index.html", trim_ws = TRUE) {
   check_report_filename(report_filename)
   rules_plan <- plan # Public plan argument contains rules, not a batch execution plan.
   if (!inherits(rules_plan, "validation_plan")) stop("plan must come from load_ros_validation_plan()", call. = FALSE)
   if (!is.function(log)) stop("log must be a function", call. = FALSE)
   if (file.exists(directory)) stop("Output directory already exists: ", directory, call. = FALSE)
-  if (!is.null(references_configuration)) {
-    configuration <- ros.form.model::read_ros_catalogues_configuration(
-      sources_path = references_configuration, prompt = TRUE
-    )
-    plans <- list(rules_plan)
-    catalogue_tables <- load_ros_reference_catalogues(configuration, plans)
-    references <- prepare_configured_ros_references(configuration, plans, catalogue_tables)
-  }
-  if (!is.null(references_snapshot))
-    references <- read_ros_validation_snapshot(references_snapshot, list(rules_plan))
-  result <- validate_ros_input(path, rules_plan, references, source, log, trim_ws)
+  catalogue_lookups <- catalogues_for_plans(catalogues, list(rules_plan))
+  result <- validate_ros_input(path, rules_plan, catalogue_lookups, source, log, trim_ws)
   timed <- function(stage, expression) {
     started <- proc.time()[["elapsed"]]
     on.exit(log(sprintf("TIMING %s %s=%.3fs", source, stage, proc.time()[["elapsed"]] - started)))
     force(expression)
   }
   report <- timed("report.prepare", form.validation::prepare_validation_report_data(result, rules_plan$model,
-    reference_provenance = attr(references, "provenance"),
+    reference_provenance = attr(catalogue_lookups, "provenance"),
     context = list(gear = result$model$form$id)))
   timed("csv", form.validation::write_validation_results_csv(report, directory))
   timed("html", {
@@ -276,11 +208,11 @@ ros_preparation_supplier <- function(rules_plans) {
 }
 
 # Single-form path: no batch plan exists, so supply a reader for this call.
-validate_ros_input <- function(path, rules_plan, references, source, log, trim_ws = TRUE) {
+validate_ros_input <- function(path, rules_plan, catalogue_lookups, source, log, trim_ws = TRUE) {
   reader <- ros_workbook_reader_supplier(trim_ws)
   rules_plan$metadata$options$trim_ws <- trim_ws
   rules_plan$metadata$options$missing_values <- ros_missing_value_policy()
-  form.validation::validate_workbook(path, rules_plan, references, source,
+  form.validation::validate_workbook(path, rules_plan, catalogue_lookups, source,
     config = list(blank_strings = TRUE), reader = reader,
     prepare_data = ros_preparation_supplier(list(rules_plan)), log = log)
 }

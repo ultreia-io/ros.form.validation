@@ -68,16 +68,16 @@ check_meta_as_warnings <- function(meta_as_warnings) {
 
 #' Validate supplied ROS data
 #'
-#' Run the versioned ROS checks with explicit data and reference snapshots.
+#' Run the versioned ROS checks with explicit data and prepared catalogues.
 #' @inheritParams load_ros_validation_plan
 #' @param data Named list of data frames or matrices in model sheet order.
 #'   Retain physical preamble rows; columns follow the model field order.
 #'   Nothing is coerced or loaded.
-#' @param references Named list of prepared reference indexes from
-#'   [`read_ros_validation_snapshot()`][ros.form.validation::read_ros_validation_snapshot].
+#' @inheritParams validate_ros_workbook
+#' @details
 #'   Catalogue-owned aliases are applied automatically. Matching and case
 #'   policies come from the rules; each value must match exactly one row.
-#'   All snapshots are supplied explicitly; no external service is queried.
+#'   All catalogue records are supplied explicitly; no external service is queried.
 #' @param source Input label retained in findings and result exports.
 #' @param config Options for `form.validation::validate_data()`. The default
 #'   treats empty strings as missing, matching the workbook rules. Whitespace
@@ -91,8 +91,8 @@ check_meta_as_warnings <- function(meta_as_warnings) {
 #'   structure checks skip every generated and business check. After structure
 #'   passes, generated checks run before business checks in one content ruleset.
 #'   Structural warning and info findings do not close the gate.
-#'   Missing lookup snapshots make affected rules incomplete. Invalid
-#'   snapshots make execution fail. Unknown keys are validation findings.
+#'   Missing lookups make affected rules incomplete. Invalid
+#'   indexes make execution fail. Unknown keys are validation findings.
 #'   Unresolved source declarations are reported as incomplete execution when
 #'   their affected sheet is supplied.
 #' @seealso [form.validation documentation](https://ultreia-io.github.io/form.validation/)
@@ -103,10 +103,10 @@ check_meta_as_warnings <- function(meta_as_warnings) {
 #' )
 #' result$status
 #' @export
-validate_ros_data <- function(name, data, references = list(), source = "<data>",
+validate_ros_data <- function(name, data, catalogues = list(), source = "<data>",
                          version,
                          config = list(blank_strings = TRUE),
                          business = NULL, checks = list(), meta_as_warnings = TRUE) {
   plan <- load_ros_validation_plan(name, version, business, checks, meta_as_warnings = meta_as_warnings)
-  form.validation::validate_data(plan, data, references, source, config)
+  form.validation::validate_data(plan, data, catalogues, source, config)
 }

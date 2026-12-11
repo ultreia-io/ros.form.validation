@@ -7,12 +7,13 @@
 registry_lookup <- function(snapshot, rule) {
   matching <- if (is.null(rule$matching)) "exact" else rule$matching
   ignore_case <- !identical(rule$ignore_case, FALSE)
-  if (inherits(snapshot, c("lookup_index", "reference_index"))) {
+  if (inherits(snapshot, "lookup_index")) {
     if (identical(snapshot$matching, matching) &&
         identical(snapshot$ignore_case, ignore_case)) return(snapshot)
     return(form.model::build_lookup_index(snapshot$data, snapshot$column,
       matching = matching, ignore_case = ignore_case))
   }
+  if (is.object(snapshot)) stop("Expected a lookup_index or a plain list of registry values.", call. = FALSE)
   form.model::build_lookup_index(snapshot$values, matching = matching,
     ignore_case = ignore_case)
 }
