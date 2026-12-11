@@ -40,7 +40,10 @@ test_that("a batch publication links to its individual report and opens locally"
   batch <- create_ros_validation_batch_plan(submission$input, catalogues = submission$catalogues,
     meta_as_warnings = FALSE,
     output_directory = file.path(root, "output"), batch_name = "FR-2024")
-  expect_identical(batch$directory, file.path(normalizePath(root, winslash = "/"), "output", "FR-2024"))
+  expect_identical(
+    normalizePath(batch$directory, winslash = "/", mustWork = TRUE),
+    normalizePath(file.path(root, "output", "FR-2024"), winslash = "/", mustWork = TRUE)
+  )
   expect_identical(read_ros_validation_batch_plan(batch$directory)$id, batch$id)
   validate_ros_batch(batch)
   write_ros_batch_reports(batch)
