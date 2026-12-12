@@ -10,4 +10,6 @@ Edit `README.md` directly. Regenerate and commit `man/*.Rd` and `NAMESPACE` with
 
 Follow the [maintainer guide](https://ultreia-io.github.io/ros.form.validation/DEVELOPMENT.html) for local checks and releases.
 
+See [CI workflows](https://github.com/ultreia-io/ros.form.validation/blob/develop/.github/CI.md) for the checks, site deployment and release process.
+
 By contributing, you agree to license your contributions under GPL-3.
