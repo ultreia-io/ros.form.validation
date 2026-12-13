@@ -1,16 +1,15 @@
 #' Load versioned ROS validation rules
 #'
 #' Load the generated file followed by the packaged business file when present.
-#' Additional business files use explicitly supplied R callbacks; no file is
-#' sourced and no YAML expression is evaluated.
-#' The built-in `pattern_warning` callback reports mismatches as warnings.
+#' Business files can use the built-in `pattern` rule or explicitly supplied R
+#' callbacks. From ROS 4.0.0, the model declares the trip ID pattern as a warning.
 #' @param name Workbook model: `ros.form.model::ROS_GEAR_LL` (longline) or
 #'   `ros.form.model::ROS_GEAR_PS` (purse seine).
 #' @param version Required exact model version; no default is selected.
 #' @param business Optional character vector of additional business YAML paths.
 #'   Files must bind to the same model and rules version as the installed rules.
 #' @param checks Named list of additional callbacks with signature
-#'   `function(inputs, context, parameters)`. Use `rule_<stage>_<control>`,
+#'   `function(inputs, context, settings)`. Use `rule_<stage>_<control>`,
 #'   where the last component of the business rule ID gives the control name.
 #' @param meta_as_warnings Report META content errors as warnings? Defaults to
 #'   `TRUE`. Structure checks and execution statuses are unchanged. Set `FALSE`
@@ -29,13 +28,9 @@ load_ros_validation_plan <- function(name, version,
   model <- ros.form.model::load_ros_form_model(name, version)
   model <- ros.form.model::resolve_ros_lookups(model)
   directory <- system.file("rules", version, package = "ros.form.validation", mustWork = TRUE)
-  builtin <- list(rule_content_pattern_warning = rule_content_pattern_warning)
-  form.model::require_unique_named_list(checks, "checks")
-  if (any(names(checks) %in% names(builtin))) stop("Built-in ROS callbacks cannot be replaced", call. = FALSE)
   plan <- form.validation::load_named_validation_plan(name, directory, model = model,
-    checks = c(builtin, checks), business = if (is.null(business)) character() else business)
+    checks = checks, business = if (is.null(business)) character() else business)
   plan$rules <- lapply(plan$rules, function(rule) {
-    if (identical(rule$check, rule_content_pattern_warning)) rule$severity <- "warning"
     if (meta_as_warnings && rule$stage != "structure" && rule$severity == "error") {
       sheets <- c(rule$sheet, rule$parameters$sheet)
       fields <- c(rule$field, rule$parameters$field)
