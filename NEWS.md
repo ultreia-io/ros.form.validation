@@ -1,3 +1,16 @@
+# ros.form.validation 0.6.0
+
+* [dependencies] Require `form.model` 0.14.0.
+* [dependencies] Require `form.validation` 0.13.0.
+* [dependencies] Require `ros.form.model` 0.8.0.
+* [rules] Use the model's trip ID pattern and warning severity for LL and PS 4.0.0 to 4.2.0.
+* [rules] Report table row counts from the validation engine.
+* [feature] Use `settings` as the third argument of business callbacks.
+* [feature] Open saved workbook and batch reports with `preview_ros_validation_report()`.
+* [docs] Update the callback help and the advanced validation guide.
+* [docs] Adapt the workbook and batch validation guides for the training archive.
+* [build] Reuse the checked package for platform checks, site builds and releases.
+
 # ros.form.validation 0.5.0
 
 * [rules] Store structure and content checks in one generated YAML file per form.

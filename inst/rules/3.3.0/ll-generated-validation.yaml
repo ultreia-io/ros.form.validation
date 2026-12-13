@@ -101,8 +101,7 @@ stages:
     META/finalisation_date/type_date: {}
     META/submission_date/mandatory: {}
     META/submission_date/type_date: {}
-    # Sheet O-INFO (43 errors, 1 warning, 1 info)
-    O-INFO/row_count: {"severity": "info"}
+    # Sheet O-INFO (43 errors, 1 warning, 0 info)
     O-INFO/observed_trip_number/mandatory: {}
     O-INFO/observed_trip_number/type_string: {}
     O-INFO/observer_identification_observer_iotc_number/mandatory: {}
@@ -147,8 +146,7 @@ stages:
     O-INFO/observed_trip_summary_reasons_for_days_lost_reason_4_code/type_string: {}
     O-INFO/observed_trip_summary_reasons_for_days_lost_reason_4_code/reference: {"value": {"id": "code_lists/refs_fishery.reasons_days_lost/code", "matching": "exact"}}
     O-INFO/primary_key_unique: ["observed_trip_number"]
-    # Sheet V-INFO (48 errors, 5 warnings, 1 info)
-    V-INFO/row_count: {"severity": "info"}
+    # Sheet V-INFO (48 errors, 5 warnings, 0 info)
     V-INFO/observed_trip_number/mandatory: {}
     V-INFO/observed_trip_number/type_string: {}
     V-INFO/vessel_information_identification_name/type_string: {}
@@ -202,8 +200,7 @@ stages:
     V-INFO/vessel_information_owner_and_personnel_crew_number/type_integer: {}
     V-INFO/primary_key_unique: ["observed_trip_number"]
     V-INFO/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_number"]}}
-    # Sheet V-TRIP (18 errors, 0 warnings, 1 info)
-    V-TRIP/row_count: {"severity": "info"}
+    # Sheet V-TRIP (18 errors, 0 warnings, 0 info)
     V-TRIP/observed_trip_number/mandatory: {}
     V-TRIP/observed_trip_number/type_string: {}
     V-TRIP/trip_details_vessel_departure_port_country_code/type_string: {}
@@ -222,8 +219,7 @@ stages:
     V-TRIP/trip_details_vessel_return_date_time/type_datetime: {}
     V-TRIP/primary_key_unique: ["observed_trip_number"]
     V-TRIP/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_number"]}}
-    # Sheet V-ATTRIBUTES (79 errors, 0 warnings, 1 info)
-    V-ATTRIBUTES/row_count: {"severity": "info"}
+    # Sheet V-ATTRIBUTES (79 errors, 0 warnings, 0 info)
     V-ATTRIBUTES/observed_trip_number/mandatory: {}
     V-ATTRIBUTES/observed_trip_number/type_string: {}
     V-ATTRIBUTES/vessel_attributes_tonnage_value/type_number: {}
@@ -303,8 +299,7 @@ stages:
     V-ATTRIBUTES/vessel_attributes_waste_management_waste_management_detail_4_other_4/type_string: {}
     V-ATTRIBUTES/primary_key_unique: ["observed_trip_number"]
     V-ATTRIBUTES/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_number"]}}
-    # Sheet G-GENERAL (63 errors, 0 warnings, 1 info)
-    G-GENERAL/row_count: {"severity": "info"}
+    # Sheet G-GENERAL (63 errors, 0 warnings, 0 info)
     G-GENERAL/observed_trip_number/mandatory: {}
     G-GENERAL/observed_trip_number/type_string: {}
     G-GENERAL/special_equipment_or_machinery_line_setter/mandatory: {}
@@ -368,8 +363,7 @@ stages:
     G-GENERAL/tori_line_details_towed_objects_type/type_string: {}
     G-GENERAL/primary_key_unique: ["observed_trip_number"]
     G-GENERAL/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_number"]}}
-    # Sheet G-CONFIG-BRANCHLINES (18 errors, 0 warnings, 1 info)
-    G-CONFIG-BRANCHLINES/row_count: {"severity": "info"}
+    # Sheet G-CONFIG-BRANCHLINES (18 errors, 0 warnings, 0 info)
     G-CONFIG-BRANCHLINES/observed_trip_number/mandatory: {}
     G-CONFIG-BRANCHLINES/observed_trip_number/type_string: {}
     G-CONFIG-BRANCHLINES/branchline_configuration_number/mandatory: {}
@@ -388,8 +382,7 @@ stages:
     G-CONFIG-BRANCHLINES/branchline_diameter_mm_cm/enum: ["MM", "CM"]
     G-CONFIG-BRANCHLINES/primary_key_unique: ["observed_trip_number", "branchline_configuration_number", "branchline_section_number"]
     G-CONFIG-BRANCHLINES/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_number"]}}
-    # Sheet E-SET (44 errors, 0 warnings, 1 info)
-    E-SET/row_count: {"severity": "info"}
+    # Sheet E-SET (44 errors, 0 warnings, 0 info)
     E-SET/observed_trip_number/mandatory: {}
     E-SET/observed_trip_number/type_string: {}
     E-SET/set_number/mandatory: {}
@@ -434,8 +427,7 @@ stages:
     E-SET/setting_operations_vms_on/type_boolean: {}
     E-SET/primary_key_unique: ["observed_trip_number", "set_number"]
     E-SET/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_number"]}}
-    # Sheet E-SET-LIGHTS (13 errors, 0 warnings, 1 info)
-    E-SET-LIGHTS/row_count: {"severity": "info"}
+    # Sheet E-SET-LIGHTS (13 errors, 0 warnings, 0 info)
     E-SET-LIGHTS/observed_trip_number/mandatory: {}
     E-SET-LIGHTS/observed_trip_number/type_string: {}
     E-SET-LIGHTS/set_number/mandatory: {}
@@ -449,8 +441,7 @@ stages:
     E-SET-LIGHTS/setting_operations_attached_lights_num_lights/type_integer: {}
     E-SET-LIGHTS/primary_key_unique: ["observed_trip_number", "set_number", "setting_operations_attached_lights_type_code", "setting_operations_attached_lights_color_code"]
     E-SET-LIGHTS/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_number", "set_number"]}}
-    # Sheet E-SET-BRANCHLINES (9 errors, 0 warnings, 1 info)
-    E-SET-BRANCHLINES/row_count: {"severity": "info"}
+    # Sheet E-SET-BRANCHLINES (9 errors, 0 warnings, 0 info)
     E-SET-BRANCHLINES/observed_trip_number/mandatory: {}
     E-SET-BRANCHLINES/observed_trip_number/type_string: {}
     E-SET-BRANCHLINES/set_number/mandatory: {}
@@ -460,8 +451,7 @@ stages:
     E-SET-BRANCHLINES/setting_operations_branchline_details_num_branchlines_set/type_integer: {}
     E-SET-BRANCHLINES/primary_key_unique: ["observed_trip_number", "set_number", "setting_operations_branchline_details_configuration_number"]
     E-SET-BRANCHLINES/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_number", "set_number"]}}
-    # Sheet E-SET-HOOKS (11 errors, 0 warnings, 1 info)
-    E-SET-HOOKS/row_count: {"severity": "info"}
+    # Sheet E-SET-HOOKS (11 errors, 0 warnings, 0 info)
     E-SET-HOOKS/observed_trip_number/mandatory: {}
     E-SET-HOOKS/observed_trip_number/type_string: {}
     E-SET-HOOKS/set_number/mandatory: {}
@@ -473,8 +463,7 @@ stages:
     E-SET-HOOKS/setting_operations_hooks_details_variations/type_string: {}
     E-SET-HOOKS/primary_key_unique: ["observed_trip_number", "set_number", "setting_operations_hooks_details_type_code"]
     E-SET-HOOKS/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_number", "set_number"]}}
-    # Sheet E-SET-BAITS (15 errors, 0 warnings, 1 info)
-    E-SET-BAITS/row_count: {"severity": "info"}
+    # Sheet E-SET-BAITS (15 errors, 0 warnings, 0 info)
     E-SET-BAITS/observed_trip_number/mandatory: {}
     E-SET-BAITS/observed_trip_number/type_string: {}
     E-SET-BAITS/set_number/mandatory: {}
@@ -490,8 +479,7 @@ stages:
     E-SET-BAITS/setting_operations_baits_details_bait_dye_colour/type_string: {}
     E-SET-BAITS/primary_key_unique: ["observed_trip_number", "set_number", "setting_operations_baits_details_bait_species_code", "setting_operations_baits_details_bait_condition_code"]
     E-SET-BAITS/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_number", "set_number"]}}
-    # Sheet E-SET-MITIGATION-MEASURES (28 errors, 0 warnings, 1 info)
-    E-SET-MITIGATION-MEASURES/row_count: {"severity": "info"}
+    # Sheet E-SET-MITIGATION-MEASURES (28 errors, 0 warnings, 0 info)
     E-SET-MITIGATION-MEASURES/observed_trip_number/mandatory: {}
     E-SET-MITIGATION-MEASURES/observed_trip_number/type_string: {}
     E-SET-MITIGATION-MEASURES/set_number/mandatory: {}
@@ -520,8 +508,7 @@ stages:
     E-SET-MITIGATION-MEASURES/setting_operations_mitigation_measures_other_mitigation_measures_used_measure_4_code/reference: {"value": {"id": "code_lists/refs_fishery.mitigation_devices/code", "matching": "exact"}}
     E-SET-MITIGATION-MEASURES/primary_key_unique: ["observed_trip_number", "set_number"]
     E-SET-MITIGATION-MEASURES/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_number", "set_number"]}}
-    # Sheet E-SET-HAULING (34 errors, 0 warnings, 1 info)
-    E-SET-HAULING/row_count: {"severity": "info"}
+    # Sheet E-SET-HAULING (34 errors, 0 warnings, 0 info)
     E-SET-HAULING/observed_trip_number/mandatory: {}
     E-SET-HAULING/observed_trip_number/type_string: {}
     E-SET-HAULING/set_number/mandatory: {}
@@ -556,8 +543,7 @@ stages:
     E-SET-HAULING/hauling_operations_sampling_protocol_code/reference: {"value": {"id": "code_lists/refs_biology.sampling_protocols/code", "matching": "exact"}}
     E-SET-HAULING/primary_key_unique: ["observed_trip_number", "set_number"]
     E-SET-HAULING/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_number", "set_number"]}}
-    # Sheet E-SET-HAULING-BITEOFFS (8 errors, 1 warning, 1 info)
-    E-SET-HAULING-BITEOFFS/row_count: {"severity": "info"}
+    # Sheet E-SET-HAULING-BITEOFFS (8 errors, 1 warning, 0 info)
     E-SET-HAULING-BITEOFFS/observed_trip_number/mandatory: {}
     E-SET-HAULING-BITEOFFS/observed_trip_number/type_string: {}
     E-SET-HAULING-BITEOFFS/set_number/mandatory: {}
@@ -567,8 +553,7 @@ stages:
     E-SET-HAULING-BITEOFFS/unique_key: ["observed_trip_number", "set_number", "hauling_operations_biteoffs_details_branchline_configuration_number"]
     E-SET-HAULING-BITEOFFS/at_least_one: {"value": ["hauling_operations_biteoffs_details_branchline_configuration_number", "hauling_operations_biteoffs_details_branchline_num_biteoffs"], "severity": "warning"}
     E-SET-HAULING-BITEOFFS/parent_key: {"value": {"sheet": "E-SET-HAULING", "fields": ["observed_trip_number", "set_number"]}}
-    # Sheet E-SET-CATCHES (30 errors, 0 warnings, 1 info)
-    E-SET-CATCHES/row_count: {"severity": "info"}
+    # Sheet E-SET-CATCHES (30 errors, 0 warnings, 0 info)
     E-SET-CATCHES/observed_trip_number/mandatory: {}
     E-SET-CATCHES/observed_trip_number/type_string: {}
     E-SET-CATCHES/set_number/mandatory: {}
@@ -599,8 +584,7 @@ stages:
     E-SET-CATCHES/catch_details_weight_estimation_method_code/reference: {"value": {"id": "code_lists/refs_biology.sampling_methods_for_catch_estimation/code", "matching": "exact"}}
     E-SET-CATCHES/primary_key_unique: ["observed_trip_number", "set_number", "catch_number"]
     E-SET-CATCHES/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_number", "set_number"]}}
-    # Sheet E-SET-CATCHES-SPECIMEN (59 errors, 0 warnings, 1 info)
-    E-SET-CATCHES-SPECIMEN/row_count: {"severity": "info"}
+    # Sheet E-SET-CATCHES-SPECIMEN (59 errors, 0 warnings, 0 info)
     E-SET-CATCHES-SPECIMEN/observed_trip_number/mandatory: {}
     E-SET-CATCHES-SPECIMEN/observed_trip_number/type_string: {}
     E-SET-CATCHES-SPECIMEN/set_number/mandatory: {}
@@ -660,8 +644,7 @@ stages:
     E-SET-CATCHES-SPECIMEN/specimen_details_all_species_tag_details_finder_name_and_contact_details/type_string: {}
     E-SET-CATCHES-SPECIMEN/primary_key_unique: ["observed_trip_number", "set_number", "catch_number", "specimen_number"]
     E-SET-CATCHES-SPECIMEN/parent_key: {"value": {"sheet": "E-SET-CATCHES", "fields": ["observed_trip_number", "set_number", "catch_number"]}}
-    # Sheet E-SET-CATCHES-SPECIMEN-SSI (30 errors, 0 warnings, 1 info)
-    E-SET-CATCHES-SPECIMEN-SSI/row_count: {"severity": "info"}
+    # Sheet E-SET-CATCHES-SPECIMEN-SSI (30 errors, 0 warnings, 0 info)
     E-SET-CATCHES-SPECIMEN-SSI/observed_trip_number/mandatory: {}
     E-SET-CATCHES-SPECIMEN-SSI/observed_trip_number/type_string: {}
     E-SET-CATCHES-SPECIMEN-SSI/set_number/mandatory: {}

@@ -12,11 +12,9 @@ test_that("validation of supplied data can render a standalone report", {
   expect_error(write_ros_validation_report(list(), report), "result must come from validate_ros_data()", fixed = TRUE)
 })
 
-test_that("plans reject invalid META policies and replacement of built-in callbacks", {
+test_that("plans reject invalid META policies and business paths", {
   expect_error(load_ros_validation_plan("ps", "4.2.0", meta_as_warnings = NA),
     "meta_as_warnings must be TRUE or FALSE", fixed = TRUE)
-  expect_error(load_ros_validation_plan("ps", "4.2.0", checks = list(rule_content_pattern_warning = identity)),
-    "Built-in ROS callbacks cannot be replaced", fixed = TRUE)
   expect_error(load_ros_validation_plan("ps", "4.2.0", business = ""),
     "business must contain explicit YAML filenames", fixed = TRUE)
 })
@@ -29,14 +27,18 @@ test_that("ROS trip format failures warn and missing trip identifiers remain err
       generated <- system.file("rules", version, paste0(gear, "-generated-validation.yaml"),
         package = "ros.form.validation", mustWork = TRUE)
       generated_rules <- yaml::read_yaml(generated)$stages$content
-      expect_null(generated_rules[["O-INFO/observed_trip_id/pattern"]])
+      rule <- generated_rules[["O-INFO/observed_trip_id/pattern"]]
+      expect_identical(rule$severity, if (legacy) NULL else "warning")
       business <- system.file("rules", version, paste0(gear, "-business-validation.yaml"),
         package = "ros.form.validation", mustWork = TRUE)
-      rule <- yaml::read_yaml(business)$stages$content[["O-INFO/observed_trip_id/pattern_warning"]]
-      expect_identical(names(rule), if (legacy) NULL else "value")
+      expect_null(yaml::read_yaml(business)$stages$content[["O-INFO/observed_trip_id/pattern"]])
 
       plan <- load_ros_validation_plan(gear, version, meta_as_warnings = FALSE)
       model <- plan$model
+      if (!legacy) {
+        field <- form.model::get_form_field(model, "O-INFO.observed_trip_id")
+        expect_identical(rule$value, field$pattern$value)
+      }
       sheets <- form.model::get_form_sheets(model)
       data <- lapply(sheets, function(sheet) {
         layout <- sheet$layout
@@ -64,7 +66,7 @@ test_that("ROS trip format failures warn and missing trip identifiers remain err
       expect_identical(trip_findings$severity,
         if (legacy) "error" else c("warning", "warning", "warning", "error"))
       expect_identical(trip_findings$rule_id,
-        paste0(prefix, if (legacy) "mandatory" else c(rep("pattern_warning", 3L), "mandatory")))
+        paste0(prefix, if (legacy) "mandatory" else c(rep("pattern", 3L), "mandatory")))
     }
   }
 })

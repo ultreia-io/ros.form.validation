@@ -22,7 +22,7 @@ load_ros_validation_plan(
 Files must bind to the same model and rules version as the installed rules.}
 
 \item{checks}{Named list of additional callbacks with signature
-\verb{function(inputs, context, parameters)}. Use \verb{rule_<stage>_<control>},
+\verb{function(inputs, context, settings)}. Use \verb{rule_<stage>_<control>},
 where the last component of the business rule ID gives the control name.}
 
 \item{meta_as_warnings}{Report META content errors as warnings? Defaults to
@@ -34,9 +34,8 @@ A \code{validation_plan} for \code{form.validation::validate_data()}.
 }
 \description{
 Load the generated file followed by the packaged business file when present.
-Additional business files use explicitly supplied R callbacks; no file is
-sourced and no YAML expression is evaluated.
-The built-in \code{pattern_warning} callback reports mismatches as warnings.
+Business files can use the built-in \code{pattern} rule or explicitly supplied R
+callbacks. From ROS 4.0.0, the model declares the trip ID pattern as a warning.
 }
 \examples{
 plan <- load_ros_validation_plan(

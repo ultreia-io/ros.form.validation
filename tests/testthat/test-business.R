@@ -12,8 +12,8 @@ test_that("the ROS plan binds business callbacks by stage and control name", {
     '    O-INFO/observed_trip_id/inspect_field:',
     '      inputs: {trip: O-INFO.observed_trip_id}'
   ), business)
-  rule_structure_inspect <- function(inputs, context, parameters) NULL
-  rule_content_inspect_field <- function(inputs, context, parameters) NULL
+  rule_structure_inspect <- function(inputs, context, settings) NULL
+  rule_content_inspect_field <- function(inputs, context, settings) NULL
   checks <- list(rule_structure_inspect = rule_structure_inspect,
     rule_content_inspect_field = rule_content_inspect_field)
 

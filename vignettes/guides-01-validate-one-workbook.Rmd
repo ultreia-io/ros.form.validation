@@ -7,34 +7,31 @@ vignette: >
   %\VignetteEncoding{UTF-8}
 ---
 
-Validate a longline workbook at version 4.0.0 and review its findings in your browser. This guide calls the workbook `submitted-form.xlsx`. Use your own filename in its place.
+Validate the longline 4.0.0 workbook from the training archive and review its findings in your browser.
 
 ## 0. Prerequisites {#setup-r}
 
 Before starting this guide, make sure:
 
 - You have installed `ros.form.validation` (see [Install and use](https://ultreia-io.github.io/ros.form.validation/#install-and-use)).
-- You have a longline 4.0.0 workbook.
-- Load the prepared IOTC catalogues for your forms with `ros_catalogues <- readRDS("ros-catalogues.rds")` (see [Save and reuse catalogues](https://ultreia-io.github.io/ros.form.model/articles/catalogue-02-save.html)).
+- You have extracted `training_01/` from the training archive `ros-validation-2026-12.zip`.
 
 ## 1. Set up your working directory
 
 > Keep the workbook and its reports together.
 
-Put your workbook in a folder of its own. In R, set the working directory to that folder, replacing the example path with yours.
+Set your R working directory to `training_01/` inside the extracted archive. Adjust the path to where you extracted it.
 
 ```{r, eval=FALSE}
-setwd("~/ros-validation")
+setwd("~/ros-validation-2026-12/training_01")
 ```
 
-After validation, the report is in the workbook’s `output/` directory.
+Before validation, your working directory contains these two files.
 
 ```text
-ros-validation/
-├── submitted-form.xlsx
-└── output/
-    └── submitted-form-<timestamp>/
-        └── index.html
+training_01/
+├── ros-catalogues.rds
+└── submitted-form.xlsx
 ```
 
 ## 2. Validate the workbook
@@ -45,6 +42,12 @@ Load the validator in your R session.
 
 ```{r, eval=FALSE}
 library(ros.form.validation)
+```
+
+Read the prepared catalogues from your working directory.
+
+```{r, eval=FALSE}
+ros_catalogues <- readRDS("ros-catalogues.rds")
 ```
 
 Load the validation plan for longline 4.0.0.
@@ -62,7 +65,7 @@ Select your workbook.
 workbook_path <- "submitted-form.xlsx"
 ```
 
-Keep the report directory so you can open it in the next step.
+Get the path for the report directory.
 
 ```{r, eval=FALSE}
 report_directory <- create_ros_validation_output_path(workbook_path)
@@ -79,15 +82,48 @@ validation_result <- validate_ros_workbook(
 )
 ```
 
+R creates `output/` when it writes the report. This example produces the following files.
+
+```text
+training_01/
+└── output/
+    └── submitted-form-<timestamp>/
+        ├── evidence.json
+        ├── findings.csv
+        ├── index.html
+        ├── summary.csv
+        ├── conversion-evidence/
+        │   ├── evidence.csv
+        │   ├── index.html
+        │   └── values.csv
+        ├── primary-key-evidence/
+        │   ├── duplicate-keys.csv
+        │   ├── evidence.csv
+        │   ├── index.html
+        │   ├── missing-components.csv
+        │   └── missing-parent-keys.csv
+        ├── reference-code_lists-evidence/
+        │   ├── evidence.csv
+        │   ├── index.html
+        │   └── values.csv
+        ├── reference-registries-evidence/
+        │   ├── evidence.csv
+        │   ├── index.html
+        │   └── values.csv
+        └── report-assets/
+```
+
 ## 3. Review the report
 
 > Find the outcome and the cells that need attention.
 
-Open the report from the same R session.
+`preview_ros_validation_report()` serves the report and its supporting files over HTTP from the directory you pass.
+
+Use `report_directory` from step 2. In a new R session, set it to the full path of the saved `submitted-form-<timestamp>/` directory.
 
 ```{r, eval=FALSE}
-validation_preview <- form.validation::preview_validation_report(
-  file.path(report_directory, "index.html")
+validation_preview <- ros.form.validation::preview_ros_validation_report(
+  directory = report_directory
 )
 ```
 
