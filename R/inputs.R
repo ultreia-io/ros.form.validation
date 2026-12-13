@@ -140,7 +140,7 @@ validate_ros_workbook <- function(path, directory = create_ros_validation_output
   timed("csv", form.validation::write_validation_results_csv(report, directory))
   timed("html", {
     form.validation::write_validation_report(report, file.path(directory, report_filename),
-      title = paste("ROS validation report -", result$model$form$id, "-", source),
+      title = paste("ROS validation report -", result$model$form$id, result$model$form$version, "-", source),
       assets_directory = assets_directory,
       stylesheet = system.file("report", "iotc.css", package = "ros.form.validation", mustWork = TRUE),
       logo = system.file("report", "IOTC_with_text.png", package = "ros.form.validation", mustWork = TRUE))

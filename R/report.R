@@ -29,3 +29,22 @@ write_ros_validation_report <- function(result, path, overwrite = FALSE, parent_
     stylesheet = system.file("report", "iotc.css", package = "ros.form.validation", mustWork = TRUE),
     logo = system.file("report", "IOTC_with_text.png", package = "ros.form.validation", mustWork = TRUE))
 }
+
+#' Preview saved ROS validation reports
+#'
+#' Open the directory's `index.html` through a local HTTP server so the browser
+#' can load the reports and their supporting files.
+#' @param directory Directory containing a workbook report or a batch publication.
+#' @return A server handle, invisibly. Use `url` to open the report and
+#'   `stop_server()` to stop the preview.
+#' @seealso [validate_ros_workbook()], [prepare_ros_batch_publication()]
+#' @examples
+#' \dontrun{
+#' validation_preview <- preview_ros_validation_report(directory = "report")
+#' validation_preview$stop_server()
+#' }
+#' @export
+preview_ros_validation_report <- function(directory) {
+  form.model::require_nonempty_string(directory, "directory")
+  form.validation::preview_validation_report(path = file.path(directory, "index.html"))
+}
