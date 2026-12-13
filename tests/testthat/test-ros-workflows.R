@@ -22,7 +22,11 @@ test_that("validating a workbook reports an unknown country in META", {
 
   report_directory <- file.path(root, "report")
   result <- validate_ros_workbook(submission$workbook, report_directory, submission$plan,
-    catalogues = references, log = function(...) NULL)
+    catalogues = references, source = "submitted-form.xlsx", log = function(...) NULL)
+  report <- paste(readLines(file.path(report_directory, "index.html"), warn = FALSE), collapse = "\n")
+  heading <- paste("ROS validation report -", submission$gear, submission$version, "- submitted-form.xlsx")
+  expect_match(report, paste0("<h1>", heading, "</h1>"), fixed = TRUE)
+  expect_match(report, paste0("<title>", heading, "</title>"), fixed = TRUE)
   expect_identical(result$status, "invalid")
   country <- subset(result$findings, sheet == "META" & field == "META.reporting_country_code")
   expect_equal(nrow(country), 1L)
@@ -68,7 +72,8 @@ test_that("a batch publication links to its individual report and opens locally"
 
   # Keep the publication checks active during CRAN checks without starting a server.
   if (identical(Sys.getenv("NOT_CRAN"), "true")) {
-    preview <- suppressMessages(form.validation::preview_validation_report(index, browser = FALSE))
+    withr::local_options(browser = function(url) invisible(NULL))
+    preview <- suppressMessages(preview_ros_validation_report(directory = publication))
     on.exit(preview$stop_server(), add = TRUE)
     expect_identical(preview$host, "127.0.0.1")
     expect_match(preview$url, "/index[.]html$")
