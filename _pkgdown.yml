@@ -40,7 +40,7 @@ navbar:
 
 reference:
   - title: Public API
-    contents: [load_ros_validation_plan, validate_ros_data, write_ros_validation_report]
+    contents: [load_ros_validation_plan, validate_ros_data, write_ros_validation_report, preview_ros_validation_report]
   - title: Versioned input pipeline
     contents: [find_ros_workbooks, create_ros_validation_output_path, validate_ros_workbook]
   - title: Planned batch workflow
