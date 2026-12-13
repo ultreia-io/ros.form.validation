@@ -116,10 +116,10 @@ stages:
     META/data_source/mandatory: {}
     META/data_source/type_string: {}
     META/data_source/reference: {"value": {"id": "code_lists/refs_data.data_sources_ro/code", "matching": "exact"}}
-    # Sheet O-INFO (38 errors, 1 warning, 1 info)
-    O-INFO/row_count: {"severity": "info"}
+    # Sheet O-INFO (38 errors, 2 warnings, 0 info)
     O-INFO/observed_trip_id/mandatory: {}
     O-INFO/observed_trip_id/type_string: {}
+    O-INFO/observed_trip_id/pattern: {"value": "^[0-9]{4}-(0[1-9]|1[0-2])-(0[1-9]|[12][0-9]|3[01])/[^/[:space:]]+/[^/[:space:]]+/LL$", "severity": "warning"}
     O-INFO/observer_identification_iotc_id/mandatory: {}
     O-INFO/observer_identification_iotc_id/type_string: {}
     O-INFO/observer_identification_iotc_id/reference: {"value": {"id": "registries/ros_meta.observer/iotc_observer_identifier", "matching": "exact"}}
@@ -157,8 +157,7 @@ stages:
     O-INFO/observed_trip_summary_reasons_for_days_lost_reason_4/type_string: {}
     O-INFO/observed_trip_summary_reasons_for_days_lost_reason_4/reference: {"value": {"id": "code_lists/refs_fishery.reasons_days_lost/code", "matching": "exact"}}
     O-INFO/primary_key_unique: ["observed_trip_id"]
-    # Sheet V-INFO (38 errors, 3 warnings, 1 info)
-    V-INFO/row_count: {"severity": "info"}
+    # Sheet V-INFO (38 errors, 3 warnings, 0 info)
     V-INFO/observed_trip_id/mandatory: {}
     V-INFO/observed_trip_id/type_string: {}
     V-INFO/identification_name/mandatory: {}
@@ -200,8 +199,7 @@ stages:
     V-INFO/personnel_crew_number/type_integer: {}
     V-INFO/primary_key_unique: ["observed_trip_id"]
     V-INFO/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
-    # Sheet V-TRIP (18 errors, 0 warnings, 1 info)
-    V-TRIP/row_count: {"severity": "info"}
+    # Sheet V-TRIP (18 errors, 0 warnings, 0 info)
     V-TRIP/observed_trip_id/mandatory: {}
     V-TRIP/observed_trip_id/type_string: {}
     V-TRIP/vessel_departure_port_country/type_string: {}
@@ -220,8 +218,7 @@ stages:
     V-TRIP/vessel_return_date_time/type_datetime: {}
     V-TRIP/primary_key_unique: ["observed_trip_id"]
     V-TRIP/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
-    # Sheet V-ATTRIBUTES (79 errors, 0 warnings, 1 info)
-    V-ATTRIBUTES/row_count: {"severity": "info"}
+    # Sheet V-ATTRIBUTES (79 errors, 0 warnings, 0 info)
     V-ATTRIBUTES/observed_trip_id/mandatory: {}
     V-ATTRIBUTES/observed_trip_id/type_string: {}
     V-ATTRIBUTES/vessel_attributes_gross_tonnage/type_integer: {}
@@ -301,8 +298,7 @@ stages:
     V-ATTRIBUTES/waste_management_details_4_storage_disposal_method_4/reference: {"value": {"id": "code_lists/refs_fishery.waste_disposal_methods/code", "matching": "exact"}}
     V-ATTRIBUTES/primary_key_unique: ["observed_trip_id"]
     V-ATTRIBUTES/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
-    # Sheet G-GENERAL (13 errors, 0 warnings, 1 info)
-    G-GENERAL/row_count: {"severity": "info"}
+    # Sheet G-GENERAL (13 errors, 0 warnings, 0 info)
     G-GENERAL/observed_trip_id/mandatory: {}
     G-GENERAL/observed_trip_id/type_string: {}
     G-GENERAL/special_equipment_or_machinery_line_setter_shooter/mandatory: {}
@@ -316,8 +312,7 @@ stages:
     G-GENERAL/special_equipment_or_machinery_bait_casting_machine/reference: {"value": {"id": "code_lists/refs_data.logical_responses/code", "matching": "exact"}}
     G-GENERAL/primary_key_unique: ["observed_trip_id"]
     G-GENERAL/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
-    # Sheet G-CONFIG-BRANCHLINES (18 errors, 1 warning, 1 info)
-    G-CONFIG-BRANCHLINES/row_count: {"severity": "info"}
+    # Sheet G-CONFIG-BRANCHLINES (18 errors, 1 warning, 0 info)
     G-CONFIG-BRANCHLINES/observed_trip_id/mandatory: {}
     G-CONFIG-BRANCHLINES/observed_trip_id/type_string: {}
     G-CONFIG-BRANCHLINES/branchline_configuration_id/type_string: {}
@@ -337,8 +332,7 @@ stages:
     G-CONFIG-BRANCHLINES/unique_key: ["observed_trip_id", "branchline_configuration_id"]
     G-CONFIG-BRANCHLINES/at_least_one: {"value": ["branchline_configuration_id", "branchline_section_id", "branchline_material_type", "branchline_length_m", "branchline_diameter_cm", "additional_branchline_details_storage_1", "additional_branchline_details_storage_2", "additional_branchline_details_storage_3", "additional_branchline_details_storage_4"], "severity": "warning"}
     G-CONFIG-BRANCHLINES/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
-    # Sheet G-CONFIG-MITIGATION-DEVICES (31 errors, 0 warnings, 1 info)
-    G-CONFIG-MITIGATION-DEVICES/row_count: {"severity": "info"}
+    # Sheet G-CONFIG-MITIGATION-DEVICES (31 errors, 0 warnings, 0 info)
     G-CONFIG-MITIGATION-DEVICES/observed_trip_id/mandatory: {}
     G-CONFIG-MITIGATION-DEVICES/observed_trip_id/type_string: {}
     G-CONFIG-MITIGATION-DEVICES/tori_line_details_tori_line_length/mandatory: {}
@@ -370,8 +364,7 @@ stages:
     G-CONFIG-MITIGATION-DEVICES/other_mitigation_devices_device_5/reference: {"value": {"id": "code_lists/refs_fishery.mitigation_devices/code", "matching": "exact"}}
     G-CONFIG-MITIGATION-DEVICES/primary_key_unique: ["observed_trip_id"]
     G-CONFIG-MITIGATION-DEVICES/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
-    # Sheet E-SET (66 errors, 0 warnings, 1 info)
-    E-SET/row_count: {"severity": "info"}
+    # Sheet E-SET (66 errors, 0 warnings, 0 info)
     E-SET/observed_trip_id/mandatory: {}
     E-SET/observed_trip_id/type_string: {}
     E-SET/set_id/mandatory: {}
@@ -438,8 +431,7 @@ stages:
     E-SET/target_species_species_4/reference: {"value": {"id": "code_lists/refs_fishery_config.target_species/code", "matching": "exact"}}
     E-SET/primary_key_unique: ["observed_trip_id", "set_id"]
     E-SET/parent_key: {"value": {"sheet": "O-INFO", "fields": ["observed_trip_id"]}}
-    # Sheet E-SET-LIGHTS (14 errors, 0 warnings, 1 info)
-    E-SET-LIGHTS/row_count: {"severity": "info"}
+    # Sheet E-SET-LIGHTS (14 errors, 0 warnings, 0 info)
     E-SET-LIGHTS/observed_trip_id/mandatory: {}
     E-SET-LIGHTS/observed_trip_id/type_string: {}
     E-SET-LIGHTS/set_id/mandatory: {}
@@ -454,8 +446,7 @@ stages:
     E-SET-LIGHTS/number_of_lights/type_integer: {}
     E-SET-LIGHTS/primary_key_unique: ["observed_trip_id", "set_id", "type", "colour"]
     E-SET-LIGHTS/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_id", "set_id"]}}
-    # Sheet E-SET-MITIGATION-MEASURES (36 errors, 0 warnings, 1 info)
-    E-SET-MITIGATION-MEASURES/row_count: {"severity": "info"}
+    # Sheet E-SET-MITIGATION-MEASURES (36 errors, 0 warnings, 0 info)
     E-SET-MITIGATION-MEASURES/observed_trip_id/mandatory: {}
     E-SET-MITIGATION-MEASURES/observed_trip_id/type_string: {}
     E-SET-MITIGATION-MEASURES/set_id/mandatory: {}
@@ -492,8 +483,7 @@ stages:
     E-SET-MITIGATION-MEASURES/other_mitigation_measures_used_measure_4/reference: {"value": {"id": "code_lists/refs_fishery.mitigation_devices/code", "matching": "exact"}}
     E-SET-MITIGATION-MEASURES/primary_key_unique: ["observed_trip_id", "set_id"]
     E-SET-MITIGATION-MEASURES/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_id", "set_id"]}}
-    # Sheet E-SET-HOOKS (11 errors, 0 warnings, 1 info)
-    E-SET-HOOKS/row_count: {"severity": "info"}
+    # Sheet E-SET-HOOKS (11 errors, 0 warnings, 0 info)
     E-SET-HOOKS/observed_trip_id/mandatory: {}
     E-SET-HOOKS/observed_trip_id/type_string: {}
     E-SET-HOOKS/set_id/mandatory: {}
@@ -505,8 +495,7 @@ stages:
     E-SET-HOOKS/hooks_variations/type_string: {}
     E-SET-HOOKS/primary_key_unique: ["observed_trip_id", "set_id", "hooks_type"]
     E-SET-HOOKS/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_id", "set_id"]}}
-    # Sheet E-SET-BAITS (15 errors, 0 warnings, 1 info)
-    E-SET-BAITS/row_count: {"severity": "info"}
+    # Sheet E-SET-BAITS (15 errors, 0 warnings, 0 info)
     E-SET-BAITS/observed_trip_id/mandatory: {}
     E-SET-BAITS/observed_trip_id/type_string: {}
     E-SET-BAITS/set_id/mandatory: {}
@@ -522,8 +511,7 @@ stages:
     E-SET-BAITS/bait_dye_colour/type_string: {}
     E-SET-BAITS/primary_key_unique: ["observed_trip_id", "set_id", "bait_species", "bait_condition"]
     E-SET-BAITS/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_id", "set_id"]}}
-    # Sheet E-SET-HAULING (38 errors, 0 warnings, 1 info)
-    E-SET-HAULING/row_count: {"severity": "info"}
+    # Sheet E-SET-HAULING (38 errors, 0 warnings, 0 info)
     E-SET-HAULING/observed_trip_id/mandatory: {}
     E-SET-HAULING/observed_trip_id/type_string: {}
     E-SET-HAULING/set_id/mandatory: {}
@@ -562,8 +550,7 @@ stages:
     E-SET-HAULING/sampling_protocol/reference: {"value": {"id": "code_lists/refs_biology.sampling_protocols/code", "matching": "exact"}}
     E-SET-HAULING/primary_key_unique: ["observed_trip_id", "set_id"]
     E-SET-HAULING/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_id", "set_id"]}}
-    # Sheet E-SET-HAULING-BITEOFFS (8 errors, 1 warning, 1 info)
-    E-SET-HAULING-BITEOFFS/row_count: {"severity": "info"}
+    # Sheet E-SET-HAULING-BITEOFFS (8 errors, 1 warning, 0 info)
     E-SET-HAULING-BITEOFFS/observed_trip_id/mandatory: {}
     E-SET-HAULING-BITEOFFS/observed_trip_id/type_string: {}
     E-SET-HAULING-BITEOFFS/set_id/mandatory: {}
@@ -573,8 +560,7 @@ stages:
     E-SET-HAULING-BITEOFFS/unique_key: ["observed_trip_id", "set_id", "branchline_configuration_id"]
     E-SET-HAULING-BITEOFFS/at_least_one: {"value": ["branchline_configuration_id", "branchline_number_of_biteoffs"], "severity": "warning"}
     E-SET-HAULING-BITEOFFS/parent_key: {"value": {"sheet": "E-SET-HAULING", "fields": ["observed_trip_id", "set_id"]}}
-    # Sheet E-SET-CATCHES (28 errors, 0 warnings, 1 info)
-    E-SET-CATCHES/row_count: {"severity": "info"}
+    # Sheet E-SET-CATCHES (28 errors, 0 warnings, 0 info)
     E-SET-CATCHES/observed_trip_id/mandatory: {}
     E-SET-CATCHES/observed_trip_id/type_string: {}
     E-SET-CATCHES/set_id/mandatory: {}
@@ -603,8 +589,7 @@ stages:
     E-SET-CATCHES/weight_estimation_method/reference: {"value": {"id": "code_lists/refs_biology.weight_measurement_tools/code", "matching": "exact"}}
     E-SET-CATCHES/primary_key_unique: ["observed_trip_id", "set_id", "catch_id"]
     E-SET-CATCHES/parent_key: {"value": {"sheet": "E-SET", "fields": ["observed_trip_id", "set_id"]}}
-    # Sheet E-SET-CATCH-SPECIMENS (58 errors, 0 warnings, 1 info)
-    E-SET-CATCH-SPECIMENS/row_count: {"severity": "info"}
+    # Sheet E-SET-CATCH-SPECIMENS (58 errors, 0 warnings, 0 info)
     E-SET-CATCH-SPECIMENS/observed_trip_id/mandatory: {}
     E-SET-CATCH-SPECIMENS/observed_trip_id/type_string: {}
     E-SET-CATCH-SPECIMENS/set_id/mandatory: {}
@@ -614,7 +599,7 @@ stages:
     E-SET-CATCH-SPECIMENS/specimen_id/mandatory: {}
     E-SET-CATCH-SPECIMENS/specimen_id/type_string: {}
     E-SET-CATCH-SPECIMENS/specimen_id/pattern: "^[0-9]{4}$"
-    E-SET-CATCH-SPECIMENS/specimen_id/sequence: {"value": {"start": 1, "group_by": ["observed_trip_id", "set_id", "catch_id"]}}
+    E-SET-CATCH-SPECIMENS/specimen_id/sequence: {"value": {"start": 1, "group_by": ["observed_trip_id", "set_id", "catch_id"], "pattern": "^[0-9]{4}$"}}
     E-SET-CATCH-SPECIMENS/sampling_period/mandatory: {}
     E-SET-CATCH-SPECIMENS/sampling_period/type_string: {}
     E-SET-CATCH-SPECIMENS/sampling_period/reference: {"value": {"id": "code_lists/refs_biology.sampling_periods/code", "matching": "exact"}}
@@ -663,8 +648,7 @@ stages:
     E-SET-CATCH-SPECIMENS/depredation_details_observed_predator/reference: {"value": {"id": "code_lists/refs_biology.predator_species/code", "matching": "exact"}}
     E-SET-CATCH-SPECIMENS/primary_key_unique: ["observed_trip_id", "set_id", "catch_id", "specimen_id"]
     E-SET-CATCH-SPECIMENS/parent_key: {"value": {"sheet": "E-SET-CATCHES", "fields": ["observed_trip_id", "set_id", "catch_id"]}}
-    # Sheet E-SET-CATCH-SPECIMENS-SSI (42 errors, 0 warnings, 1 info)
-    E-SET-CATCH-SPECIMENS-SSI/row_count: {"severity": "info"}
+    # Sheet E-SET-CATCH-SPECIMENS-SSI (42 errors, 0 warnings, 0 info)
     E-SET-CATCH-SPECIMENS-SSI/observed_trip_id/mandatory: {}
     E-SET-CATCH-SPECIMENS-SSI/observed_trip_id/type_string: {}
     E-SET-CATCH-SPECIMENS-SSI/set_id/mandatory: {}
@@ -707,8 +691,7 @@ stages:
     E-SET-CATCH-SPECIMENS-SSI/depredation_details_observed_predator/reference: {"value": {"id": "code_lists/refs_biology.predator_species/code", "matching": "exact"}}
     E-SET-CATCH-SPECIMENS-SSI/primary_key_unique: ["observed_trip_id", "set_id", "catch_id", "specimen_id"]
     E-SET-CATCH-SPECIMENS-SSI/parent_key: {"value": {"sheet": "E-SET-CATCH-SPECIMENS", "fields": ["observed_trip_id", "set_id", "catch_id", "specimen_id"]}}
-    # Sheet E-SET-TAG-DETAILS (20 errors, 0 warnings, 1 info)
-    E-SET-TAG-DETAILS/row_count: {"severity": "info"}
+    # Sheet E-SET-TAG-DETAILS (20 errors, 0 warnings, 0 info)
     E-SET-TAG-DETAILS/observed_trip_id/mandatory: {}
     E-SET-TAG-DETAILS/observed_trip_id/type_string: {}
     E-SET-TAG-DETAILS/set_id/mandatory: {}
