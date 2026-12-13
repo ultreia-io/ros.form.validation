@@ -39,7 +39,7 @@ and \code{"-"} remain literal values; any import normalization is caller-owned.}
 Files must bind to the same model and rules version as the installed rules.}
 
 \item{checks}{Named list of additional callbacks with signature
-\verb{function(inputs, context, parameters)}. Use \verb{rule_<stage>_<control>},
+\verb{function(inputs, context, settings)}. Use \verb{rule_<stage>_<control>},
 where the last component of the business rule ID gives the control name.}
 
 \item{meta_as_warnings}{Report META content errors as warnings? Defaults to
