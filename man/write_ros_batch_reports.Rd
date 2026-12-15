@@ -8,7 +8,8 @@ write_ros_batch_reports(
   plan,
   report_filename = "index.html",
   overwrite = FALSE,
-  workers = 1L
+  workers = 1L,
+  standalone = FALSE
 )
 }
 \arguments{
@@ -19,6 +20,9 @@ write_ros_batch_reports(
 \item{overwrite}{Rebuild the complete reports directory from saved results.}
 
 \item{workers}{Maximum forms to render concurrently; defaults to one.}
+
+\item{standalone}{Embed all data in each workbook's HTML pages in \verb{reports/}?
+Defaults to FALSE. Select the publication format independently.}
 }
 \value{
 The reports directory, invisibly.

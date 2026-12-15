@@ -9,7 +9,8 @@ prepare_ros_batch_publication(
   output = NULL,
   report_filename = "index.html",
   comment = NULL,
-  workers = 1L
+  workers = 1L,
+  standalone = FALSE
 )
 }
 \arguments{
@@ -22,6 +23,9 @@ prepare_ros_batch_publication(
 \item{comment}{Optional plain-text note shown in the batch catalog.}
 
 \item{workers}{Maximum top-level aggregate directories to build concurrently; defaults to one.}
+
+\item{standalone}{Write the full publication as linked offline HTML pages?
+Defaults to FALSE for HTTP serving, independently of the individual reports.}
 }
 \value{
 The prepared publication directory, invisibly.

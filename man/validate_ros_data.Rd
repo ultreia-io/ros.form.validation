@@ -51,7 +51,7 @@ The unchanged \code{validation_result} from form.validation, including
 findings and execution status. Export with
 \code{form.validation::write_validation_results_csv()} for \code{summary.csv} and
 \code{findings.csv} in one directory per input. Use \code{\link[=write_ros_validation_report]{write_ros_validation_report()}}
-to render the same result as a standalone HTML report.
+with \code{standalone = TRUE} to share the result as offline HTML pages.
 }
 \description{
 Run the versioned ROS checks with explicit data and prepared catalogues.

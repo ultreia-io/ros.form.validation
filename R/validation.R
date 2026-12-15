@@ -84,7 +84,7 @@ check_meta_as_warnings <- function(meta_as_warnings) {
 #'   findings and execution status. Export with
 #'   `form.validation::write_validation_results_csv()` for `summary.csv` and
 #'   `findings.csv` in one directory per input. Use [`write_ros_validation_report()`][ros.form.validation::write_ros_validation_report]
-#'   to render the same result as a standalone HTML report.
+#'   with `standalone = TRUE` to share the result as offline HTML pages.
 #' @details All structure checks run first. Structural errors or unfinished
 #'   structure checks skip every generated and business check. After structure
 #'   passes, generated checks run before business checks in one content ruleset.

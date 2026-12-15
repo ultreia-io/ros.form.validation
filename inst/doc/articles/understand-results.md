@@ -93,7 +93,7 @@ Individual reports provide Summary CSV and Findings CSV downloads.
 
 Aggregate reports provide Forms, Issues and Execution CSV downloads for their scope.
 
-Keep the HTML report with its CSV files and assets when sharing it; a standalone HTML file cannot load the tables.
+Single-workbook reports open offline by default. Batch publications use HTTP by default. Set `standalone = TRUE` when preparing a batch publication to open it offline. Keep the evidence subdirectories with the main page.
 
 ## Optional keys and empty information
 
