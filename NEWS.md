@@ -1,3 +1,9 @@
+# ros.form.validation 0.7.0
+
+* [dependencies] Require `form.validation` 0.14.0 to fix long paths when generating batch reports on Windows.
+* [feature] Open standalone HTML reports without a web server. Individual reports are standalone by default. For batches, set `standalone = TRUE` independently for workbook reports and the full publication.
+* [feature] Share an individual report or a complete batch publication as a ZIP file with `write_ros_validation_report_zip()` or `write_ros_batch_publication_zip()`.
+
 # ros.form.validation 0.6.0
 
 * [dependencies] Require `form.model` 0.14.0.
