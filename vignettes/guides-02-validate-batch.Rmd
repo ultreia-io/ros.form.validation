@@ -40,12 +40,6 @@ Load the validator in your R session.
 library(ros.form.validation)
 ```
 
-Load the prepared catalogues.
-
-```{r, eval=FALSE}
-ros_catalogues <- readRDS("ros-catalogues.rds")
-```
-
 Set the path to the directory containing your workbooks. Use its full path if it is elsewhere on your computer.
 
 ```{r, eval=FALSE}
@@ -59,7 +53,7 @@ Start by including every ROS workbook in `ros-input-data/`. Name this batch `all
 ```{r plan-all-workbooks, eval=FALSE}
 batch_plan <- create_ros_validation_batch_plan(
   input = ros_workbooks_directory,
-  catalogues = ros_catalogues,
+  catalogues = readRDS("ros-catalogues.rds"),
   batch_name = "all-2026-12-14"
 )
 ```
@@ -70,7 +64,13 @@ R saves the plan in `output/all-2026-12-14/plan.rds`. Display the batch director
 batch_plan$directory
 ```
 
-Count the selected workbooks by gear. The plan includes three purse seine (PS) and two longline (LL) workbooks.
+```text
+[1] "/home/alex/ros-validation-2026-12/training_02/output/all-2026-12-14"
+```
+
+R prints the full path, which depends on where you extracted the archive.
+
+Count the selected workbooks by gear.
 
 ```{r show-selected-workbooks, eval=FALSE}
 table(toupper(batch_plan$files$gear))
@@ -80,6 +80,8 @@ table(toupper(batch_plan$files$gear))
 LL PS
  2  3
 ```
+
+The plan includes two longline (LL) and three purse seine (PS) workbooks.
 
 ## 2. Validate the workbooks
 
@@ -95,12 +97,29 @@ See how many workbooks were processed for each gear and form version.
 batch_result$jobs
 ```
 
-## 3. Generate individual reports
+```text
+  model_version gear       id resource plan forms elapsed
+1         3.3.0   ll 3.3.0-ll    3.3.0   ll     1   2.155
+2         3.3.0   ps 3.3.0-ps    3.3.0   ps     2   4.380
+3         4.0.0   ll 4.0.0-ll    4.0.0   ll     1   2.745
+4         4.1.0   ps 4.1.0-ps    4.1.0   ps     1   6.684
+```
 
-Write the individual reports from the saved results.
+Each row represents one combination of form version and gear. The `forms` column adds up to five workbooks across four jobs. The times in `elapsed` are in seconds and will vary between runs.
+
+## 3. Generate the batch reports
+
+In Guide 01, validating a single workbook also generated its report. For a batch, you first generate one report per workbook, then combine them into a publication with summaries for each group and for the batch as a whole.
+
+### 3.1. Generate individual reports
+
+Write one report per workbook from the saved results. Set `standalone = TRUE` to embed the data and assets in each HTML page.
 
 ```{r, eval=FALSE}
-report_directory <- write_ros_batch_reports(batch_plan)
+report_directory <- write_ros_batch_reports(
+  plan = batch_plan,
+  standalone = TRUE
+)
 ```
 
 Display the report directory.
@@ -109,15 +128,29 @@ Display the report directory.
 report_directory
 ```
 
-The `reports/` directory follows the input hierarchy.
+```text
+[1] "/home/alex/ros-validation-2026-12/training_02/output/all-2026-12-14/reports"
+```
 
-## 4. Build the local publication
+The `reports/` directory follows the input hierarchy. Open a workbook’s `index.html` directly in your browser to review its findings and evidence.
 
-Assemble the batch summary, individual reports and evidence pages.
+### 3.2. Build the publication
+
+Generate summaries by year, country, gear and form version. Each summary links to the individual reports and their evidence.
 
 ```{r, eval=FALSE}
-publication_directory <- prepare_ros_batch_publication(batch_plan)
+publication_directory <- prepare_ros_batch_publication(
+  plan = batch_plan,
+  standalone = TRUE
+)
 ```
+
+The two `standalone` settings are independent. Both default to `FALSE`. In this exercise, set both to `TRUE` so you can browse either output without a server.
+
+| Function | What you can open offline |
+| --- | --- |
+| `write_ros_batch_reports()` | Individual workbook reports and their evidence in `reports/`. |
+| `prepare_ros_batch_publication()` | The entire batch in `publication/`, from the summary down to each workbook and its evidence. |
 
 Display the publication directory.
 
@@ -125,9 +158,13 @@ Display the publication directory.
 publication_directory
 ```
 
-### Batch output layout {#batch-output-layout}
+```text
+[1] "/home/alex/ros-validation-2026-12/training_02/output/all-2026-12-14/publication"
+```
 
-The completed batch has the following main output paths.
+### 3.3. Batch output layout {#batch-output-layout}
+
+With both options set to `TRUE`, the CSV downloads are embedded in the HTML pages.
 
 ```text
 training_02/
@@ -142,48 +179,35 @@ training_02/
         ├── validation.log
         ├── validation.rds
         ├── publication/
-        │   ├── execution.csv
-        │   ├── files.csv
         │   ├── index.html
-        │   └── issues.csv
+        │   ├── 2024/
+        │   ├── 2025/
+        │   ├── conversion-evidence/
+        │   ├── primary-key-evidence/
+        │   ├── reference-code_lists-evidence/
+        │   └── reference-registries-evidence/
         ├── reports/
         ├── resources/
         └── validation/
             └── results/
 ```
 
-## 5. Open and review the publication
+## 4. Open and review the publication
 
-`preview_ros_validation_report()` serves the batch summary and individual reports over HTTP from the `publication/` directory.
+Open `output/all-2026-12-14/publication/index.html` directly in your browser. You can close R before you start.
 
-Use `publication_directory` from step 4. In a new R session, set it to the full path of the saved `output/all-2026-12-14/publication/` directory.
-
-```{r, eval=FALSE}
-validation_preview <- ros.form.validation::preview_ros_validation_report(
-  directory = publication_directory
-)
-```
-
-Keep R running while you browse. If the browser does not open automatically, use the address printed in R.
-
-Start with the batch summary. Open the **Forms** table, select a workbook, then use the breadcrumbs to return to the summary.
+From the batch summary, browse by year, country, gear and form version. In the **Forms** table, select a workbook, open its evidence and use the breadcrumbs to return to the summary.
 
 Read [Understand results](https://ultreia-io.github.io/ros.form.validation/understand-results.html) before deciding which submissions need follow-up.
 
-Stop the local server when you finish reviewing the publication.
-
-```{r, eval=FALSE}
-validation_preview$stop_server()
-```
-
-## 6. Plan a longline-only batch {#choose-which-workbooks-to-validate}
+## 5. Plan a longline-only batch {#choose-which-workbooks-to-validate}
 
 Use the same workbook directory and catalogues. Set `gear = "ll"` and give this batch its own name.
 
 ```{r, eval=FALSE}
 longline_batch_plan <- create_ros_validation_batch_plan(
   input = ros_workbooks_directory,
-  catalogues = ros_catalogues,
+  catalogues = readRDS("ros-catalogues.rds"),
   gear = "ll",
   batch_name = "ll-2026-12-14"
 )
@@ -209,7 +233,7 @@ longline_batch_result <- validate_ros_batch(longline_batch_plan)
 
 To generate its reports, use `longline_batch_plan` in the reporting steps above.
 
-## 7. Resume an interrupted batch {#resume-validation}
+## 6. Resume an interrupted batch {#resume-validation}
 
 In a new R session, set the working directory back to `training_02/` and load the validator.
 
@@ -231,15 +255,52 @@ Continue the batch. The validator verifies completed results and processes the r
 batch_result <- validate_ros_batch(batch_plan)
 ```
 
-To regenerate the reports from the saved results, call `write_ros_batch_reports(batch_plan, overwrite = TRUE)`.
+To regenerate the individual reports in the same offline format, repeat step 3.1 with `overwrite = TRUE`.
 
-## 8. Share the reports {#share-the-prepared-folder}
+## 7. Share the publication as a ZIP file {#share-the-prepared-folder}
 
-> Give reviewers the same navigable report you just previewed.
+Create a ZIP from the saved results. This leaves your existing publication unchanged.
 
-Give your web operator the entire directory returned in `publication_directory`. Keep its subdirectories and filenames together so links to individual reports, CSV files and shared assets work. Once the operator serves this directory over HTTP, share the URL of its `index.html`.
+```{r, eval=FALSE}
+write_ros_batch_publication_zip(
+  plan = batch_plan,
+  path = "output/all-2026-12-14.zip"
+)
+```
 
-Keep the original batch directory locally. Its saved plan and validation results let you resume work or regenerate reports later.
+Ask the reviewer to extract the entire ZIP and open `publication/index.html`. It includes all five workbook reports, their evidence and CSV downloads. Share it only with authorised reviewers.
+
+## 8. Optional — Serve a large publication over HTTP
+
+> Load data separately when a batch has many findings.
+
+Embedding all the findings can make HTML pages large and slow to open. To use separate CSV files and shared assets throughout a new batch, set `standalone = FALSE` in steps 3.1 and 3.2.
+
+For the batch you just validated, create an HTTP publication in a new directory. This keeps the offline reports and publication available without repeating the checks.
+
+```{r, eval=FALSE}
+http_directory <- prepare_ros_batch_publication(
+  plan = batch_plan,
+  output = "output/all-2026-12-14/publication-http",
+  standalone = FALSE
+)
+```
+
+Start a local server for the HTTP publication. In a new R session, load `ros.form.validation` and set `http_directory` to the saved directory.
+
+```{r, eval=FALSE}
+validation_preview <- preview_ros_validation_report(
+  directory = http_directory
+)
+```
+
+Keep R running while you browse. If the browser does not open automatically, use the URL printed in the console.
+
+Stop the server when you finish.
+
+```{r, eval=FALSE}
+validation_preview$stop_server()
+```
 
 ## What's next?
 

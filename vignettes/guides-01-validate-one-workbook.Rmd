@@ -26,6 +26,16 @@ Set your R working directory to `training_01/` inside the extracted archive. Adj
 setwd("~/ros-validation-2026-12/training_01")
 ```
 
+Check your working directory. The full path depends on where you extracted the archive.
+
+```{r, eval=FALSE}
+getwd()
+```
+
+```text
+[1] "/home/alex/ros-validation-2026-12/training_01"
+```
+
 Before validation, your working directory contains these two files.
 
 ```text
@@ -44,12 +54,6 @@ Load the validator in your R session.
 library(ros.form.validation)
 ```
 
-Read the prepared catalogues from your working directory.
-
-```{r, eval=FALSE}
-ros_catalogues <- readRDS("ros-catalogues.rds")
-```
-
 Load the validation plan for longline 4.0.0.
 
 ```{r, eval=FALSE}
@@ -57,6 +61,20 @@ validation_plan <- load_ros_validation_plan(
   name = ros.form.model::ROS_GEAR_LL,
   version = ros.form.model::ROS_FORM_VERSION_4_0_0
 )
+```
+
+Check the gear and form version in the plan.
+
+```{r, eval=FALSE}
+validation_plan$model$form[c("id", "version")]
+```
+
+```text
+$id
+[1] "ll"
+
+$version
+[1] "4.0.0"
 ```
 
 Select your workbook.
@@ -71,6 +89,16 @@ Get the path for the report directory.
 report_directory <- create_ros_validation_output_path(workbook_path)
 ```
 
+Display the report directory. The timestamp changes with each run.
+
+```{r, eval=FALSE}
+report_directory
+```
+
+```text
+[1] "/home/alex/ros-validation-2026-12/training_01/output/submitted-form-20261215T131622Z"
+```
+
 Run the checks and write the report.
 
 ```{r, eval=FALSE}
@@ -78,62 +106,136 @@ validation_result <- validate_ros_workbook(
   path = workbook_path,
   directory = report_directory,
   plan = validation_plan,
-  catalogues = ros_catalogues
+  catalogues = readRDS("ros-catalogues.rds")
 )
 ```
 
-R creates `output/` when it writes the report. This example produces the following files.
+Display the validation result.
+
+```{r, eval=FALSE}
+validation_result
+```
+
+```text
+<validation_result> invalid
+22626 findings; 668 completed; 0 incomplete; 0 failed
+```
+
+All 668 checks completed. The workbook is `invalid` because the checks found errors in the submitted data. Count the findings by severity.
+
+```{r, eval=FALSE}
+table(validation_result$findings$severity)
+```
+
+```text
+  error    info warning
+  22538      16      72
+```
+
+The validation run also creates `output/` and a timestamped report directory. Individual reports are **standalone by default**. Open `index.html` directly in your browser, even without an internet connection.
+
+Each page contains its own data, CSV downloads, scripts, styles and logo. The links between pages use the folder layout below.
 
 ```text
 training_01/
 └── output/
     └── submitted-form-<timestamp>/
-        ├── evidence.json
-        ├── findings.csv
         ├── index.html
-        ├── summary.csv
         ├── conversion-evidence/
-        │   ├── evidence.csv
-        │   ├── index.html
-        │   └── values.csv
+        │   └── index.html
         ├── primary-key-evidence/
-        │   ├── duplicate-keys.csv
-        │   ├── evidence.csv
-        │   ├── index.html
-        │   ├── missing-components.csv
-        │   └── missing-parent-keys.csv
+        │   └── index.html
         ├── reference-code_lists-evidence/
-        │   ├── evidence.csv
-        │   ├── index.html
-        │   └── values.csv
-        ├── reference-registries-evidence/
-        │   ├── evidence.csv
-        │   ├── index.html
-        │   └── values.csv
-        └── report-assets/
+        │   └── index.html
+        └── reference-registries-evidence/
+            └── index.html
 ```
 
-## 3. Review the report
+## 3. Review and share the report
 
 > Find the outcome and the cells that need attention.
 
-`preview_ros_validation_report()` serves the report and its supporting files over HTTP from the directory you pass.
+1. Read the **status** card for the workbook outcome.
+2. Open a sheet tab to see each finding and locate the affected cell.
+3. Follow an evidence link to investigate the affected values. Use the breadcrumbs to return.
+4. Review **unfinished checks** if any rules could not complete.
 
-Use `report_directory` from step 2. In a new R session, set it to the full path of the saved `submitted-form-<timestamp>/` directory.
+You can download the CSV files from the pages.
+
+### Share the report as a ZIP file
+
+Create an offline copy from the validation result without running the checks again.
 
 ```{r, eval=FALSE}
-validation_preview <- ros.form.validation::preview_ros_validation_report(
-  directory = report_directory
+zip_path <- write_ros_validation_report_zip(
+  result = validation_result,
+  path = "output/submitted-form.zip"
 )
 ```
 
-R prints the local URL. If the browser does not open automatically, paste that URL into its address bar. Keep R running while you browse.
+Display the file to share.
 
-1. Read the **status** card for the workbook outcome.
-2. Open a sheet tab to see each finding and locate the affected cell.
-3. Review **unfinished checks** to see whether any rules could not complete.
+```{r, eval=FALSE}
+zip_path
+```
 
-Stop the local server when you finish.
+```text
+[1] "/home/alex/ros-validation-2026-12/training_01/output/submitted-form.zip"
+```
+
+Ask the recipient to extract the entire ZIP and open `report/index.html`. The pages include submitted values and CSV downloads. Share them only with authorised reviewers.
+
+## 4. Optional — Serve a large report over HTTP
+
+> Load the data separately when a workbook has many findings.
+
+Embedding the findings can make an HTML page large and slow to open. To write a lighter page with separate CSV files and assets, set `standalone = FALSE` in step 2.
+
+If you already have `validation_result`, create an HTTP copy in a new directory without running validation again.
+
+```{r, eval=FALSE}
+http_directory <- paste0(report_directory, "-http")
+```
+
+```{r, eval=FALSE}
+write_ros_validation_report(
+  result = validation_result,
+  path = file.path(http_directory, "index.html"),
+  standalone = FALSE
+)
+```
+
+Display the directory to serve.
+
+```{r, eval=FALSE}
+http_directory
+```
+
+```text
+[1] "/home/alex/ros-validation-2026-12/training_01/output/submitted-form-20261215T131622Z-http"
+```
+
+Start a local server for the directory containing the HTTP report. If you chose HTTP in step 2, use `report_directory` here. In a new R session, load `ros.form.validation` and set `http_directory` to the saved directory.
+
+```{r, eval=FALSE}
+validation_preview <- preview_ros_validation_report(
+  directory = http_directory
+)
+```
+
+```text
+================================================================
+  VALIDATION REPORT PREVIEW
+
+  http://127.0.0.1:4321/index.html
+
+  Keep this R session open while browsing.
+================================================================
+```
+
+If the browser does not open automatically, use the URL printed in your console. The port number may differ.
+
+Stop the server when you finish.
 
 ```{r, eval=FALSE}
 validation_preview$stop_server()

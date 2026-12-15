@@ -13,7 +13,8 @@ validate_ros_workbook(
   log = message,
   assets_directory = "report-assets",
   report_filename = "index.html",
-  trim_ws = TRUE
+  trim_ws = TRUE,
+  standalone = TRUE
 )
 }
 \arguments{
@@ -37,9 +38,12 @@ or reloaded with \code{\link[=readRDS]{readRDS()}}.}
 
 \item{trim_ws}{Trim text-cell boundaries through readxl? Defaults to TRUE.
 Applies regardless of declared model type; the workbook is left unchanged.}
+
+\item{standalone}{Write only linked HTML pages with embedded data and assets?
+Open the main page directly without a local server. Applies to individual workbooks only.}
 }
 \value{
-The validation result, invisibly. Writes the HTML report, summary.csv and findings.csv.
+The validation result, invisibly. With \code{standalone = FALSE}, also writes summary.csv and findings.csv.
 }
 \description{
 Validate and report one workbook

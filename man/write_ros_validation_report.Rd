@@ -8,17 +8,21 @@ write_ros_validation_report(
   result,
   path,
   overwrite = FALSE,
-  parent_report = NULL
+  parent_report = NULL,
+  standalone = TRUE
 )
 }
 \arguments{
-\item{result}{A result from \code{\link[=validate_ros_data]{validate_ros_data()}}.}
+\item{result}{A result from \code{\link[=validate_ros_workbook]{validate_ros_workbook()}} or \code{\link[=validate_ros_data]{validate_ros_data()}}.}
 
 \item{path}{Destination HTML filename.}
 
 \item{overwrite}{Replace an existing report? Defaults to \code{FALSE}.}
 
 \item{parent_report}{Optional URL of the parent aggregate report.}
+
+\item{standalone}{Embed data and assets in each page for offline use?
+Keep all HTML pages together in a separate directory for each workbook.}
 }
 \value{
 The normalized HTML path, invisibly.
