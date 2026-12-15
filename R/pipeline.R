@@ -37,6 +37,7 @@ write_ros_batch_reports <- function(plan, report_filename = "index.html", overwr
 #' @param report_filename HTML filename used by the individual and aggregate reports.
 #' @param standalone Write the full publication as linked offline HTML pages?
 #'   Defaults to FALSE for HTTP serving, independently of the individual reports.
+#'   When TRUE, R prints the local URL of the batch summary.
 #' @param comment Optional plain-text note shown in the batch catalog.
 #' @param workers Maximum top-level aggregate directories to build concurrently; defaults to one.
 #' @return The prepared publication directory, invisibly.
@@ -46,6 +47,13 @@ write_ros_batch_reports <- function(plan, report_filename = "index.html", overwr
 #'   The Warning findings card explains the META option saved in the batch plan.
 #' @export
 prepare_ros_batch_publication <- function(plan, output = NULL, report_filename = "index.html", comment = NULL, workers = 1L, standalone = FALSE) {
+  publication <- build_ros_batch_publication(plan, output, report_filename, comment, workers, standalone)
+  if (standalone) show_report_url(file.path(publication, report_filename), batch = TRUE)
+  invisible(publication)
+}
+
+# ZIP creation uses a temporary publication that must never be advertised.
+build_ros_batch_publication <- function(plan, output, report_filename, comment = NULL, workers = 1L, standalone) {
   batch_plan <- read_ros_validation_batch_plan(plan)
   publication <- form.validation::prepare_validation_batch_publication(batch_plan,
     output = output, report_filename = report_filename, title = "ROS validation reports",
@@ -69,5 +77,5 @@ prepare_ros_batch_publication <- function(plan, output = NULL, report_filename =
 #' @export
 write_ros_batch_publication_zip <- function(plan, path, overwrite = FALSE, workers = 1L) {
   form.validation::write_validation_batch_publication_zip(plan, path,
-    overwrite = overwrite, workers = workers, prepare = prepare_ros_batch_publication)
+    overwrite = overwrite, workers = workers, prepare = build_ros_batch_publication)
 }

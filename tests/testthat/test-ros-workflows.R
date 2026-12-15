@@ -51,7 +51,7 @@ test_that("a batch publication links to its individual report and opens locally"
   expect_identical(read_ros_validation_batch_plan(batch$directory)$id, batch$id)
   validate_ros_batch(batch)
   write_ros_batch_reports(batch)
-  publication <- prepare_ros_batch_publication(batch)
+  expect_no_message(publication <- prepare_ros_batch_publication(batch), message = "REPORT READY")
 
   index <- file.path(publication, "index.html")
   leaf_reports <- list.files(publication, pattern = "^findings[.]csv$",
@@ -163,8 +163,12 @@ test_that("an offline ROS publication links to its own summary and evidence", {
   batch <- create_ros_validation_batch_plan(submission$input, submission$catalogues,
     output_directory = root, batch_name = "offline")
   validate_ros_batch(batch)
-  reports <- write_ros_batch_reports(batch, standalone = TRUE)
-  publication <- prepare_ros_batch_publication(batch, standalone = TRUE)
+  output <- capture.output({
+    reports <- write_ros_batch_reports(batch, standalone = TRUE)
+    publication <- prepare_ros_batch_publication(batch, standalone = TRUE)
+  }, type = "message")
+  expect_identical(grep("READY", output, value = TRUE), "  VALIDATION BATCH REPORT READY")
+  expect_match(grep("file:///", output, value = TRUE), "/publication/index[.]html$")
   expect_true(all(endsWith(list.files(reports, recursive = TRUE), ".html")))
   pages <- list.files(publication, recursive = TRUE)
   expect_true(all(endsWith(pages, ".html")))
@@ -177,7 +181,8 @@ test_that("an offline ROS publication links to its own summary and evidence", {
     expect_true(any(grepl("data:text/csv;base64,", html, fixed = TRUE)))
   }
 
-  path <- write_ros_batch_publication_zip(batch, file.path(root, "batch.zip"))
+  expect_no_message(path <- write_ros_batch_publication_zip(batch, file.path(root, "batch.zip")),
+    message = "REPORT READY")
   expect_setequal(utils::unzip(path, list = TRUE)$Name, paste0("publication/", pages))
   utils::unzip(path, exdir = file.path(root, "extracted"))
   html <- readLines(file.path(root, "extracted", "publication", "index.html"))

@@ -110,6 +110,18 @@ validation_result <- validate_ros_workbook(
 )
 ```
 
+R prints the local URL when the report is ready. Copy the URL from your console into your browser.
+
+```text
+================================================================
+  VALIDATION REPORT READY
+
+  file:///home/alex/ros-validation-2026-12/training_01/output/submitted-form-20261215T131622Z/index.html
+
+  Copy this URL into your browser to open the report.
+================================================================
+```
+
 Display the validation result.
 
 ```{r, eval=FALSE}

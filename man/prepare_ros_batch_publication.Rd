@@ -25,7 +25,8 @@ prepare_ros_batch_publication(
 \item{workers}{Maximum top-level aggregate directories to build concurrently; defaults to one.}
 
 \item{standalone}{Write the full publication as linked offline HTML pages?
-Defaults to FALSE for HTTP serving, independently of the individual reports.}
+Defaults to FALSE for HTTP serving, independently of the individual reports.
+When TRUE, R prints the local URL of the batch summary.}
 }
 \value{
 The prepared publication directory, invisibly.
