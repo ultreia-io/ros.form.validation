@@ -102,7 +102,9 @@ create_ros_validation_output_path <- function(path) {
 #' @param report_filename HTML report basename, ending in `.html`; defaults to `index.html`.
 #' @param trim_ws Trim text-cell boundaries through readxl? Defaults to TRUE.
 #'   Applies regardless of declared model type; the workbook is left unchanged.
-#' @return The validation result, invisibly. Writes the HTML report, summary.csv and findings.csv.
+#' @param standalone Write only linked HTML pages with embedded data and assets?
+#'   Open the main page directly without a local server. Applies to individual workbooks only.
+#' @return The validation result, invisibly. With `standalone = FALSE`, also writes summary.csv and findings.csv.
 #' @details Retains actual sheet order, leading rows, blank cells, and mixed cell
 #'   types. Dimensions follow cells containing data, ignoring formatting-only
 #'   trailing cells. No sheets are renamed, reordered, padded to the form, or removed.
@@ -121,7 +123,8 @@ create_ros_validation_output_path <- function(path) {
 #'   A failed read logs validation as skipped.
 #' @export
 validate_ros_workbook <- function(path, directory = create_ros_validation_output_path(path), plan, catalogues, source = path, log = message,
-                              assets_directory = "report-assets", report_filename = "index.html", trim_ws = TRUE) {
+                              assets_directory = "report-assets", report_filename = "index.html", trim_ws = TRUE,
+                              standalone = TRUE) {
   check_report_filename(report_filename)
   rules_plan <- plan # Public plan argument contains rules, not a batch execution plan.
   if (!inherits(rules_plan, "validation_plan")) stop("plan must come from load_ros_validation_plan()", call. = FALSE)
@@ -137,11 +140,11 @@ validate_ros_workbook <- function(path, directory = create_ros_validation_output
   report <- timed("report.prepare", form.validation::prepare_validation_report_data(result, rules_plan$model,
     reference_provenance = attr(catalogue_lookups, "provenance"),
     context = list(gear = result$model$form$id)))
-  timed("csv", form.validation::write_validation_results_csv(report, directory))
+  if (!standalone) timed("csv", form.validation::write_validation_results_csv(report, directory))
   timed("html", {
     form.validation::write_validation_report(report, file.path(directory, report_filename),
       title = paste("ROS validation report -", result$model$form$id, result$model$form$version, "-", source),
-      assets_directory = assets_directory,
+      assets_directory = assets_directory, standalone = standalone,
       stylesheet = system.file("report", "iotc.css", package = "ros.form.validation", mustWork = TRUE),
       logo = system.file("report", "IOTC_with_text.png", package = "ros.form.validation", mustWork = TRUE))
   })

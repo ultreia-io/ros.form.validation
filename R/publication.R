@@ -166,7 +166,7 @@ add_publication_breadcrumbs <- function(path, parts, report_filename) {
 }
 
 # Apply ROS navigation after internal link checks; publication time is set by the uploader.
-finish_ros_publication_navigation <- function(directory, published_at = NULL) {
+finish_ros_publication_navigation <- function(directory, published_at = NULL, standalone = FALSE) {
   manifest_path <- paste0(directory, ".json")
   manifest <- jsonlite::read_json(manifest_path, simplifyVector = FALSE)
   stamp <- NULL
@@ -184,7 +184,7 @@ finish_ros_publication_navigation <- function(directory, published_at = NULL) {
     title <- paste(c("ROS validation summary", scope, stamp), collapse = " \u2014 ")
     html_path <- file.path(directory, relative)
     set_ros_publication_title(html_path, title)
-    if (group == ".") {
+    if (group == "." && !standalone) {
       html <- paste(readLines(html_path, warn = FALSE), collapse = "\n")
       navigation <- paste0('<nav id="breadcrumbs" aria-label="Breadcrumb">',
         '<a href="../">Validation publications</a> / <span aria-current="page">All reports</span></nav>')
