@@ -70,3 +70,35 @@ test_that("ROS trip format failures warn and missing trip identifiers remain err
     }
   }
 })
+
+test_that("standalone workbook and saved-result reports retain offline evidence links", {
+  root <- withr::local_tempdir()
+  submission <- synthetic_ros_submission(root)
+  result <- validate_ros_workbook(submission$workbook, file.path(root, "direct"),
+    submission$plan, submission$catalogues, log = function(...) NULL,
+    report_filename = "review.html")
+  write_ros_validation_report(result, file.path(root, "saved", "review.html"))
+  for (folder in file.path(root, c("direct", "saved"))) {
+    pages <- list.files(folder, recursive = TRUE)
+    expect_true(all(endsWith(pages, "review.html")))
+    evidence <- "reference-code_lists-evidence/review.html"
+    expect_true(evidence %in% pages)
+    main <- readLines(file.path(folder, "review.html"))
+    expect_true(any(grepl(result$model$form$version, main, fixed = TRUE)))
+    expect_true(any(grepl(basename(result$source), main, fixed = TRUE)))
+    expect_true(any(grepl(evidence, main, fixed = TRUE)))
+    expect_true(any(grepl("data:image/png;base64,", main, fixed = TRUE)))
+    detail <- readLines(file.path(folder, evidence))
+    expect_true(any(grepl('href="../review.html"', detail, fixed = TRUE)))
+    expect_true(any(grepl('download="values.csv"', detail, fixed = TRUE)))
+    expect_false(any(grepl("report-assets/", detail, fixed = TRUE)))
+  }
+
+  path <- write_ros_validation_report_zip(result, file.path(root, "report.zip"))
+  pages <- utils::unzip(path, list = TRUE)$Name
+  expect_true("report/reference-code_lists-evidence/index.html" %in% pages)
+  utils::unzip(path, exdir = root)
+  html <- readLines(file.path(root, "report", "index.html"))
+  expect_true(any(grepl("data:image/png;base64,", html, fixed = TRUE)))
+  expect_true(any(grepl(result$model$form$version, html, fixed = TRUE)))
+})

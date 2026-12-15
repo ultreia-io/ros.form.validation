@@ -22,7 +22,7 @@ test_that("validating a workbook reports an unknown country in META", {
 
   report_directory <- file.path(root, "report")
   result <- validate_ros_workbook(submission$workbook, report_directory, submission$plan,
-    catalogues = references, source = "submitted-form.xlsx", log = function(...) NULL)
+    catalogues = references, source = "submitted-form.xlsx", standalone = FALSE, log = function(...) NULL)
   report <- paste(readLines(file.path(report_directory, "index.html"), warn = FALSE), collapse = "\n")
   heading <- paste("ROS validation report -", submission$gear, submission$version, "- submitted-form.xlsx")
   expect_match(report, paste0("<h1>", heading, "</h1>"), fixed = TRUE)
@@ -155,4 +155,33 @@ test_that("a batch rejects a catalogue RDS missing a lookup for its second model
     output_directory = root, batch_name = "both"),
     paste0("Missing catalogue lookup: ", missing[1L]), fixed = TRUE)
   expect_false(dir.exists(file.path(root, "both")))
+})
+
+test_that("an offline ROS publication links to its own summary and evidence", {
+  root <- withr::local_tempdir()
+  submission <- synthetic_ros_submission(root)
+  batch <- create_ros_validation_batch_plan(submission$input, submission$catalogues,
+    output_directory = root, batch_name = "offline")
+  validate_ros_batch(batch)
+  reports <- write_ros_batch_reports(batch, standalone = TRUE)
+  publication <- prepare_ros_batch_publication(batch, standalone = TRUE)
+  expect_true(all(endsWith(list.files(reports, recursive = TRUE), ".html")))
+  pages <- list.files(publication, recursive = TRUE)
+  expect_true(all(endsWith(pages, ".html")))
+  expect_true("reference-code_lists-evidence/index.html" %in% pages)
+  index <- readLines(file.path(publication, "index.html"))
+  expect_false(any(grepl('href="../"', index, fixed = TRUE)))
+  for (page in pages) {
+    html <- readLines(file.path(publication, page))
+    expect_false(any(grepl("report-assets/", html, fixed = TRUE)))
+    expect_true(any(grepl("data:text/csv;base64,", html, fixed = TRUE)))
+  }
+
+  path <- write_ros_batch_publication_zip(batch, file.path(root, "batch.zip"))
+  expect_setequal(utils::unzip(path, list = TRUE)$Name, paste0("publication/", pages))
+  utils::unzip(path, exdir = file.path(root, "extracted"))
+  html <- readLines(file.path(root, "extracted", "publication", "index.html"))
+  expect_true(any(grepl("<title>ROS validation summary", html, fixed = TRUE)))
+  expect_false(any(grepl('href="../"', html, fixed = TRUE)))
+  expect_identical(readLines(file.path(publication, "index.html")), index)
 })
