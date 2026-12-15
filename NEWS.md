@@ -1,3 +1,7 @@
+# ros.form.validation 0.7.1
+
+* [feature] Print a browser-ready file URL when a standalone workbook report or batch publication is ready.
+
 # ros.form.validation 0.7.0
 
 * [dependencies] Require `form.validation` 0.14.0 to fix long paths when generating batch reports on Windows.
