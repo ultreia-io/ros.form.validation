@@ -29,6 +29,7 @@ The normalized HTML path, invisibly.
 }
 \description{
 Use the shared report renderer with the matching ROS form and report title.
+For standalone reports, R prints the local file URL after writing the pages.
 The existing validation result is reused; no workbook is read or revalidated.
 }
 \examples{

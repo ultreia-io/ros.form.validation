@@ -30,7 +30,8 @@ or reloaded with \code{\link[=readRDS]{readRDS()}}.}
 
 \item{source}{Input label appended to the report heading and page title, and used in CSV output; defaults to \code{path}.}
 
-\item{log}{Function receiving timing lines; defaults to \code{\link[=message]{message()}}.}
+\item{log}{Function receiving timings and the standalone report URL.
+Defaults to \code{\link[=message]{message()}}.}
 
 \item{assets_directory}{Report asset directory relative to this input's output directory.}
 

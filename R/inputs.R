@@ -97,7 +97,8 @@ create_ros_validation_output_path <- function(path) {
 #' @param catalogues Catalogue indexes loaded by [ros.form.model::load_ros_catalogues()]
 #'   or reloaded with [readRDS()].
 #' @param source Input label appended to the report heading and page title, and used in CSV output; defaults to `path`.
-#' @param log Function receiving timing lines; defaults to [message()].
+#' @param log Function receiving timings and the standalone report URL.
+#'   Defaults to [message()].
 #' @param assets_directory Report asset directory relative to this input's output directory.
 #' @param report_filename HTML report basename, ending in `.html`; defaults to `index.html`.
 #' @param trim_ws Trim text-cell boundaries through readxl? Defaults to TRUE.
@@ -141,13 +142,14 @@ validate_ros_workbook <- function(path, directory = create_ros_validation_output
     reference_provenance = attr(catalogue_lookups, "provenance"),
     context = list(gear = result$model$form$id)))
   if (!standalone) timed("csv", form.validation::write_validation_results_csv(report, directory))
-  timed("html", {
+  written <- timed("html", {
     form.validation::write_validation_report(report, file.path(directory, report_filename),
       title = paste("ROS validation report -", result$model$form$id, result$model$form$version, "-", source),
       assets_directory = assets_directory, standalone = standalone,
       stylesheet = system.file("report", "iotc.css", package = "ros.form.validation", mustWork = TRUE),
       logo = system.file("report", "IOTC_with_text.png", package = "ros.form.validation", mustWork = TRUE))
   })
+  if (standalone) show_report_url(written, log = log)
   invisible(result)
 }
 

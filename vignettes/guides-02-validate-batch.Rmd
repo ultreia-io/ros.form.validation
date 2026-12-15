@@ -145,6 +145,18 @@ publication_directory <- prepare_ros_batch_publication(
 )
 ```
 
+R prints the local URL when the report is ready. Copy the URL from your console into your browser.
+
+```text
+================================================================
+  VALIDATION BATCH REPORT READY
+
+  file:///home/alex/ros-validation-2026-12/training_02/output/all-2026-12-14/publication/index.html
+
+  Copy this URL into your browser to open the report.
+================================================================
+```
+
 The two `standalone` settings are independent. Both default to `FALSE`. In this exercise, set both to `TRUE` so you can browse either output without a server.
 
 | Function | What you can open offline |

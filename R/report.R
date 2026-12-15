@@ -1,6 +1,7 @@
 #' Write one ROS input's validation report
 #'
 #' Use the shared report renderer with the matching ROS form and report title.
+#' For standalone reports, R prints the local file URL after writing the pages.
 #' The existing validation result is reused; no workbook is read or revalidated.
 #' @param result A result from [validate_ros_workbook()] or [validate_ros_data()].
 #' @param path Destination HTML filename.
@@ -28,11 +29,30 @@ write_ros_validation_report <- function(result, path, overwrite = FALSE, parent_
   } else {
     paste("ROS validation report \u2014", name)
   }
-  form.validation::write_validation_report(report, path,
+  written <- form.validation::write_validation_report(report, path,
     title = title,
     overwrite = overwrite, parent_report = parent_report, standalone = standalone,
     stylesheet = system.file("report", "iotc.css", package = "ros.form.validation", mustWork = TRUE),
     logo = system.file("report", "IOTC_with_text.png", package = "ros.form.validation", mustWork = TRUE))
+  if (standalone) show_report_url(written)
+  invisible(written)
+}
+
+# Encode literal filename characters, preserving path separators and drive letters.
+report_file_url <- function(path) {
+  encoded <- utils::URLencode(enc2utf8(path), reserved = TRUE, repeated = TRUE)
+  encoded <- gsub("%2F", "/", encoded, fixed = TRUE)
+  if (startsWith(encoded, "//")) return(paste0("file:", encoded))
+  encoded <- sub("^([A-Za-z])%3A/", "/\\1:/", encoded)
+  paste0("file://", encoded)
+}
+
+show_report_url <- function(path, batch = FALSE, log = message) {
+  url <- report_file_url(normalizePath(path, winslash = "/", mustWork = TRUE))
+  heading <- if (batch) "VALIDATION BATCH REPORT READY" else "VALIDATION REPORT READY"
+  border <- strrep("=", 64L)
+  log(paste0("\n", border, "\n  ", heading, "\n\n  ", url,
+    "\n\n  Copy this URL into your browser to open the report.\n", border, "\n"))
 }
 
 #' Preview saved ROS validation reports

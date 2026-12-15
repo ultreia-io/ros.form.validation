@@ -74,10 +74,14 @@ test_that("ROS trip format failures warn and missing trip identifiers remain err
 test_that("standalone workbook and saved-result reports retain offline evidence links", {
   root <- withr::local_tempdir()
   submission <- synthetic_ros_submission(root)
-  result <- validate_ros_workbook(submission$workbook, file.path(root, "direct"),
-    submission$plan, submission$catalogues, log = function(...) NULL,
-    report_filename = "review.html")
-  write_ros_validation_report(result, file.path(root, "saved", "review.html"))
+  output <- capture.output({
+    result <- validate_ros_workbook(submission$workbook, file.path(root, "direct"),
+      submission$plan, submission$catalogues, report_filename = "review.html")
+  }, type = "message")
+  expect_identical(grep("READY", output, value = TRUE), "  VALIDATION REPORT READY")
+  expect_match(grep("file:///", output, value = TRUE), "/direct/review[.]html$")
+  expect_message(write_ros_validation_report(result, file.path(root, "saved", "review.html")),
+    "file:///[^\n]+/saved/review[.]html")
   for (folder in file.path(root, c("direct", "saved"))) {
     pages <- list.files(folder, recursive = TRUE)
     expect_true(all(endsWith(pages, "review.html")))
@@ -101,4 +105,13 @@ test_that("standalone workbook and saved-result reports retain offline evidence 
   html <- readLines(file.path(root, "report", "index.html"))
   expect_true(any(grepl("data:image/png;base64,", html, fixed = TRUE)))
   expect_true(any(grepl(result$model$form$version, html, fixed = TRUE)))
+})
+
+test_that("file URLs preserve drive letters and encode literal path characters", {
+  expect_identical(report_file_url("C:/ROS test/100% #1/index.html"),
+    "file:///C:/ROS%20test/100%25%20%231/index.html")
+  expect_identical(report_file_url("/tmp/caf\u00e9/%20.html"),
+    "file:///tmp/caf%C3%A9/%2520.html")
+  expect_identical(report_file_url("//server/share/report 1.html"),
+    "file://server/share/report%201.html")
 })
